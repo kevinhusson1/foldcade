@@ -23,6 +23,15 @@
 - Stabilité : la borne ne doit basculer ni ouverte, ni fermée, ni quand on s'appuie
   sur le pupitre. Elle est conçue pour tenir sans fixation murale : centre de
   gravité bas, base large, essai de basculement avant usage.
+- Pupitre-tiroir : il doit être verrouillé en position sortie et rentrée ; il n'est
+  ni une assise ni un marchepied. La borne ne doit pas se refermer tant qu'il est sorti.
+  D'après la [maquette numérique](model.md), un appui de 750 N au bord avant fait
+  basculer la borne sans appui avancé au sol : un stabilisateur (ou équivalent) est
+  nécessaire, et il ne doit pas faire trébucher. Piste retenue pour l'étude : une plaque au
+  ras du sol, sortie par le retournement, qui reste sous le pupitre et en retrait de son bord.
+- Pièces qui coulissent ou pivotent (tête, tiroir, abattant, portes) : les bords
+  qui défilent devant une pièce fixe sont des zones de cisaillement ; garder les jeux
+  hors de la plage 8–25 mm (règle à vérifier) et contrôler chaque charnière.
 - Mobilité : ne déplacez la borne que fermée, parties mobiles verrouillées et câbles
   débranchés ; serrez les freins des roulettes une fois en place.
 - Déconseillé aux jeunes enfants sans surveillance tant que ce n'est pas validé.

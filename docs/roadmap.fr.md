@@ -2,8 +2,8 @@
 
 | Jalon | Objectif | Livrables |
 |---|---|---|
-| **v0.0 Étude de conception** | Trouver la meilleure solution entre les deux références | [Étude](study-hybrid-concept.md), notation, ADR 0004 |
-| **v0.1 Concept** | Définir le produit | Exigences, dimensions, choix du mécanisme, rendu 3D du concept, première nomenclature, liste de contrôle sécurité |
+| **v0.0 Étude de conception** | Trouver la meilleure solution entre les deux références | [Étude](study-hybrid-concept.md), notation, ADR 0004, maquettes 3D et imprimées 1:10 des finalistes |
+| **v0.1 Concept** | Définir le produit | [Cahier des charges](specification.md) validé, dimensions, choix du mécanisme, maquette numérique animée et visionneuse 3D, maquette imprimée 1:5, première nomenclature, liste de contrôle sécurité |
 | **v0.2 Plans de prototype** | Dessins constructibles | CAO (FreeCAD) + STEP/DXF, plans de découpe, schéma de câblage, brouillon du guide de montage |
 | **v0.3 Prototype construit** | Valider en construisant | Journal de construction avec photos, coût réel de la nomenclature, corrections reportées dans les plans |
 | **v1.0 Release** | Stable et reproductible | Plans relus, guide de montage bilingue complet, image logicielle, paquet de release |

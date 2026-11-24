@@ -7,6 +7,9 @@ un meuble.
     Les plans ne sont pas encore validés. Consultez la [feuille de route](roadmap.md) avant de construire.
 
 - [Concept](concept.md) — ce que nous construisons et pourquoi
+- [Cahier des charges](specification.md) — fonctions, niveaux attendus et essais
+- [Schéma cinématique](schematic.md) — le retournement par l'avant, vu de côté (concept suivi)
+- [Maquette numérique](model.md) — vue 3D animée du concept suivi (C2)
 - [Sécurité](safety.md) — à lire en premier
 - [Feuille de route](roadmap.md) — jalons
 - [Journal de bord](journal/index.md) — chaque étape et chaque itération

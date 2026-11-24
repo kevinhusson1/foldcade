@@ -45,6 +45,8 @@ ouverts, nomenclature honnête et guide de montage accessible à tous.
 - ✅ **Commandes de mouvement** : vraies Wiimotes et capteur intégré
 - ✅ Écran, haut-parleurs et ordinateur masqués ou protégés une fois replié
 - ✅ Rangement et recharge des manettes dans le meuble
+- ✅ **Pupitre-tiroir** rigide qui amène les commandes au joueur
+- ✅ **Maquette 3D animée** et **maquette imprimable** pour manipuler la transformation
 - ✅ Réalisable avec des **outils de base et une imprimante 3D**, sans CNC
 - ✅ Documentation bilingue (FR / EN), nomenclature avec alternatives et prix
 - ✅ Sécurité d'abord : secteur, chaleur, stabilité, points de pincement documentés
@@ -62,7 +64,7 @@ ouverts, nomenclature honnête et guide de montage accessible à tous.
 
 ## Pour commencer
 
-1. Lisez le [concept](docs/concept.fr.md), le [journal de bord](docs/journal/index.fr.md) et les [règles de sécurité](docs/safety.fr.md).
+1. Lisez le [concept](docs/concept.fr.md), le [cahier des charges](docs/specification.fr.md), le [journal de bord](docs/journal/index.fr.md) et les [règles de sécurité](docs/safety.fr.md).
 2. Suivez la [feuille de route](docs/roadmap.fr.md) et choisissez une *good first issue* dans l'onglet Issues.
 3. À la sortie : téléchargez le paquet v0.x dans **Releases** (plans de découpe, nomenclature, STL).
 

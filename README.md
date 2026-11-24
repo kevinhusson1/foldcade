@@ -44,6 +44,8 @@ bill of materials and a build guide anyone can follow.
 - ✅ **Motion controls**: real Wiimotes and a built-in sensor
 - ✅ Screen, speakers and computer hidden or protected when folded
 - ✅ Gamepad storage and charging inside the cabinet
+- ✅ Rigid **drawer control panel** that brings the controls to the player
+- ✅ **Animated 3D model** and **printable scale model** to handle the transformation
 - ✅ Buildable with **basic tools and a 3D printer**, no CNC
 - ✅ Bilingual documentation (EN / FR), BOM with alternatives and prices
 - ✅ Safety-first: mains power, heat, stability, pinch points are documented
@@ -61,7 +63,7 @@ bill of materials and a build guide anyone can follow.
 
 ## Get started
 
-1. Read the [concept](docs/concept.en.md), the [logbook](docs/journal/index.en.md) and the [safety rules](docs/safety.en.md).
+1. Read the [concept](docs/concept.en.md), the [specification](docs/specification.en.md), the [logbook](docs/journal/index.en.md) and the [safety rules](docs/safety.en.md).
 2. Follow the [roadmap](docs/roadmap.en.md) and pick a *good first issue* in the Issues tab.
 3. When released: download the v0.x package from **Releases** (cutting plans, BOM, STL).
 

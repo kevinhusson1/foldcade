@@ -15,6 +15,7 @@ qui veut nous rejoindre.
 | [0004](0004-digital-model.md) | 2026-11-24 | Maquette numérique animée (LOD0) | v0.0 | Concept de travail C1 animé E0–E5, 20 vérifications en direct, stabilisateur indispensable |
 | [0005](0005-flip-schematic.md) | 2026-11-24 | Retournement par l'avant : schéma cinématique | v0.0 | C1 écarté ; concept C2 (retournement autour d'un axe central) validé en schéma 2D ; verrou haut obligatoire |
 | [0006](0006-split-module.md) | 2026-11-24 | Module moitié écran, moitié pupitre | v0.0 | Tiroir sur toute la profondeur, 445 mm de plateau devant l'écran, axe sur tourillons dans les flancs |
+| [0007](0007-c2-3d-model.md) | 2026-11-24 | Maquette 3D du concept C2 et plaque anti-basculement | v0.0 | Aspect borne retrouvé ; plaque au sol sous le pupitre, sortie par le retournement |
 
 ## Règles
 

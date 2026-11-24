@@ -19,6 +19,15 @@
 - Stability: the cabinet must not tip when open, closed, or when someone leans on
   the control panel. It is designed to stand without wall fixing: low centre of
   gravity, wide base, tip test before use.
+- Drawer control panel: it must lock in the out and in positions; it is neither a
+  seat nor a step. The cabinet must not close while the panel is out. According to
+  the [digital model](model.md), a 750 N push on the front edge tips the cabinet
+  without a forward support on the floor: a stabiliser (or equivalent) is needed, and
+  it must not become a tripping hazard. Option kept for the study: a floor-level plate,
+  driven out by the flip, that stays under the panel and behind its edge.
+- Sliding or pivoting parts (head, drawer, flap, doors): edges that move past a fixed
+  part are shear zones; keep gaps outside the 8–25 mm range (rule to verify) and check
+  every hinge.
 - Mobility: only move the cabinet closed, with moving parts locked and cables
   unplugged; lock the caster brakes once in place.
 - Not for unsupervised use by young children until validated.

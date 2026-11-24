@@ -55,8 +55,14 @@ Decided on 2026-11-24 by the project owner; reasons and consequences in
 - **D6** No budget constraint during the concept phase.
 - **D7** Fully open, collaborative plans.
 - **D8** Logbook of every step; all iterations stay visible.
+- **D9** Control panel that slides out like a drawer, very rigid, no tipping ([logbook 0003](journal/0003-specification.md)).
+- **D10** 3D digital model with an animation of the cabinet closing.
+- **D11** Simplified 3D-printable scale model to handle the transformation.
 
 ## Functional requirements (draft)
+
+The [specification](specification.md) details and quantifies these requirements
+(criteria, levels, flexibility, acceptance tests).
 
 | ID | Requirement |
 |---|---|
@@ -74,6 +80,9 @@ Decided on 2026-11-24 by the project owner; reasons and consequences in
 | R12 | Motion controls: real Wiimotes with a built-in IR sensor bar; gyroscope (Joy-Cons or compatible controllers) for Switch emulation |
 | R13 | Wireless gamepads, Wiimotes and Joy-Cons stored and charged inside the cabinet |
 | R14 | Open, collaborative plans; every iteration recorded in the [logbook](journal/index.md) |
+| R15 | Control panel that slides out like a drawer, rigid, with no play and no tipping of the cabinet |
+| R16 | Parametric 3D digital model, with an animation of the cabinet opening and closing |
+| R17 | Simplified 3D-printable scale model to handle the transformation |
 
 ## Open questions
 

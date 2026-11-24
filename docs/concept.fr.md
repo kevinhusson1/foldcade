@@ -57,8 +57,14 @@ Décidées le 2026-11-24 par le porteur du projet ; raisons et conséquences dan
 - **D6** Budget non contraint pendant la phase concept.
 - **D7** Plans entièrement libres et collaboratifs.
 - **D8** Journal de bord de chaque étape ; toutes les itérations restent visibles.
+- **D9** Pupitre de commandes qui sort comme un tiroir, très rigide, sans basculement ([journal 0003](journal/0003-specification.md)).
+- **D10** Maquette numérique 3D avec animation de fermeture du meuble.
+- **D11** Maquette simplifiée imprimable en 3D pour manipuler la transformation.
 
 ## Exigences fonctionnelles (brouillon)
+
+Le [cahier des charges](specification.md) détaille et chiffre ces exigences
+(critères, niveaux, flexibilité, essais de recette).
 
 | ID | Exigence |
 |---|---|
@@ -76,6 +82,9 @@ Décidées le 2026-11-24 par le porteur du projet ; raisons et conséquences dan
 | R12 | Commandes de mouvement : vraies Wiimotes avec barre capteur IR intégrée ; gyroscope (Joy-Con ou manettes compatibles) pour l'émulation Switch |
 | R13 | Manettes sans fil, Wiimotes et Joy-Con rangées et rechargées dans le meuble |
 | R14 | Plans libres et collaboratifs ; chaque itération tracée dans le [journal de bord](journal/index.md) |
+| R15 | Pupitre de commandes sortant comme un tiroir, rigide, sans jeu ni basculement de la borne |
+| R16 | Maquette numérique 3D paramétrique, avec animation de l'ouverture et de la fermeture du meuble |
+| R17 | Maquette simplifiée imprimable en 3D, à l'échelle, pour manipuler la transformation |
 
 ## Questions ouvertes
 

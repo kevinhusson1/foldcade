@@ -7,6 +7,9 @@ piece of furniture.
     Plans are not validated yet. Check the [roadmap](roadmap.md) before building.
 
 - [Concept](concept.md) — what we are building and why
+- [Specification](specification.md) — functions, expected levels and tests
+- [Kinematic schematic](schematic.md) — the forward flip, side view (current concept)
+- [Digital model](model.md) — animated 3D view of the current concept (C2)
 - [Safety](safety.md) — read this first
 - [Roadmap](roadmap.md) — milestones
 - [Logbook](journal/index.md) — every step and iteration

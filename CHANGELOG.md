@@ -17,6 +17,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Schéma cinématique, itération 0005 (`docs/viewer/iter-0005/`, `docs/schematic`) : concept C2, retournement par l'avant autour d'un axe central avec le pupitre-tiroir dans le module, 17 vérifications en direct, pistes de verrouillage de la position haute ; C1 écarté ; entrée de journal 0005.
 - Kinematic schematic iteration 0006 (`docs/viewer/iter-0006/`): module split half screen, half control panel, full-depth drawer whose solid-wood rear part comes out from under the screen; logbook entry 0006.
 - Schéma cinématique, itération 0006 (`docs/viewer/iter-0006/`) : module partagé moitié écran, moitié pupitre, tiroir sur toute la profondeur dont la partie arrière en bois plein sort de sous l'écran ; entrée de journal 0006.
+- Digital model iteration 0007 (`docs/viewer/iter-0007/`, `docs/model` rewritten for concept C2): 3D forward flip, full-depth drawer panel, floor-level anti-tip plate driven by the flip and kept under the panel, 21 live checks; logbook entry 0007.
+- Maquette numérique, itération 0007 (`docs/viewer/iter-0007/`, `docs/model` réécrite pour le concept C2) : retournement par l'avant en 3D, pupitre-tiroir pleine profondeur, plaque anti-basculement au sol sortie par le retournement et gardée sous le pupitre, 21 vérifications en direct ; entrée de journal 0007.
 
 ### Changed / Modifié
 - Concept: Swap Arcade public specs, decisions D1–D8, requirements R1–R14 (floor-standing movable cabinet, powerful PC, motion controls, basic tools + 3D printing).

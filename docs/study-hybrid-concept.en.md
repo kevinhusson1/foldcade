@@ -1,9 +1,10 @@
 # Design study: the best of both references
 
-!!! info "Status: planned"
-    This study has not started. This page fixes its scope so it can be run
-    separately and its result plugged back into the project. Every step will be
-    recorded in the [logbook](journal/index.md).
+!!! info "Status: started"
+    This page fixes the scope of the study so it can be run separately and its
+    result plugged back into the project. A first working concept, C1, is modelled
+    and animated in the [digital model](model.md) ([logbook 0004](journal/0004-digital-model.md)).
+    Every step is recorded in the [logbook](journal/index.md).
 
 ## Objective
 Design the best solution **between** two references:
@@ -22,6 +23,8 @@ From the scoping step ([logbook 0002](journal/0002-scoping.md)):
 - **powerful PC** in a ventilated bay (R5, R11);
 - **motion controls** and gamepad storage/charging (R12, R13);
 - **basic tools, no CNC**, 3D printing in the loop (R6);
+- rigid **drawer control panel**, no tipping of the cabinet (R15);
+- every finalist concept modelled in 3D and animated, then printed as a scale model (R16, R17);
 - no budget constraint during the concept (R7);
 - no reuse of Swap Arcade's patent-pending kinematics.
 
@@ -30,7 +33,9 @@ From the scoping step ([logbook 0002](journal/0002-scoping.md)):
 |---|---|
 | A′ | Tilting box-door ([ADR 0003](design-decisions/0003-fold-mechanism.md)) built into a floor-standing cabinet |
 | B | Arcade module folding onto a storage base (reference photo) |
-| C… | Hybrids to invent during the study |
+| C1 | Head rising vertically from the rear of the sideboard, drawer panel, floor stabiliser. **Set aside**: the arcade look is lost while playing ([logbook 0004](journal/0004-digital-model.md), [0005](journal/0005-flip-schematic.md)) |
+| C2 | Full arcade that flips forward around a central axis and stows inside the cabinet; control panel built into the module on self-locking rails. **Being validated** ([kinematic schematic](schematic.md)) |
+| C3… | Other hybrids to invent during the study |
 
 ## Criteria (weights to set at kick-off)
 Buildability with basic tools and 3D printing · "furniture" look when closed ·
@@ -42,11 +47,11 @@ of sheets / cut-list efficiency · cost (tracked, not binding) · bilingual
 documentability.
 
 ## Method
-1. Freeze requirements R1–R14 ([concept](concept.md)) and add user scenarios (flat, family, small room, moving between rooms).
+1. Freeze requirements R1–R17 ([concept](concept.md), detailed in the [specification](specification.md)) and add user scenarios (flat, family, small room, moving between rooms).
 2. Functional breakdown → morphological chart of solutions per function.
 3. Generate 3–5 concepts, sketch each (side views open/closed).
 4. Weighted scoring matrix; eliminate, then refine the top 2.
-5. Quick mock-ups (cardboard / 1:5) and load and stability calculations for the winner(s).
+5. Animated digital model and 1:10 printed model of the finalists, then 1:5 for the winner; load and stability calculations, especially for the drawer panel.
 6. Safety pre-review ([safety](safety.md)).
 
 ## Deliverables

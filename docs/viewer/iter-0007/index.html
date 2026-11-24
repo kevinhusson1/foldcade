@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FoldCade Maquette C2</title>
+<!--
+  FoldCade — maquette numérique LOD0, itération 0007 (concept C2 : retournement par l'avant
+  autour d'un axe central, module moitié écran / moitié pupitre, tiroir pleine profondeur,
+  plaque anti-basculement qui sort au sol sous le pupitre).
+  Licence : CERN-OHL-P-2.0 (modèle) · MIT (code). Attribution : FoldCade contributors.
+  Unités : mm. Repère 3D : x largeur (centre), y hauteur (sol = 0), z profondeur
+  (façade = 0, mur = -D). Module : repère local (x, v, u) centré sur l'axe, u vers l'avant.
+  La géométrie de côté est celle du schéma 0006 (même fonction derive). Table : DEFAULTS.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  /* Layout : scène 3D plein cadre, colonne de vérifications à droite, frise des états sous la scène */
+  --bg: #eceeea; --surface: #f8f9f6; --ink: #1c2226; --muted: #59646b; --line: #d3d8d2;
+  --accent: #d2561a; --accent-ink: #ffffff; --ok: #2c7a4b; --warn: #9a6210; --bad: #b8322a; --info: #45598a;
+  --scene: #e3e7e2; --floor: #d4d9d1; --wall: #eef0ec; --grid: #b3bbb2;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-cond: "IBM Plex Sans Condensed", "Arial Narrow", "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111518; --surface: #191e22; --ink: #e3e8ea; --muted: #97a3aa; --line: #2b3338;
+    --accent: #ee7337; --accent-ink: #15110e; --ok: #5cc48a; --warn: #e2ac4a; --bad: #f0715f; --info: #8fa6d6;
+    --scene: #161b1f; --floor: #1e2428; --wall: #22292e; --grid: #323b41; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111518; --surface: #191e22; --ink: #e3e8ea; --muted: #97a3aa; --line: #2b3338;
+  --accent: #ee7337; --accent-ink: #15110e; --ok: #5cc48a; --warn: #e2ac4a; --bad: #f0715f; --info: #8fa6d6;
+  --scene: #161b1f; --floor: #1e2428; --wall: #22292e; --grid: #323b41; color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font-sans); }
+.app { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 368px; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "head head" "stage side" "time side"; }
+.bar { grid-area: head; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; min-width: 0; }
+.brand .mark { font: 600 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.brand h1 { margin: 0; font: 600 21px/1.1 var(--font-cond); text-wrap: balance; }
+.brand .meta { font: 12px/1.3 var(--font-mono); color: var(--muted); }
+.bar-tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.group { display: flex; flex-wrap: wrap; gap: 4px; }
+button, select { font: 500 13px/1 var(--font-sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--muted); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.stage { grid-area: stage; position: relative; min-height: 0; overflow: hidden; background: var(--scene); }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.tag3d { font: 500 11px/1.25 var(--font-sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 3px 6px; border-radius: 3px; white-space: nowrap; }
+.caption { position: absolute; top: 12px; left: 12px; max-width: min(420px, calc(100% - 24px)); background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; pointer-events: none; }
+.caption .code { font: 600 12px/1 var(--font-mono); color: var(--accent); letter-spacing: .04em; }
+.caption h2 { margin: 3px 0 4px; font: 600 18px/1.15 var(--font-cond); text-wrap: balance; }
+.caption p { margin: 0; font-size: 13px; color: var(--muted); }
+.readout { position: absolute; right: 12px; bottom: 10px; font: 11px/1 var(--font-mono); color: var(--muted); pointer-events: none; font-variant-numeric: tabular-nums; }
+.err { position: absolute; left: 12px; right: 12px; bottom: 34px; background: var(--bad); color: var(--surface); border-radius: 6px; padding: 10px 12px; font-size: 13px; }
+.time { grid-area: time; background: var(--surface); border-top: 1px solid var(--line); padding-block: 10px 12px; display: grid; gap: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.time-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.transport { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.states { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.states button { padding: 6px 9px; font-size: 12px; }
+.states .code { font: 600 11px/1 var(--font-mono); color: var(--accent); margin-right: 5px; }
+.states button.is-active { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.states button.is-active .code { color: inherit; }
+#seq { width: 100%; accent-color: var(--accent); margin: 0; }
+.side { grid-area: side; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--line); padding: 4px 16px 28px; }
+.side h2 { margin: 18px 0 6px; font: 600 13px/1.2 var(--font-cond); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.note { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+.checks { list-style: none; margin: 0; padding: 0; }
+.chk { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 3px 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.chk .pill { align-self: start; min-width: 52px; text-align: center; font: 600 10px/1 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; padding: 4px 5px; border-radius: 3px; color: var(--surface); background: var(--ok); }
+.chk.is-warn .pill { background: var(--warn); } .chk.is-bad .pill { background: var(--bad); } .chk.is-info .pill { background: var(--info); }
+.chk .lbl { font-weight: 500; min-width: 0; }
+.chk .ref { font: 500 11px/1 var(--font-mono); color: var(--muted); }
+.chk .val { grid-column: 2 / 4; font: 12.5px/1.35 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.toggles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.toggles label { display: flex; gap: 7px; align-items: center; cursor: pointer; }
+.toggles input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.param { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; padding: 6px 0; }
+.param label { font-weight: 500; }
+.param .ref { font: 11px/1 var(--font-mono); color: var(--muted); margin-left: 6px; }
+.param output { font: 12.5px/1.4 var(--font-mono); font-variant-numeric: tabular-nums; }
+.param input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.json { margin: 8px 0 0; padding: 8px; max-height: 160px; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; font: 11.5px/1.4 var(--font-mono); white-space: pre; }
+.about p { margin: 0 0 8px; font-size: 13px; color: var(--muted); max-width: 65ch; }
+@media (max-width: 880px) {
+  .app { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "head" "stage" "time" "side"; }
+  .stage { height: 62vh; min-height: 340px; }
+  .side { border-left: 0; border-top: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .caption { padding: 8px 10px; } .caption p { font-size: 12px; }
+}
+.bare .bar, .bare .side, .bare .time, .bare .readout { display: none; }
+.bare .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "stage"; height: 100%; }
+.bare .stage { height: 100%; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="brand">
+      <span class="mark">FoldCade</span>
+      <h1 data-i18n="h1">Maquette 3D : borne qui se retourne</h1>
+      <span class="meta" data-i18n="meta">LOD0 · itération 0007 · concept C2</span>
+    </div>
+    <div class="bar-tools">
+      <div class="group" role="group" aria-label="Vues">
+        <button type="button" data-view="iso" data-i18n="vIso">3/4</button>
+        <button type="button" data-view="front" data-i18n="vFront">Face</button>
+        <button type="button" data-view="side" data-i18n="vSide">Profil</button>
+        <button type="button" data-view="top" data-i18n="vTop">Dessus</button>
+      </div>
+      <div class="group" role="group" aria-label="Langue / Language">
+        <button type="button" id="langFr" aria-pressed="true">FR</button>
+        <button type="button" id="langEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main class="stage" id="stage">
+    <div class="caption" aria-live="polite"><div class="code" id="capCode">E4</div><h2 id="capTitle"></h2><p id="capText"></p></div>
+    <div class="readout" id="readout"></div>
+    <div class="err" id="err" hidden></div>
+  </main>
+  <footer class="time">
+    <div class="time-row">
+      <div class="transport">
+        <button type="button" id="btnClose" data-i18n="close">Ranger</button>
+        <button type="button" id="btnOpen" class="primary" data-i18n="open">Ouvrir</button>
+        <button type="button" id="btnLoop" aria-pressed="false" data-i18n="loop">Boucle</button>
+        <select id="speed" aria-label="Vitesse"><option value="0.5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option></select>
+      </div>
+      <ol class="states" id="states"></ol>
+    </div>
+    <input type="range" id="seq" min="0" max="4" step="0.001" value="4" aria-label="Position dans la séquence">
+  </footer>
+  <aside class="side">
+    <section>
+      <h2 data-i18n="checksH">Vérifications</h2>
+      <p class="note" data-i18n="checksNote"></p>
+      <ul class="checks" id="checks"></ul>
+    </section>
+    <section>
+      <h2 data-i18n="displayH">Affichage</h2>
+      <div class="toggles">
+        <label for="tgXray"><input type="checkbox" id="tgXray"><span data-i18n="tgXray">Transparence</span></label>
+        <label for="tgSection"><input type="checkbox" id="tgSection"><span data-i18n="tgSection">Coupe médiane</span></label>
+        <label for="tgManikins"><input type="checkbox" id="tgManikins"><span data-i18n="tgManikins">Joueurs</span></label>
+        <label for="tgLabels"><input type="checkbox" id="tgLabels"><span data-i18n="tgLabels">Étiquettes</span></label>
+        <label for="tgWall"><input type="checkbox" id="tgWall" checked><span data-i18n="tgWall">Mur</span></label>
+      </div>
+    </section>
+    <section>
+      <h2 data-i18n="paramsH">Paramètres</h2>
+      <p class="note" data-i18n="paramsNote"></p>
+      <div id="params"></div>
+      <div class="row">
+        <button type="button" id="btnReset" data-i18n="reset">Réinitialiser</button>
+        <button type="button" id="btnCopy" data-i18n="copy">Copier la table (JSON)</button>
+      </div>
+      <p class="note" id="copyMsg" aria-live="polite"></p>
+      <pre class="json" id="json" hidden></pre>
+    </section>
+    <section class="about">
+      <h2 data-i18n="aboutH">À propos de ce modèle</h2>
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+    </section>
+  </aside>
+</div>
+<pre id="diag" hidden></pre>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const $ = (id) => document.getElementById(id);
+const DIAG = { errors: [] };
+function showError(msg) { DIAG.errors.push(String(msg)); const e = $('err'); e.textContent = String(msg); e.hidden = false; $('diag').textContent = JSON.stringify(DIAG); }
+window.addEventListener('error', (e) => showError(e.message));
+window.addEventListener('unhandledrejection', (e) => showError(e.reason && e.reason.message || e.reason));
+
+/* ------------------------------------------------------------------ */
+/* Table de paramètres (mm, kg, %, degrés) — reprise du schéma 0006   */
+/* ------------------------------------------------------------------ */
+const DEFAULTS = Object.freeze({
+  W: 760, D: 500, t: 18, tb: 8, td: 18, gap: 3, sideGap: 5,
+  floorIn: 60, pivotY: 905, plateOff: -45, modDepth: 450, deckH: 90, split: 50, drawerTravel: 220,
+  gapPS: 250, screenDiag: 27, tilt: 12, monDepth: 45, bezel: 12, marqueeH: 150, backChamfer: 120,
+  pcU: 160, pcV: 260, joyH: 72, buttons: 8,
+  stabX: 200,        // sortie de la plaque anti-basculement au sol (reste sous le pupitre)
+  casterInset: 60,
+  mBody: 20, mScreen: 6, mPC: 6, mDrawer: 6, mBase: 32, comp: 60, load: 750
+});
+const PARAM_UI = [
+  { k: 'W', min: 680, max: 800, step: 5, ref: 'FP2.2', fr: 'Largeur', en: 'Width' },
+  { k: 'pivotY', min: 850, max: 960, step: 5, ref: 'FP1.5', fr: 'Hauteur de l\'axe', en: 'Axis height' },
+  { k: 'modDepth', min: 380, max: 460, step: 5, ref: 'FP2.1', fr: 'Profondeur du module', en: 'Module depth' },
+  { k: 'split', min: 35, max: 65, step: 1, unit: ' %', ref: 'D19', fr: 'Part de la zone écran', en: 'Screen zone share' },
+  { k: 'drawerTravel', min: 0, max: 260, step: 5, ref: 'FP3.2', fr: 'Sortie du pupitre', en: 'Panel travel' },
+  { k: 'gapPS', min: 180, max: 320, step: 5, ref: 'FP1.6', fr: 'Pupitre → bas de l\'écran', en: 'Panel → screen bottom' },
+  { k: 'tilt', min: 0, max: 15, step: 1, unit: '°', ref: 'FP1.7', fr: 'Inclinaison de l\'écran', en: 'Screen tilt' },
+  { k: 'screenDiag', min: 24, max: 32, step: 1, unit: '″', ref: 'FP1.4', fr: 'Diagonale de l\'écran', en: 'Screen diagonal' },
+  { k: 'marqueeH', min: 80, max: 200, step: 5, ref: 'FP2.3', fr: 'Hauteur du fronton', en: 'Marquee height' },
+  { k: 'stabX', min: 0, max: 300, step: 10, ref: 'FP3.7', fr: 'Sortie de la plaque au sol', en: 'Floor plate reach' },
+  { k: 'comp', min: 0, max: 100, step: 5, unit: ' %', ref: 'FP2.6', fr: 'Compensation du poids', en: 'Weight balancing' },
+  { k: 'buttons', min: 6, max: 8, step: 2, unit: '', ref: 'FP1.2', fr: 'Boutons par joueur', en: 'Buttons per player' }
+];
+const MANIKINS = [{ key: 'mk1', S: 1530, side: -1, color: 0x8ea3b8 }, { key: 'mk2', S: 1880, side: 1, color: 0x9a8fb8 }];
+const DOOR_ANGLE = 100 * Math.PI / 180;
+
+const T = {
+  fr: {
+    docTitle: 'FoldCade Maquette C2', h1: 'Maquette 3D : borne qui se retourne', meta: 'LOD0 · itération 0007 · concept C2',
+    vIso: '3/4', vFront: 'Face', vSide: 'Profil', vTop: 'Dessus',
+    close: 'Ranger', open: 'Ouvrir', loop: 'Boucle', speed: 'Vitesse', seq: 'Position dans la séquence',
+    checksH: 'Vérifications', checksNote: 'Recalculées à chaque changement, avec la même géométrie de côté que le schéma 0006. Masses estimées.',
+    displayH: 'Affichage', tgXray: 'Transparence', tgSection: 'Coupe médiane', tgManikins: 'Joueurs', tgLabels: 'Étiquettes', tgWall: 'Mur',
+    paramsH: 'Paramètres', paramsNote: 'Table de paramètres unique ; le modèle se reconstruit à chaque changement.',
+    reset: 'Réinitialiser', copy: 'Copier la table (JSON)', copied: 'Table copiée.', copyFail: 'Copie refusée par le navigateur : sélectionnez la table ci-dessous.',
+    aboutH: 'À propos de ce modèle',
+    about1: 'Concept C2 : le module d\'arcade se retourne de 180° par l\'avant autour d\'un axe central et se range tête en bas dans le meuble. Moitié arrière pour l\'écran, moitié avant pour le pupitre ; le pupitre est un tiroir sur toute la profondeur. Une plaque au ras du sol sort toute seule à la fin du retournement et reste sous le pupitre, là où les pieds des joueurs ne vont pas.',
+    about2: 'Volumes simplifiés (LOD0), masses estimées, verrous et câble de la plaque figurés seulement. Ne construisez pas d\'après ce modèle.',
+    states: ['Meuble fermé', 'Portes ouvertes', 'Retournement', 'Borne', 'Pupitre sorti'],
+    cap: [
+      (P, G) => `Meuble de ${fmt(G.Hc)} × ${fmt(P.W)} × ${fmt(P.D)} mm. Le module est rangé tête en bas ; son plateau forme le dessus du meuble. Verrou de rangement engagé.`,
+      () => 'On ouvre les portes et on déverrouille : le passage avant est libre. Le pupitre est rentré et bloqué.',
+      () => 'Le module tourne de 180° autour de l\'axe et sort par l\'avant ; rien ne passe derrière. Dans les 60 derniers degrés, la plaque anti-basculement sort toute seule, tirée par un câble enroulé sur l\'axe.',
+      (P, G) => `Borne de ${fmt(G.hOpen)} mm : verrous hauts engagés, portes refermées, écran allumé. La plaque est sortie au ras du sol.`,
+      (P) => `Le pupitre sort de ${fmt(P.drawerTravel)} mm et se bloque : commandes à l'avant, bois plein qui sort de sous l'écran. La plaque reste en retrait du bord du pupitre : les pieds des joueurs ne la touchent pas.`
+    ],
+    pill: { ok: 'OK', warn: 'À revoir', bad: 'Hors spec', info: 'Info' },
+    ck: {
+      env: 'Meuble fermé (H × L × P)', hopen: 'Hauteur en mode borne', ptop: 'Dessus du pupitre', scrc: 'Centre de l\'écran', tilt: 'Inclinaison de l\'écran',
+      split: 'Profondeur écran / pupitre', pd: 'Pupitre : commandes et plateau sorti', engage: 'Guidage du tiroir sorti',
+      stow: 'Module rangé dans le meuble', floor: 'Garde au fond pendant la bascule', wall: 'Recul vers le mur pendant la bascule',
+      front: 'Place devant le meuble pendant la bascule', width: 'Jeu module ↔ flancs (pincement)', pc: 'PC logé dans le module',
+      free: 'Sans verrou, le module bascule dès', lock: 'Effort sur le verrou avant (750 N au bord)',
+      plate: 'Plaque au sol en retrait du bord du pupitre', stab: 'Non-basculement du meuble, 750 N au bord',
+      handle: 'Effort au fronton pendant la manœuvre', mass: 'Masse estimée', door: 'Passage d\'une porte de 700 mm', gaze: 'Regard vers le centre de l\'écran'
+    },
+    v: {
+      mustLock: (n, kg) => `${fmt(n)} N (≈ ${fmt(kg)} kg) : verrou obligatoire`, lock: (n, arm) => `${fmt(n)} N au bras de ${fmt(arm)} mm`,
+      stab: (f, f0) => `× ${f} avec la plaque · sans × ${f0}`, handle: (a, b, need) => `${fmt(a)} N sans compensation · ${fmt(b)} N avec · ≥ ${fmt(need)} % requis`,
+      pc: (m, ok) => `PC 13–15 L : ${ok ? 'marge' : 'manque'} ${fmt(Math.abs(m))} mm`, pd: (c, t) => `${fmt(c)} mm de commandes · ${fmt(t)} mm devant l'écran`,
+      split: (a, b) => `écran ${fmt(a)} mm · pupitre ${fmt(b)} mm`, engage: (e, pct, over) => over ? 'sortie plus longue que la zone sous l\'écran' : `${fmt(e)} mm restent guidés (${fmt(pct)} %)`,
+      wall: (v) => v >= 0 ? `aucun (marge ${fmt(v)} mm)` : `${fmt(-v)} mm derrière le meuble`, plate: (d, toe) => (d >= 0 ? `${fmt(d)} mm en retrait du bord` : `dépasse le bord de ${fmt(-d)} mm`) + ` · pointes de pied à ${fmt(toe)} mm`,
+      width: (g) => `${fmt(g)} mm de chaque côté`, door: (v) => `passe de profil (${v} mm)`, gaze: (a1, a2) => `5e F ${a1}° · 95e H ${a2}°`
+    },
+    tags: { mod: 'Module : écran, fronton, PC', drawer: 'Pupitre-tiroir : commandes + bois plein', axle: 'Axe sur tourillons', plate: 'Plaque anti-basculement (sous le pupitre)', locks: 'Verrous de position haute', doors: 'Portes ouvertes pendant le retournement', mk1: '5e centile femme · 1 530 mm', mk2: '95e centile homme · 1 880 mm' }
+  },
+  en: {
+    docTitle: 'FoldCade C2 Model', h1: '3D model: flipping arcade', meta: 'LOD0 · iteration 0007 · concept C2',
+    vIso: '3/4', vFront: 'Front', vSide: 'Side', vTop: 'Top',
+    close: 'Stow', open: 'Open', loop: 'Loop', speed: 'Speed', seq: 'Position in the sequence',
+    checksH: 'Checks', checksNote: 'Recomputed on every change, with the same side geometry as schematic 0006. Estimated masses.',
+    displayH: 'Display', tgXray: 'See-through', tgSection: 'Mid section', tgManikins: 'Players', tgLabels: 'Labels', tgWall: 'Wall',
+    paramsH: 'Parameters', paramsNote: 'Single parameter table; the model rebuilds on every change.',
+    reset: 'Reset', copy: 'Copy the table (JSON)', copied: 'Table copied.', copyFail: 'The browser refused the copy: select the table below.',
+    aboutH: 'About this model',
+    about1: 'Concept C2: the arcade module flips 180° forward around a central axis and stows upside down inside the cabinet. Rear half for the screen, front half for the control panel; the panel is a full-depth drawer. A floor-level plate slides out by itself at the end of the flip and stays under the panel, where the players\' feet do not go.',
+    about2: 'Simplified volumes (LOD0), estimated masses, locks and plate cable only shown schematically. Do not build from this model.',
+    states: ['Closed cabinet', 'Doors open', 'Flipping', 'Arcade', 'Panel out'],
+    cap: [
+      (P, G) => `Cabinet of ${fmt(G.Hc)} × ${fmt(P.W)} × ${fmt(P.D)} mm. The module is stowed upside down; its plate is the cabinet top. Stow lock engaged.`,
+      () => 'Open the doors and unlock: the front passage is clear. The panel is in and locked.',
+      () => 'The module rotates 180° around the axis and comes out through the front; nothing goes behind. In the last 60 degrees, the anti-tip plate slides out by itself, pulled by a cable wound on the axis.',
+      (P, G) => `Arcade of ${fmt(G.hOpen)} mm: high locks engaged, doors closed, screen on. The plate is out at floor level.`,
+      (P) => `The panel slides out ${fmt(P.drawerTravel)} mm and locks: controls at the front, solid wood coming out from under the screen. The plate stays behind the panel's edge: the players' feet do not touch it.`
+    ],
+    pill: { ok: 'OK', warn: 'Review', bad: 'Out of spec', info: 'Info' },
+    ck: {
+      env: 'Closed cabinet (H × W × D)', hopen: 'Height in arcade mode', ptop: 'Control panel top', scrc: 'Screen centre height', tilt: 'Screen tilt',
+      split: 'Screen / panel depth', pd: 'Panel: controls and surface out', engage: 'Drawer guiding when out',
+      stow: 'Module stowed in the cabinet', floor: 'Floor clearance while flipping', wall: 'Move towards the wall while flipping',
+      front: 'Room needed in front while flipping', width: 'Module ↔ sides gap (pinching)', pc: 'PC housed in the module',
+      free: 'Without a lock, the module flips from', lock: 'Load on the front lock (750 N at the edge)',
+      plate: 'Floor plate behind the panel edge', stab: 'Cabinet tipping, 750 N at the edge',
+      handle: 'Force at the marquee while flipping', mass: 'Estimated mass', door: 'Through a 700 mm door', gaze: 'Gaze to the screen centre'
+    },
+    v: {
+      mustLock: (n, kg) => `${fmt(n)} N (≈ ${fmt(kg)} kg): lock required`, lock: (n, arm) => `${fmt(n)} N at a ${fmt(arm)} mm lever arm`,
+      stab: (f, f0) => `× ${f} with the plate · without × ${f0}`, handle: (a, b, need) => `${fmt(a)} N unbalanced · ${fmt(b)} N balanced · ≥ ${fmt(need)} % needed`,
+      pc: (m, ok) => `13–15 L PC: ${ok ? 'margin' : 'short by'} ${fmt(Math.abs(m))} mm`, pd: (c, t) => `${fmt(c)} mm of controls · ${fmt(t)} mm in front of the screen`,
+      split: (a, b) => `screen ${fmt(a)} mm · panel ${fmt(b)} mm`, engage: (e, pct, over) => over ? 'travel longer than the zone under the screen' : `${fmt(e)} mm stay guided (${fmt(pct)}%)`,
+      wall: (v) => v >= 0 ? `none (margin ${fmt(v)} mm)` : `${fmt(-v)} mm behind the cabinet`, plate: (d, toe) => (d >= 0 ? `${fmt(d)} mm behind the edge` : `sticks out ${fmt(-d)} mm past the edge`) + ` · toes ${fmt(toe)} mm away`,
+      width: (g) => `${fmt(g)} mm each side`, door: (v) => `goes through sideways (${v} mm)`, gaze: (a1, a2) => `5th F ${a1}° · 95th M ${a2}°`
+    },
+    tags: { mod: 'Module: screen, marquee, PC', drawer: 'Drawer panel: controls + solid wood', axle: 'Axis on stub axles', plate: 'Anti-tip plate (under the panel)', locks: 'High-position locks', doors: 'Doors open during the flip', mk1: '5th percentile woman · 1,530 mm', mk2: '95th percentile man · 1,880 mm' }
+  }
+};
+
+const qs = new URLSearchParams(location.search);
+let lang = qs.get('lang') || ((navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+if (lang !== 'fr' && lang !== 'en') lang = 'fr';
+const tr = () => T[lang];
+function fmt(v, d = 0) { return new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { maximumFractionDigits: d, minimumFractionDigits: d }).format(v); }
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+if (qs.get('bare') === '1') document.documentElement.classList.add('bare');
+
+let P = { ...DEFAULTS };
+try { const s = JSON.parse(localStorage.getItem('foldcade-iter0007-params') || 'null'); if (s) P = { ...DEFAULTS, ...s }; } catch (e) { /* stockage indisponible */ }
+for (const p of PARAM_UI) if (qs.has(p.k)) P[p.k] = Number(qs.get(p.k));
+
+/* ------------------------------------------------------------------ */
+/* Géométrie de côté (identique au schéma 0006) + cotes 3D            */
+/* ------------------------------------------------------------------ */
+function polyCentroid(pts) {
+  let A = 0, cx = 0, cy = 0;
+  for (let i = 0; i < pts.length; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length], c = x0 * y1 - x1 * y0; A += c; cx += (x0 + x1) * c; cy += (y0 + y1) * c; }
+  A /= 2; return [cx / (6 * A), cy / (6 * A)];
+}
+function derive(P) {
+  const G = {}, r = Math.PI / 180, a = P.plateOff;
+  G.a = a; G.xIn0 = P.tb; G.xIn1 = P.D - P.td; G.xp = (G.xIn0 + G.xIn1) / 2; G.Hc = P.pivotY - a;
+  G.ub = -P.modDepth / 2; G.uf = P.modDepth / 2; G.vPlTop = a + 18; G.vPanel = a + P.deckH;
+  const k = P.screenDiag * 25.4 / Math.hypot(16, 9);
+  G.scrW = 16 * k; G.scrH = 9 * k; G.monW = G.scrW + 2 * P.bezel; G.monH = G.scrH + 2 * P.bezel;
+  const t = P.tilt * r; G.t = t;
+  G.uBnd = G.ub + P.modDepth * P.split / 100; G.zScreen = G.uBnd - G.ub; G.zPanel = G.uf - G.uBnd;
+  G.uPr = G.uBnd; G.uD0 = G.ub + 10; G.vShelf = G.vPanel + 14;
+  G.uSb = G.uBnd; G.vSb = G.vPanel + P.gapPS;
+  G.uSt = G.uSb - G.monH * Math.sin(t); G.vSt = G.vSb + G.monH * Math.cos(t);
+  G.vMq0 = G.vSt + 15; G.vTop = G.vMq0 + P.marqueeH; G.uMq = G.uSt + 45;
+  G.ch = Math.max(0, Math.min(P.backChamfer, G.vTop - G.vSb, G.uMq - G.ub - 10));
+  const ch = G.ch;
+  G.body = [[G.ub, a], [G.uf, a], [G.uf, a + 18], [G.ub + 8, a + 18], [G.ub + 8, G.vPanel + 2], [G.uBnd, G.vPanel + 2], [G.uSb, G.vSb], [G.uSt, G.vSt], [G.uMq, G.vMq0], [G.uMq, G.vTop], [G.ub + ch, G.vTop], [G.ub, G.vTop - ch]];
+  const n = [-Math.cos(t), -Math.sin(t)];
+  G.mon = [[G.uSb, G.vSb], [G.uSt, G.vSt], [G.uSt + n[0] * P.monDepth, G.vSt + n[1] * P.monDepth], [G.uSb + n[0] * P.monDepth, G.vSb + n[1] * P.monDepth]];
+  G.scrC = [(G.uSb + G.uSt) / 2, (G.vSb + G.vSt) / 2];
+  const m3 = G.mon[3], m2 = G.mon[2];
+  const frontLimit = (v) => v <= m3[1] ? G.uBnd - 12 : m3[0] + (v - m3[1]) * (m2[0] - m3[0]) / (m2[1] - m3[1]) - 8;
+  G.pcU0 = G.ub + 14; G.pcV0 = G.vShelf + 2;
+  const tryFit = (w, h) => { const v1 = G.pcV0 + h; if (v1 > G.vSt - 10) return -Infinity; return frontLimit(v1) - (G.pcU0 + w); };
+  const mA = tryFit(P.pcU, P.pcV), mB = tryFit(P.pcV, P.pcU);
+  const dims = mB > mA ? [P.pcV, P.pcU] : [P.pcU, P.pcV];
+  G.pcMargin = Math.max(mA, mB); G.pcFit = G.pcMargin >= 0; G.pc = [G.pcU0, G.pcV0, dims[0], dims[1]];
+  G.doorTop = P.pivotY + a - 3; G.bodyC = polyCentroid(G.body); G.handle = [G.uMq, G.vTop];
+  // 3D
+  G.W2 = P.W / 2; G.Wi2 = G.W2 - P.t;                 // flancs du meuble
+  G.Wm2 = G.Wi2 - P.sideGap;                          // module (flancs compris)
+  G.Wim2 = G.Wm2 - 18;                                // intérieur du module
+  G.Wd2 = G.Wim2 - 13;                                // caisson du tiroir
+  G.zp = G.xp - P.D;                                  // axe, en z
+  return G;
+}
+function boxPts(u0, u1, v0, v1) { return [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]; }
+function drawerPts(G, s) { return boxPts(G.uD0 + s, G.uf + s, G.a + 19, G.vPanel); }
+function pcPts(G) { const [u, v, w, h] = G.pc; return boxPts(u, u + w, v, v + h); }
+function joyPts(G, s) { const u = G.uf - 18 - 100 + s; return [[u, G.vPanel], [u, G.vPanel + P.joyH]]; }
+function modCG(G, s) {
+  const m = [[P.mBody, G.bodyC], [P.mScreen, G.scrC], [P.mPC, [G.pc[0] + G.pc[2] / 2, G.pc[1] + G.pc[3] / 2]], [P.mDrawer, [(G.uD0 + G.uf) / 2 + s, (G.a + 18 + G.vPanel) / 2]]];
+  let M = 0, u = 0, v = 0; for (const [mm, [uu, vv]] of m) { M += mm; u += mm * uu; v += mm * vv; }
+  return { m: M, c: [u / M, v / M] };
+}
+function W2d(G, th, p) { const c = Math.cos(th), s = Math.sin(th); return [G.xp + p[0] * c + p[1] * s, P.pivotY - p[0] * s + p[1] * c]; }
+function allPts(G, s) { return [...G.body, ...G.mon, ...drawerPts(G, s), ...pcPts(G), ...joyPts(G, s)]; }
+function analyse(G) {
+  const pts = allPts(G, 0), g = 9.81;
+  let minY = Infinity, minX = Infinity, maxX = -Infinity, backMin = Infinity, tMax = 0;
+  const cg0 = modCG(G, 0), rH = Math.hypot(G.handle[0], G.handle[1]);
+  for (let d = 0; d <= 180; d += 1) {
+    const th = d * Math.PI / 180;
+    for (const p of pts) { const [x, y] = W2d(G, th, p); if (y < minY) minY = y; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < G.Hc && x - G.xIn0 < backMin) backMin = x - G.xIn0; }
+    const [xc] = W2d(G, th, cg0.c); tMax = Math.max(tMax, Math.abs(cg0.m * g * (xc - G.xp) / 1000));
+  }
+  const stowed = pts.map((p) => W2d(G, Math.PI, p));
+  const stowOk = stowed.every(([x, y]) => x >= G.xIn0 + 3 && x <= G.xIn1 - 3 && y >= P.floorIn + 3 && y <= G.Hc + 0.5);
+  const stowFloor = Math.min(...stowed.map((q) => q[1])) - P.floorIn;
+  return { floor: minY - P.floorIn, wall: minX, back: backMin, front: maxX - P.D, tMax, rH, stowOk, stowFloor,
+    fNo: tMax / (rH / 1000), fComp: tMax * (1 - P.comp / 100) / (rH / 1000), need: Math.max(0, 100 * (1 - 100 * (rH / 1000) / tMax)) };
+}
+
+/* ------------------------------------------------------------------ */
+/* Scène                                                              */
+/* ------------------------------------------------------------------ */
+const stage = $('stage');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
+catch (e) { showError(lang === 'fr' ? 'WebGL n\'est pas disponible : la vue 3D ne peut pas s\'afficher.' : 'WebGL is not available: the 3D view cannot be shown.'); throw e; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.localClippingEnabled = true;
+stage.prepend(renderer.domElement);
+const labelRenderer = new CSS2DRenderer(); labelRenderer.domElement.className = 'labels'; stage.appendChild(labelRenderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 20, 30000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 700; controls.maxDistance = 9000; controls.maxPolarAngle = Math.PI * 0.495;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f88, 1.25));
+const sun = new THREE.DirectionalLight(0xffffff, 2.3);
+sun.position.set(1800, 3300, 2600); sun.target.position.set(0, 700, -200); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -1900, right: 1900, top: 2300, bottom: -1100, near: 600, far: 9000 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 1.5; scene.add(sun, sun.target);
+const fill = new THREE.DirectionalLight(0xffffff, 0.55); fill.position.set(-2600, 1500, 900); scene.add(fill);
+const clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+const MATS = []; const std = (o) => { const m = new THREE.MeshStandardMaterial(o); MATS.push(m); return m; };
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function woodTexture() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d'); const rand = rng(4);
+  g.fillStyle = '#c99f6f'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 64; i++) { g.strokeStyle = `rgba(112,72,36,${0.05 + rand() * 0.09})`; g.lineWidth = 1 + rand() * 2.2; g.beginPath(); const y0 = rand() * 256; g.moveTo(0, y0); for (let x = 0; x <= 256; x += 16) g.lineTo(x, y0 + Math.sin(x / 38 + i) * 3 + (rand() - 0.5) * 2); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+const screenCanvas = document.createElement('canvas'); screenCanvas.width = 640; screenCanvas.height = 360;
+const marqueeCanvas = document.createElement('canvas'); marqueeCanvas.width = 1024; marqueeCanvas.height = 220;
+function drawScreen() {
+  const g = screenCanvas.getContext('2d'), W = 640, H = 360, bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0f1530'); bg.addColorStop(1, '#2a1f45'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#f08a3e'; for (let i = 0; i < 6; i++) g.fillRect(250 + i * 4, 70 + i * 10, 140 - i * 8, 8);
+  g.fillStyle = '#1d6f8f'; g.beginPath(); g.moveTo(0, H); [[0, 250], [90, 170], [170, 230], [260, 150], [360, 220], [450, 160], [560, 230], [640, 190]].forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(W, H); g.fill();
+  g.strokeStyle = 'rgba(240,138,62,.55)'; g.lineWidth = 2;
+  for (let i = 0; i < 9; i++) { const y = 262 + i * i * 1.6; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  for (let i = -8; i <= 8; i++) { g.beginPath(); g.moveTo(320 + i * 14, 262); g.lineTo(320 + i * 90, H); g.stroke(); }
+  g.textAlign = 'center'; g.fillStyle = '#ffd9b8'; g.font = '700 54px "IBM Plex Mono", monospace'; g.fillText('FOLDCADE', 320, 62);
+  g.fillStyle = '#ffffff'; g.font = '600 22px "IBM Plex Mono", monospace'; g.fillText('PRESS START', 320, 330);
+}
+function drawMarquee() {
+  const g = marqueeCanvas.getContext('2d'), W = 1024, H = 220; g.fillStyle = '#16191d'; g.fillRect(0, 0, W, H);
+  const gr = g.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, '#f08a3e'); gr.addColorStop(1, '#ffc46b');
+  g.fillStyle = gr; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 132px "IBM Plex Sans Condensed", "Arial Narrow", sans-serif'; g.fillText('FOLDCADE', W / 2, H / 2 + 6);
+  g.fillStyle = '#f08a3e'; g.fillRect(40, H - 22, W - 80, 4);
+}
+drawScreen(); drawMarquee();
+const screenTex = new THREE.CanvasTexture(screenCanvas); screenTex.colorSpace = THREE.SRGBColorSpace;
+const marqueeTex = new THREE.CanvasTexture(marqueeCanvas); marqueeTex.colorSpace = THREE.SRGBColorSpace;
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawScreen(); drawMarquee(); screenTex.needsUpdate = true; marqueeTex.needsUpdate = true; });
+const MAT = {
+  wood: std({ color: 0xffffff, map: woodTexture(), roughness: 0.62 }), ply: std({ color: 0xd9bd8f, roughness: 0.7 }), board: std({ color: 0xa98a63, roughness: 0.8 }),
+  charcoal: std({ color: 0x2a2e34, roughness: 0.62 }), panel: std({ color: 0x23272c, roughness: 0.45 }), black: std({ color: 0x0d0f12, roughness: 0.35 }),
+  steel: std({ color: 0x9aa3ab, metalness: 0.6, roughness: 0.35 }), rubber: std({ color: 0x1b1b1b, roughness: 0.9 }), plateM: std({ color: 0x3a3f45, metalness: 0.4, roughness: 0.5 }),
+  accent: std({ color: 0xe0601f, roughness: 0.45 }), p2: std({ color: 0x2386ad, roughness: 0.45 }), pc: std({ color: 0x5a646f, roughness: 0.5, metalness: 0.2 }), white: std({ color: 0xe9e7e1, roughness: 0.5 }),
+  lockOn: std({ color: 0x2c9a5b, roughness: 0.4 }), lockOff: std({ color: 0xd23a2a, roughness: 0.4 }),
+  screen: std({ color: 0x050608, roughness: 0.2, emissive: 0xffffff, emissiveMap: screenTex, emissiveIntensity: 0 }),
+  marquee: std({ color: 0x15181c, roughness: 0.4, emissive: 0xffffff, emissiveMap: marqueeTex, emissiveIntensity: 0 })
+};
+const btnMats = [0xe0601f, 0xf2c14e, 0x2386ad, 0xe9e7e1].map((c) => std({ color: c, roughness: 0.4 }));
+const edgeMat = new THREE.LineBasicMaterial({ color: 0x15181b, transparent: true, opacity: 0.32 }); MATS.push(edgeMat);
+function xrayOf(m) { if (!m.userData.x) { const x = m.clone(); x.transparent = true; x.opacity = 0.13; x.depthWrite = false; MATS.push(x); m.userData.x = x; } return m.userData.x; }
+const floorMat = std({ color: 0xd4d9d1, roughness: 0.95 }), wallMat = std({ color: 0xeef0ec, roughness: 1 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), floorMat); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(4200, 2600), wallMat); wall.receiveShadow = true; scene.add(wall);
+let grid = null;
+
+/* ------------------------------------------------------------------ */
+/* Construction                                                       */
+/* ------------------------------------------------------------------ */
+let M = null;
+function grp(parent, name, x = 0, y = 0, z = 0) { const g = new THREE.Group(); g.name = name; g.position.set(x, y, z); parent.add(g); return g; }
+function finish(m, mat, o) { m.castShadow = true; m.receiveShadow = true; m.userData = { matN: mat, shell: !!o.shell }; if (o.edges !== false && !Array.isArray(mat)) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 20), edgeMat)); return m; }
+function B(parent, name, x0, x1, y0, y1, z0, z1, mat, o = {}) {
+  const sx = x1 - x0, sy = y1 - y0, sz = z1 - z0; if (sx <= 0.5 || sy <= 0.5 || sz <= 0.5) return null;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat); m.name = name; m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  parent.add(finish(m, mat, o)); return m;
+}
+function C(parent, name, r, h, axis, x, y, z, mat, o = {}) {
+  const m = new THREE.Mesh(o.sphere ? new THREE.SphereGeometry(r, 24, 16) : new THREE.CylinderGeometry(r, r, h, 28), mat);
+  if (axis === 'x') m.rotation.z = Math.PI / 2; else if (axis === 'z') m.rotation.x = Math.PI / 2;
+  m.position.set(x, y, z); m.name = name; parent.add(finish(m, mat, { edges: false, ...o })); return m;
+}
+/* Planche entre deux points du profil (u, v), décalée vers l'intérieur du module */
+function plank(parent, name, p0, p1, th, x0, x1, mat, inner, o = {}) {
+  const du = p1[0] - p0[0], dv = p1[1] - p0[1], L = Math.hypot(du, dv);
+  let nu = -dv / L, nv = du / L; const mu = (p0[0] + p1[0]) / 2, mv = (p0[1] + p1[1]) / 2;
+  if (nu * (inner[0] - mu) + nv * (inner[1] - mv) < 0) { nu = -nu; nv = -nv; }
+  const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, th, L), mat); m.name = name;
+  m.position.set((x0 + x1) / 2, mv + nv * th / 2, mu + nu * th / 2); m.rotation.x = Math.atan2(-dv, du);
+  parent.add(finish(m, mat, o)); m.userData.out = [-nu, -nv]; return m;
+}
+function sidePanel(parent, name, pts, xRight, th, mat) {
+  const shape = new THREE.Shape(pts.map(([u, v]) => new THREE.Vector2(u, v)));
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: th, bevelEnabled: false }); geo.rotateY(-Math.PI / 2);
+  const m = new THREE.Mesh(geo, mat); m.name = name; m.position.x = xRight; parent.add(finish(m, mat, { shell: true })); return m;
+}
+function tag(parent, key, x, y, z) { const div = document.createElement('div'); div.className = 'tag3d'; div.textContent = tr().tags[key]; const o = new CSS2DObject(div); o.position.set(x, y, z); parent.add(o); M.tags.push({ o, key }); return o; }
+
+function build() {
+  const G = derive(P);
+  if (M) disposeModel();
+  M = { G, tags: [], mk: [], locks: [] };
+  M.A = analyse(G);
+  const root = new THREE.Group(); M.root = root;
+  const a = G.a, W2 = G.W2, Wi2 = G.Wi2, Wm2 = G.Wm2, Wim2 = G.Wim2, Wd2 = G.Wd2, t = P.t;
+
+  // --- Meuble (fixe)
+  B(root, 'flanc-g', -W2, -Wi2, 12, G.Hc, -P.D, -P.td, MAT.wood, { shell: true });
+  B(root, 'flanc-d', Wi2, W2, 12, G.Hc, -P.D, -P.td, MAT.wood, { shell: true });
+  B(root, 'dos', -Wi2, Wi2, P.floorIn - 18, G.Hc, -P.D, -P.D + P.tb, MAT.board, { shell: true });
+  B(root, 'fond', -Wi2, Wi2, P.floorIn - 18, P.floorIn, -P.D + P.tb, -P.td, MAT.wood, { shell: true });
+  for (const sx of [-1, 1]) for (const z of [-P.D + 55, -P.casterInset]) C(root, 'roulette', 20, 18, 'x', sx * (W2 - 60), 20, z, MAT.rubber);
+  for (const sx of [-1, 1]) B(root, 'guide-plaque', sx * 150 - 20, sx * 150 + 20, 12, P.floorIn - 18, -P.D + 60, -40, MAT.steel, { edges: false });
+  // axe : tourillons portés par les flancs
+  for (const sx of [-1, 1]) C(root, 'tourillon', 24, 5, 'x', sx * (Wi2 - 2.5), P.pivotY, G.zp, MAT.steel);
+  // verrous de position haute (avant) et butées arrière, entre flanc du module et flanc du meuble
+  for (const sx of [-1, 1]) {
+    const lk = B(root, 'verrou-haut', sx > 0 ? Wi2 - 4 : -Wi2, sx > 0 ? Wi2 : -Wi2 + 4, P.pivotY + a - 34, P.pivotY + a - 4, G.zp + G.uf - 48, G.zp + G.uf - 10, MAT.lockOn, { edges: false });
+    M.locks.push(lk);
+    B(root, 'butee-arriere', sx > 0 ? Wi2 - 4 : -Wi2, sx > 0 ? Wi2 : -Wi2 + 4, P.pivotY + a - 30, P.pivotY + a - 2, G.zp + G.ub + 12, G.zp + G.ub + 44, MAT.black, { edges: false });
+  }
+  // portes
+  M.doorL = grp(root, 'porte-g', -W2 + P.gap / 2, 0, 0);
+  B(M.doorL, 'porte-g', 0, W2 - P.gap, P.floorIn - 18, G.doorTop, -P.td, 0, MAT.wood, { shell: true });
+  M.doorR = grp(root, 'porte-d', W2 - P.gap / 2, 0, 0);
+  B(M.doorR, 'porte-d', -(W2 - P.gap), 0, P.floorIn - 18, G.doorTop, -P.td, 0, MAT.wood, { shell: true });
+  // plaque anti-basculement (sort au sol, reste sous le pupitre)
+  M.plate = grp(root, 'plaque');
+  // rangée, la plaque est cachée 58 mm en retrait sous le meuble ; elle avance de stabX + 40
+  B(M.plate, 'plaque', -280, 280, 0, 10, -380, -70, MAT.plateM);
+  B(M.plate, 'nez-plaque', -280, 280, 0, 8, -70, -58, MAT.accent, { edges: false });
+  for (const sx of [-1, 1]) B(M.plate, 'patin', sx * 240 - 25, sx * 240 + 25, -0.5, 0.5, -92, -72, MAT.rubber, { edges: false });
+
+  // --- Module (tourne autour de l'axe)
+  const mod = grp(root, 'module', 0, P.pivotY, G.zp); M.mod = mod;
+  const inner = [(G.ub + G.uBnd) / 2, (G.vShelf + G.vSb) / 2];
+  B(mod, 'plateau', -Wm2, Wm2, a, a + 18, G.ub, G.uf, MAT.wood, { shell: true });
+  const sil = [[G.ub, a + 18], [G.uf, a + 18], [G.uf, G.vPanel + 20], [G.uBnd, G.vPanel + 20], [G.uBnd, G.vSb], [G.uSt, G.vSt], [G.uMq, G.vMq0], [G.uMq + 15, G.vTop], [G.ub + G.ch, G.vTop], [G.ub, G.vTop - G.ch]];
+  sidePanel(mod, 'flanc-module-g', sil, -Wim2, 18, MAT.charcoal);
+  sidePanel(mod, 'flanc-module-d', sil, Wm2, 18, MAT.charcoal);
+  for (const sx of [-1, 1]) C(mod, 'palier', 30, 2, 'x', sx * (Wm2 + 1), 0, 0, MAT.black);
+  B(mod, 'dos-module', -Wim2, Wim2, a + 18, G.vTop - G.ch, G.ub, G.ub + 9, MAT.wood, { shell: true });
+  if (G.ch > 5) plank(mod, 'pan-coupe', [G.ub, G.vTop - G.ch], [G.ub + G.ch, G.vTop], 12, -Wim2, Wim2, MAT.charcoal, inner, { shell: true });
+  plank(mod, 'dessus-module', [G.ub + G.ch, G.vTop], [G.uMq + 15, G.vTop], 12, -Wim2, Wim2, MAT.charcoal, inner, { shell: true });
+  const mq = plank(mod, 'fronton', [G.uMq, G.vMq0], [G.uMq + 15, G.vTop], 12, -Wim2, Wim2, MAT.charcoal, inner, { shell: true });
+  const mqFace = new THREE.Mesh(new THREE.PlaneGeometry(2 * Wim2 - 20, G.vTop - G.vMq0 - 16), MAT.marquee);
+  mqFace.position.set(0, (G.vMq0 + G.vTop) / 2, G.uMq + 7.5 + 0.8); mqFace.rotation.x = Math.atan2(15, G.vTop - G.vMq0) ; mod.add(mqFace);
+  plank(mod, 'facade-hp', [G.uBnd, G.vPanel + 2], [G.uBnd, G.vSb], 12, -Wim2, Wim2, MAT.charcoal, inner, { shell: true });
+  for (const sx of [-1, 1]) C(mod, 'haut-parleur', 40, 1, 'z', sx * (Wim2 - 110), (G.vPanel + G.vSb) / 2 + 10, G.uBnd + 0.5, MAT.black);
+  B(mod, 'barre-ir', -110, 110, G.vSb - 34, G.vSb - 14, G.uBnd - 8, G.uBnd + 1, MAT.black, { edges: false });
+  B(mod, 'plancher-ecran', -Wim2, Wim2, G.vPanel + 2, G.vShelf, G.ub + 9, G.uBnd - 12, MAT.charcoal, { shell: true });
+  const mon = grp(mod, 'ecran', 0, G.vSb, G.uSb); mon.rotation.x = -G.t;
+  B(mon, 'moniteur', -G.monW / 2, G.monW / 2, 0, G.monH, -P.monDepth, 0, MAT.black);
+  for (const sx of [-1, 1]) B(mon, 'cache-ecran', sx > 0 ? G.monW / 2 : -Wim2, sx > 0 ? Wim2 : -G.monW / 2, 0, G.monH, -14, 0, MAT.charcoal, { shell: true });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(G.scrW, G.scrH), MAT.screen); face.position.set(0, G.monH / 2, 0.6); mon.add(face); M.screenFace = face;
+  const [pu, pv, pw, ph] = G.pc;
+  B(mod, 'pc', -Wim2 + 20, -Wim2 + 350, pv, pv + ph, pu, pu + pw, MAT.pc);
+  for (const sx of [-1, 1]) B(mod, 'rail-module', sx > 0 ? Wim2 - 7 : -Wim2, sx > 0 ? Wim2 : -Wim2 + 7, a + 40, a + 70, G.ub + 15, G.uf - 10, MAT.steel, { edges: false });
+
+  // --- Pupitre-tiroir (pleine profondeur)
+  const dr = grp(mod, 'tiroir'); M.drawer = dr;
+  B(dr, 'tiroir-fond', -Wd2, Wd2, a + 19, a + 31, G.uD0, G.uf - 18, MAT.ply);
+  for (const sx of [-1, 1]) {
+    B(dr, 'tiroir-cote', sx > 0 ? Wd2 - 12 : -Wd2, sx > 0 ? Wd2 : -Wd2 + 12, a + 31, G.vPanel - 15, G.uD0, G.uf - 18, MAT.ply);
+    B(dr, 'glissiere', sx > 0 ? Wd2 : -Wd2 - 6, sx > 0 ? Wd2 + 6 : -Wd2, a + 40, a + 70, G.uD0 + 10, G.uf - 30, MAT.steel, { edges: false });
+  }
+  B(dr, 'tiroir-dos', -Wd2 + 12, Wd2 - 12, a + 31, G.vPanel - 15, G.uD0, G.uD0 + 12, MAT.ply);
+  B(dr, 'facade-pupitre', -Wim2 + 2, Wim2 - 2, a + 19, G.vPanel, G.uf - 18, G.uf, MAT.charcoal);
+  B(dr, 'liseret', -Wim2 + 2, Wim2 - 2, G.vPanel - 4, G.vPanel, G.uf, G.uf + 1.5, MAT.accent, { edges: false });
+  B(dr, 'dessus-bois', -Wim2 + 3, Wim2 - 3, G.vPanel - 15, G.vPanel, G.uD0, G.uBnd, MAT.wood);
+  B(dr, 'dessus-commandes', -Wim2 + 3, Wim2 - 3, G.vPanel - 15, G.vPanel, G.uBnd, G.uf - 18, MAT.panel);
+  M.ctrl = [];
+  const zF = G.uf - 18;
+  for (const sx of [-1, 1]) {
+    const xP = sx * Wim2 / 2, pm = sx < 0 ? MAT.accent : MAT.p2, xJ = xP - 62, zJ = zF - 100;
+    C(dr, 'joystick-embase', 26, 2, 'y', xJ, G.vPanel + 1, zJ, MAT.black);
+    C(dr, 'joystick-tige', 4, P.joyH - 35, 'y', xJ, G.vPanel + (P.joyH - 35) / 2, zJ, MAT.black);
+    C(dr, 'joystick-boule', 17.5, 0, 'y', xJ, G.vPanel + P.joyH - 17.5, zJ, pm, { sphere: true });
+    const n = P.buttons / 2;
+    for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) {
+      const arc = (i > 0 && i < n - 1) ? 6 : 0;
+      C(dr, 'bouton', 14, 10, 'y', xP - 10 + i * 34 - (r ? 7 : 0), G.vPanel + 5, zF - (r ? 118 : 76) - arc, btnMats[(i + r) % btnMats.length]);
+    }
+    C(dr, 'start', 10, 7, 'y', xP + 30, G.vPanel + 3.5, G.uBnd + 30, MAT.white);
+    C(dr, 'credit', 10, 7, 'y', xP + 62, G.vPanel + 3.5, G.uBnd + 30, MAT.white);
+    M.ctrl.push({ joy: [xJ, G.vPanel + P.joyH - 17.5, zJ], btn: [xP + 40, G.vPanel + 12, zF - 97] });
+  }
+
+  // --- Joueurs, étiquettes, environnement
+  M.mkGroup = grp(root, 'joueurs');
+  for (const d of MANIKINS) M.mk.push(buildManikin(M.mkGroup, d));
+  tag(mod, 'mod', 0, G.vTop + 40, G.uMq);
+  tag(dr, 'drawer', -Wim2 + 60, G.vPanel + 40, G.uf - 40);
+  tag(root, 'axle', Wi2, P.pivotY + 40, G.zp);
+  tag(M.plate, 'plate', 200, 30, -20);
+  tag(root, 'locks', -Wi2, P.pivotY + a - 60, G.zp + G.uf - 30);
+  tag(M.doorL, 'doors', 120, G.doorTop - 100, 0);
+  M.mk.forEach((m) => { m.tag = tag(M.mkGroup, m.d.key, 0, 0, 0); });
+  scene.add(root);
+  wall.position.set(0, 1300, -P.D - 25);
+  applyDisplay();
+  return M;
+}
+function disposeModel() {
+  scene.remove(M.root);
+  M.root.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.isCSS2DObject && o.element && o.element.parentNode) o.element.parentNode.removeChild(o.element); });
+}
+
+/* Joueurs : silhouettes simplifiées (proportions moyennes, à vérifier) */
+const Y_UP = new THREE.Vector3(0, 1, 0); const MK_MATS = {};
+function buildManikin(parent, d) {
+  const S = d.S, mat = MK_MATS[d.key] || (MK_MATS[d.key] = std({ color: d.color, roughness: 0.75, transparent: true, opacity: 0.9 }));
+  const cap = (r, len) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(1, len), 6, 14), mat); m.castShadow = true; parent.add(m); return m; };
+  const L = { ua: 0.186 * S, fa: 0.19 * S, th: 0.245 * S, sh: 0.24 * S };
+  const m = { d, S, L, torso: cap(0.075 * S, 0.2 * S), neck: cap(0.03 * S, 0.035 * S), head: new THREE.Mesh(new THREE.SphereGeometry(0.062 * S, 24, 16), mat),
+    th: [cap(0.05 * S, L.th), cap(0.05 * S, L.th)], sh: [cap(0.038 * S, L.sh), cap(0.038 * S, L.sh)], ua: [cap(0.03 * S, L.ua), cap(0.03 * S, L.ua)], fa: [cap(0.025 * S, L.fa), cap(0.025 * S, L.fa)],
+    hand: [0, 1].map(() => new THREE.Mesh(new THREE.SphereGeometry(0.03 * S, 16, 12), mat)), foot: [0, 1].map(() => new THREE.Mesh(new THREE.BoxGeometry(0.06 * S, 0.045 * S, 0.15 * S), mat)) };
+  m.torso.scale.set(1.45, 1, 1);
+  [m.head, ...m.hand, ...m.foot].forEach((o) => { o.castShadow = true; parent.add(o); });
+  return m;
+}
+function placeLimb(mesh, a, b) { mesh.position.copy(a).add(b).multiplyScalar(0.5); mesh.quaternion.setFromUnitVectors(Y_UP, b.clone().sub(a).normalize()); }
+function solveArm(sh, target, L1, L2, pole) {
+  const d = target.clone().sub(sh), dist = Math.min(d.length(), L1 + L2 - 1), dir = d.normalize();
+  const hand = sh.clone().addScaledVector(dir, dist), a = (L1 * L1 - L2 * L2 + dist * dist) / (2 * dist), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const pv = pole.clone().addScaledVector(dir, -pole.dot(dir)).normalize();
+  return { elbow: sh.clone().addScaledVector(dir, a).addScaledVector(pv, h), hand };
+}
+function standPose(m, i, s) {
+  const G = M.G, S = m.S, x0 = m.d.side * G.Wim2 / 2, V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const edgeZ = G.zp + G.uf + s, zb = edgeZ + 0.11 * S + 60;
+  const hipY = 0.53 * S, kneeY = 0.285 * S, ankleY = 0.045 * S, shY = 0.818 * S, neckY = 0.86 * S;
+  m.torso.position.set(x0, (hipY + shY) / 2, zb);
+  placeLimb(m.neck, V(x0, shY + 0.02 * S, zb), V(x0, neckY + 0.03 * S, zb));
+  m.head.position.set(x0, 0.935 * S, zb - 0.01 * S);
+  const c = M.ctrl[i], toW = (p) => V(p[0], P.pivotY + p[1], G.zp + p[2] + s);
+  for (let k = 0; k < 2; k++) {
+    const sx = k ? 1 : -1, xh = x0 + sx * 0.085 * S;
+    placeLimb(m.th[k], V(xh, hipY, zb), V(xh, kneeY, zb)); placeLimb(m.sh[k], V(xh, kneeY, zb), V(xh, ankleY, zb));
+    m.foot[k].position.set(xh, 0.0225 * S, zb - 0.045 * S);
+    const sh = V(x0 + sx * 0.12 * S, shY, zb);
+    const { elbow, hand } = solveArm(sh, toW(k === 0 ? c.joy : c.btn), m.L.ua, m.L.fa, V(sx * 0.45, -1, 0.5));
+    placeLimb(m.ua[k], sh, elbow); placeLimb(m.fa[k], elbow, hand); m.hand[k].position.copy(hand);
+  }
+  m.toeZ = zb - 0.045 * S - 0.075 * S;
+  if (m.tag) m.tag.position.set(x0, S + 70, zb);
+}
+
+/* ------------------------------------------------------------------ */
+/* Séquence q ∈ [0, 4]                                                */
+/* ------------------------------------------------------------------ */
+function phases(q) {
+  const th = q <= 1 ? Math.PI : (q >= 2.8 ? 0 : Math.PI * (1 - ease((q - 1) / 1.8)));
+  return {
+    doors: q < 1 ? ease(q / 0.8) : (q <= 2.85 ? 1 : (q < 3 ? 1 - (q - 2.85) / 0.15 : 0)),
+    th, topLock: q >= 2.95 ? 1 : 0,
+    plate: ease((Math.PI / 3 - th) / (Math.PI / 3)),
+    drawer: ease((q - 3.2) / 0.8),
+    power: clamp01((q - 2.85) / 0.15)
+  };
+}
+function stateIndex(q) { if (q <= 0.02) return 0; if (q <= 1.02) return 1; if (q < 2.98) return 2; if (q <= 3.02) return 3; return 4; }
+function applyState(q) {
+  const f = phases(q), s = P.drawerTravel * f.drawer;
+  M.mod.rotation.x = f.th;
+  M.drawer.position.z = s;
+  M.doorL.rotation.y = -DOOR_ANGLE * f.doors; M.doorR.rotation.y = DOOR_ANGLE * f.doors;
+  M.plate.position.z = (P.stabX + 40) * f.plate;
+  for (const lk of M.locks) lk.material = f.topLock ? MAT.lockOn : MAT.lockOff;
+  MAT.screen.emissiveIntensity = 0.95 * f.power; MAT.marquee.emissiveIntensity = 1.1 * f.power;
+  M.root.updateMatrixWorld(true);
+  M.mk.forEach((m, i) => standPose(m, i, s));
+  const v = f.drawer;
+  for (const k in MK_MATS) MK_MATS[k].opacity = 0.62 * v;
+  M.mkGroup.visible = disp.manikins && v > 0.02;
+  M.mk.forEach((m) => { if (m.tag) m.tag.visible = disp.manikins && v > 0.5; });
+  $('readout').textContent = `θ = ${fmt(f.th * 180 / Math.PI)}° · ${lang === 'fr' ? 'pupitre' : 'panel'} ${fmt(s)} mm · ${lang === 'fr' ? 'plaque' : 'plate'} ${fmt(P.stabX * f.plate)} mm`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Vérifications (mêmes formules que le schéma 0006)                  */
+/* ------------------------------------------------------------------ */
+function computeChecks() {
+  const G = M.G, A = M.A, L = tr(), rows = [], g = 9.81, inR = (v, lo, hi) => v >= lo && v <= hi;
+  const add = (key, st, val, ref) => rows.push({ key, st, val, ref });
+  const ptsUp = allPts(G, P.drawerTravel).map((p) => W2d(G, 0, p));
+  G.hOpen = Math.max(...ptsUp.map((p) => p[1])); G.yPanel = W2d(G, 0, [G.uf, G.vPanel])[1];
+  const sc = W2d(G, 0, G.scrC);
+  add('env', inR(G.Hc, 900, 1100) && P.W <= 800 && P.D <= 500 ? 'ok' : 'bad', `${fmt(G.Hc)} × ${fmt(P.W)} × ${fmt(P.D)} mm`, 'FP2.2');
+  add('hopen', G.hOpen <= 1850 ? 'ok' : 'bad', `${fmt(G.hOpen)} mm`, 'FP2.3');
+  add('ptop', inR(G.yPanel, 900, 1000) ? 'ok' : 'bad', `${fmt(G.yPanel)} mm`, 'FP1.5');
+  add('scrc', inR(sc[1], 1350, 1500) ? 'ok' : (inR(sc[1], 1250, 1550) ? 'warn' : 'bad'), `${fmt(sc[1])} mm`, 'FP1.6');
+  add('tilt', inR(P.tilt, 5, 15) ? 'ok' : 'bad', `${fmt(P.tilt)}°`, 'FP1.7');
+  add('split', 'info', L.v.split(G.zScreen, G.zPanel), 'D19');
+  add('pd', G.zPanel >= 200 && P.drawerTravel >= 150 ? 'ok' : 'warn', L.v.pd(G.zPanel - 18, G.zPanel + P.drawerTravel), 'FP1.9');
+  const lenD = G.uf - G.uD0, eng = lenD - P.drawerTravel, over = P.drawerTravel > G.zScreen - 5;
+  add('engage', !over && eng / lenD >= 0.4 ? 'ok' : 'warn', L.v.engage(eng, 100 * eng / lenD, over), 'FP3.4');
+  add('stow', A.stowOk ? 'ok' : 'bad', A.stowOk ? `${lang === 'fr' ? 'garde au fond' : 'floor clearance'} ${fmt(A.stowFloor)} mm` : (lang === 'fr' ? 'dépasse du meuble' : 'sticks out of the cabinet'), 'FP2.1');
+  add('floor', A.floor >= 10 ? 'ok' : 'bad', `${fmt(A.floor)} mm`, 'FC8.6');
+  add('wall', A.back >= 3 && A.wall >= 0 ? 'ok' : 'bad', L.v.wall(Math.min(A.back, A.wall)), 'D1');
+  add('front', 'info', `${fmt(A.front)} mm`, 'FP2.4');
+  add('width', P.sideGap < 8 ? 'ok' : 'warn', L.v.width(P.sideGap), 'FC1.1');
+  add('pc', G.pcFit ? 'ok' : 'warn', L.v.pc(G.pcMargin === -Infinity ? 999 : G.pcMargin, G.pcFit), 'FC4.1');
+  const cgOut = modCG(G, P.drawerTravel), xcg = W2d(G, 0, cgOut.c)[0], xLoad = W2d(G, 0, [G.uf + P.drawerTravel, G.vPanel])[0];
+  const Mg = cgOut.m * g * (xcg - G.xp) / 1000, dL = (xLoad - G.xp) / 1000;
+  const fFree = Math.max(0, -Mg / dL); add('free', 'warn', L.v.mustLock(fFree, fFree / g), 'FP2.8');
+  const arm = G.uf - 22; add('lock', 'info', L.v.lock(Math.max(0, (P.load * dL + Mg) / (arm / 1000)), arm), 'FP2.8');
+  const plateFront = P.D - 18 + P.stabX, panelFront = xLoad;          // nez de la plaque compris
+  const toe = Math.min(...[1530, 1880].map((S) => panelFront + 60 - 0.01 * S)) - plateFront;
+  add('plate', plateFront <= panelFront ? 'ok' : 'warn', L.v.plate(panelFront - plateFront, toe), 'FP3.7');
+  const mTot = cgOut.m + P.mBase, xTot = (cgOut.m * xcg + P.mBase * G.xp) / mTot;
+  const z0 = P.D - P.casterInset, z1 = P.stabX > 0 ? Math.max(z0, plateFront - 20) : z0;
+  const fac = (zt) => { const Mo = P.load * (xLoad - zt); return Mo <= 0 ? Infinity : mTot * g * (zt - xTot) / Mo; };
+  const fx = (v) => (v === Infinity || v > 99 ? '> 99' : fmt(v, 2)), fS = fac(z1), f0 = fac(z0);
+  add('stab', fS >= 1.5 ? 'ok' : (fS >= 1 ? 'warn' : 'bad'), L.v.stab(fx(fS), fx(f0)), 'FP3.7');
+  add('handle', A.fComp <= 100 ? 'ok' : 'warn', L.v.handle(A.fNo, A.fComp, A.need), 'FP2.6');
+  add('mass', mTot <= 100 ? 'ok' : 'bad', `${fmt(mTot, 1)} kg (module ${fmt(cgOut.m, 1)} kg)`, 'FP6.4');
+  add('door', Math.min(P.W, P.D) <= 700 ? 'ok' : 'bad', L.v.door(fmt(Math.min(P.W, P.D))), 'FP6.5');
+  const ga = [1530, 1880].map((S) => { const ex = xLoad + 0.11 * S + 60 - 0.06 * S, ey = 0.933 * S; return fmt(Math.atan2(sc[1] - ey, Math.abs(ex - sc[0])) * 180 / Math.PI); });
+  add('gaze', 'info', L.v.gaze(ga[0], ga[1]), 'FC8.7');
+  $('checks').replaceChildren(...rows.map((r) => {
+    const li = document.createElement('li'); li.className = 'chk is-' + r.st;
+    li.innerHTML = '<span class="pill"></span><span class="lbl"></span><span class="ref"></span><span class="val"></span>';
+    li.children[0].textContent = L.pill[r.st]; li.children[1].textContent = L.ck[r.key]; li.children[2].textContent = r.ref; li.children[3].textContent = r.val; return li;
+  }));
+  DIAG.checks = rows; DIAG.analyse = A; DIAG.params = P; DIAG.toes = M.mk.map((m) => Math.round(m.toeZ || 0)); DIAG.plateFrontZ = Math.round(plateFront - P.D);
+  DIAG.viewport = [window.innerWidth, document.documentElement.scrollWidth];
+  $('diag').textContent = JSON.stringify(DIAG);
+}
+
+/* ------------------------------------------------------------------ */
+/* Affichage, thème, vues, interface                                  */
+/* ------------------------------------------------------------------ */
+const disp = { xray: false, section: false, manikins: true, labels: false, wall: true };
+function applyDisplay() {
+  if (!M) return;
+  M.root.traverse((o) => { if (o.isMesh && o.userData.shell && o.userData.matN && !Array.isArray(o.userData.matN)) o.material = disp.xray ? xrayOf(o.userData.matN) : o.userData.matN; });
+  for (const m of MATS) { m.clippingPlanes = disp.section ? [clipPlane] : null; m.needsUpdate = true; }
+  labelRenderer.domElement.hidden = !disp.labels; wall.visible = disp.wall;
+  applyState(cur.q);
+}
+const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function applyTheme() {
+  scene.background = new THREE.Color(cssVar('--scene') || '#e3e7e2'); floorMat.color.set(cssVar('--floor') || '#d4d9d1'); wallMat.color.set(cssVar('--wall') || '#eef0ec');
+  if (grid) { scene.remove(grid); grid.geometry.dispose(); grid.material.dispose(); }
+  const gc = new THREE.Color(cssVar('--grid') || '#b3bbb2'); grid = new THREE.GridHelper(6000, 60, gc, gc); grid.position.y = 0.6; grid.material.transparent = true; grid.material.opacity = 0.55; scene.add(grid);
+}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+const VIEWS = { iso: { p: [2250, 1650, 2550], t: [-180, 880, -200] }, front: { p: [-160, 1150, 4100], t: [-160, 930, -200] }, side: { p: [4300, 1100, -100], t: [0, 930, -100] }, top: { p: [0, 4700, -199], t: [0, 0, -200] } };
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let camTween = null;
+function setView(name, instant) {
+  const v = VIEWS[name]; if (!v) return;
+  const k = Math.max(1, 1.3 / (camera.aspect || 1.5)), tgt = new THREE.Vector3(...v.t), p = new THREE.Vector3(...v.p).sub(tgt).multiplyScalar(k).add(tgt);
+  if (instant || reduceMotion) { camera.position.copy(p); controls.target.copy(tgt); controls.update(); camTween = null; return; }
+  camTween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: p, t1: tgt, u: 0 };
+}
+const cur = { q: 4, target: 4, loop: false, demo: 0, wait: 0, speed: 1 };
+let lastIdx = -1;
+function updateUI(force) {
+  const L = tr(), i = stateIndex(cur.q);
+  if (i !== lastIdx || force) { lastIdx = i; $('capCode').textContent = 'E' + i; $('capTitle').textContent = L.states[i]; $('capText').textContent = L.cap[i](P, M.G); for (let k = 0; k < 5; k++) { const b = $('st' + k); if (b) b.classList.toggle('is-active', k === i); } }
+  const seq = $('seq'); if (document.activeElement !== seq) seq.value = cur.q.toFixed(3);
+}
+function applyLang() {
+  const L = tr(); document.documentElement.lang = lang; document.title = L.docTitle;
+  document.querySelectorAll('[data-i18n]').forEach((e) => { const k = e.dataset.i18n; if (typeof L[k] === 'string') e.textContent = L[k]; });
+  $('speed').setAttribute('aria-label', L.speed); $('seq').setAttribute('aria-label', L.seq);
+  $('langFr').setAttribute('aria-pressed', String(lang === 'fr')); $('langEn').setAttribute('aria-pressed', String(lang === 'en'));
+  $('states').replaceChildren(...L.states.map((name, i) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.id = 'st' + i; b.innerHTML = `<span class="code">E${i}</span>`; b.append(name); b.addEventListener('click', () => goTo(i)); li.append(b); return li; }));
+  buildParams();
+  if (M) { M.tags.forEach(({ o, key }) => { o.element.textContent = L.tags[key]; }); computeChecks(); applyState(cur.q); }
+  lastIdx = -1; updateUI(true);
+}
+function buildParams() {
+  $('params').replaceChildren(...PARAM_UI.map((p) => {
+    const d = document.createElement('div'); d.className = 'param'; const unit = p.unit ?? ' mm';
+    d.innerHTML = `<label for="p-${p.k}"></label><output id="o-${p.k}" for="p-${p.k}"></output><input type="range" id="p-${p.k}" min="${p.min}" max="${p.max}" step="${p.step}">`;
+    const lb = d.querySelector('label'); lb.append(p[lang]); const ref = document.createElement('span'); ref.className = 'ref'; ref.textContent = p.ref; lb.append(ref);
+    const inp = d.querySelector('input'), out = d.querySelector('output'); inp.value = P[p.k]; out.textContent = fmt(P[p.k]) + unit;
+    inp.addEventListener('input', () => { P[p.k] = Number(inp.value); out.textContent = fmt(P[p.k]) + unit; scheduleRebuild(); });
+    return d;
+  }));
+}
+let rebuildTimer = 0;
+function scheduleRebuild() { clearTimeout(rebuildTimer); rebuildTimer = setTimeout(() => { try { localStorage.setItem('foldcade-iter0007-params', JSON.stringify(P)); } catch (e) { /* stockage indisponible */ } rebuild(); }, 120); }
+function rebuild() { build(); computeChecks(); applyState(cur.q); updateUI(true); }
+function stopAuto() { cur.loop = false; cur.demo = 0; cur.wait = 0; $('btnLoop').setAttribute('aria-pressed', 'false'); }
+function goTo(q) { stopAuto(); cur.target = q; }
+$('btnOpen').addEventListener('click', () => goTo(4));
+$('btnClose').addEventListener('click', () => goTo(0));
+$('btnLoop').addEventListener('click', () => { const on = !cur.loop; stopAuto(); cur.loop = on; $('btnLoop').setAttribute('aria-pressed', String(on)); if (on) cur.target = cur.q >= 2 ? 0 : 4; });
+$('speed').addEventListener('change', (e) => { cur.speed = Number(e.target.value); });
+$('seq').addEventListener('input', (e) => { stopAuto(); cur.q = cur.target = Number(e.target.value); applyState(cur.q); updateUI(); });
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+$('langFr').addEventListener('click', () => { lang = 'fr'; applyLang(); });
+$('langEn').addEventListener('click', () => { lang = 'en'; applyLang(); });
+for (const [id, key] of [['tgXray', 'xray'], ['tgSection', 'section'], ['tgManikins', 'manikins'], ['tgLabels', 'labels'], ['tgWall', 'wall']]) {
+  const e = $(id); if (qs.has(key)) e.checked = qs.get(key) === '1'; disp[key] = e.checked;
+  e.addEventListener('change', () => { disp[key] = e.checked; applyDisplay(); if (key === 'section' && e.checked) setView('side'); });
+}
+$('btnReset').addEventListener('click', () => { P = { ...DEFAULTS }; try { localStorage.removeItem('foldcade-iter0007-params'); } catch (e) { /* stockage indisponible */ } buildParams(); rebuild(); });
+$('btnCopy').addEventListener('click', () => {
+  const txt = JSON.stringify(P, null, 2), pre = $('json'); pre.textContent = txt;
+  const fail = () => { pre.hidden = false; $('copyMsg').textContent = tr().copyFail; const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+  try { navigator.clipboard.writeText(txt).then(() => { pre.hidden = false; $('copyMsg').textContent = tr().copied; }, fail); } catch (e) { fail(); }
+});
+function resize() { const r = stage.getBoundingClientRect(), w = Math.max(1, Math.floor(r.width)), h = Math.max(1, Math.floor(r.height)); renderer.setSize(w, h, false); labelRenderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage);
+function tick(dt) {
+  if (cur.wait > 0) { cur.wait -= dt; return; }
+  if (cur.q === cur.target) return;
+  const step = 0.32 * cur.speed * dt, d = cur.target - cur.q;
+  cur.q = Math.abs(d) <= step ? cur.target : cur.q + Math.sign(d) * step;
+  applyState(cur.q); updateUI();
+  if (cur.q === cur.target) { if (cur.loop) { cur.wait = 1.2; cur.target = cur.target === 0 ? 4 : 0; } else if (cur.demo > 0) { cur.demo--; cur.wait = 1.0; cur.target = cur.target === 0 ? 4 : 0; } }
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; tick(dt);
+  if (camTween) { camTween.u = Math.min(1, camTween.u + dt / 0.7); const e = ease(camTween.u); camera.position.lerpVectors(camTween.p0, camTween.p1, e); controls.target.lerpVectors(camTween.t0, camTween.t1, e); if (camTween.u >= 1) camTween = null; }
+  controls.update(); renderer.render(scene, camera); if (disp.labels) labelRenderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+applyTheme(); resize();
+if (qs.has('q')) cur.q = cur.target = Math.min(4, Math.max(0, Number(qs.get('q'))));
+build(); applyLang(); computeChecks(); applyState(cur.q);
+setView(qs.get('view') || (disp.section ? 'side' : 'iso'), true);
+if (!reduceMotion && !qs.has('q') && qs.get('demo') !== '0') { cur.demo = 1; cur.wait = 1.6; cur.target = 0; }
+requestAnimationFrame(frame);
+window.FOLDCADE = { get params() { return P; }, derive, analyse, goTo, setView };
+</script>
+</body>
+</html>
