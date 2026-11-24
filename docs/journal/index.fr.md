@@ -11,6 +11,7 @@ qui veut nous rejoindre.
 |---|---|---|---|---|
 | [0001](0001-reference-analysis.md) | 2026-11-24 | Analyse des références | v0.0 | Spécifications de Swap Arcade et mécanisme de Chappel établis |
 | [0002](0002-scoping.md) | 2026-11-24 | Cadrage du besoin | v0.0 | Meuble posé au sol et déplaçable, mini-PC puissant, commandes de mouvement, outils de base + impression 3D |
+| [0003](0003-specification.md) | 2026-11-24 | Cahier des charges complet | v0.0 | Cahier des charges v0.1 : pupitre-tiroir rigide, maquette 3D animée, maquette imprimée 1:5 |
 
 ## Règles
 
@@ -23,7 +24,8 @@ qui veut nous rejoindre.
    les fichiers produits ou modifiés et l'étape suivante.
 4. **Les itérations de conception ne s'écrasent pas** : croquis, rendus, maquettes et
    fichiers CAO sont rangés par itération (par ex. `assets/renders/iter-0003/`).
-   Les variantes rejetées sont conservées avec la raison du rejet.
+   Les maquettes numériques et leurs rendus vont dans `docs/viewer/iter-NNNN/` pour
+   être publiés sur le site. Les variantes rejetées sont conservées avec la raison du rejet.
 5. **Les décisions structurantes deviennent des ADR** (`docs/design-decisions/`). Un
    ADR remplacé prend le statut « Remplacé par ADR XXXX » ; il n'est jamais supprimé.
 6. **Bilingue** FR/EN, comme le reste de la documentation.

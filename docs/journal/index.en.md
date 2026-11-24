@@ -10,6 +10,7 @@ project's memory and the entry point for anyone who wants to join.
 |---|---|---|---|---|
 | [0001](0001-reference-analysis.md) | 2026-11-24 | Reference analysis | v0.0 | Swap Arcade specs and Chappel's mechanism established |
 | [0002](0002-scoping.md) | 2026-11-24 | Scoping the need | v0.0 | Floor-standing movable cabinet, powerful mini PC, motion controls, basic tools + 3D printing |
+| [0003](0003-specification.md) | 2026-11-24 | Complete specification | v0.0 | Specification v0.1: rigid drawer panel, animated 3D model, 1:5 printed model |
 
 ## Rules
 
@@ -20,8 +21,9 @@ project's memory and the entry point for anyone who wants to join.
 3. **Each entry** gives the goal, what was done, findings, decisions, files produced
    or changed, and the next step.
 4. **Design iterations are never overwritten**: sketches, renders, mock-ups and CAD
-   files are stored per iteration (e.g. `assets/renders/iter-0003/`). Rejected
-   variants are kept with the reason they were rejected.
+   files are stored per iteration (e.g. `assets/renders/iter-0003/`). Digital models
+   and their renders go into `docs/viewer/iter-NNNN/` so the site publishes them.
+   Rejected variants are kept with the reason they were rejected.
 5. **Structural decisions become ADRs** (`docs/design-decisions/`). A superseded ADR
    gets the status "Superseded by ADR XXXX"; it is never deleted.
 6. **Bilingual** EN/FR, like the rest of the documentation.
