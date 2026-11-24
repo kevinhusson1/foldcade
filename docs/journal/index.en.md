@@ -13,6 +13,7 @@ project's memory and the entry point for anyone who wants to join.
 | [0003](0003-specification.md) | 2026-11-24 | Complete specification | v0.0 | Specification v0.1: rigid drawer panel, animated 3D model, 1:5 printed model |
 | [0004](0004-digital-model.md) | 2026-11-24 | Animated digital model (LOD0) | v0.0 | Working concept C1 animated E0–E5, 20 live checks, stabiliser essential |
 | [0005](0005-flip-schematic.md) | 2026-11-24 | Forward flip: kinematic schematic | v0.0 | C1 set aside; concept C2 (flip around a central axis) checked in a 2D schematic; high lock mandatory |
+| [0006](0006-split-module.md) | 2026-11-24 | Module half screen, half control panel | v0.0 | Full-depth drawer, 445 mm of surface in front of the screen, axis on stub axles in the sides |
 
 ## Rules
 
