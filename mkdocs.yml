@@ -34,10 +34,12 @@ plugins:
             Design decisions: Décisions de conception
             Logbook: Journal de bord
             Specification: Cahier des charges
+            Digital model: Maquette numérique
 nav:
   - Home: index.md
   - Concept: concept.md
   - Specification: specification.md
+  - Digital model: model.md
   - Safety: safety.md
   - Roadmap: roadmap.md
   - Logbook:
@@ -45,6 +47,7 @@ nav:
       - journal/0001-reference-analysis.md
       - journal/0002-scoping.md
       - journal/0003-specification.md
+      - journal/0004-digital-model.md
   - Design study: study-hybrid-concept.md
   - Legal: legal.md
   - Build guide: build-guide/index.md

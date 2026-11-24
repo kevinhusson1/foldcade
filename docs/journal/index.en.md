@@ -11,6 +11,7 @@ project's memory and the entry point for anyone who wants to join.
 | [0001](0001-reference-analysis.md) | 2026-11-24 | Reference analysis | v0.0 | Swap Arcade specs and Chappel's mechanism established |
 | [0002](0002-scoping.md) | 2026-11-24 | Scoping the need | v0.0 | Floor-standing movable cabinet, powerful mini PC, motion controls, basic tools + 3D printing |
 | [0003](0003-specification.md) | 2026-11-24 | Complete specification | v0.0 | Specification v0.1: rigid drawer panel, animated 3D model, 1:5 printed model |
+| [0004](0004-digital-model.md) | 2026-11-24 | Animated digital model (LOD0) | v0.0 | Working concept C1 animated E0–E5, 20 live checks, stabiliser essential |
 
 ## Rules
 

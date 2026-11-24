@@ -1,0 +1,82 @@
+# Digital model
+
+!!! warning "Concept being validated, not a plan"
+    This model animates concept **C2**, validated as a [kinematic schematic](schematic.md):
+    a full arcade cabinet that flips forward into a cabinet. Simplified volumes (LOD0),
+    estimated masses, locks and plate cable only shown schematically. The mechanism will be
+    settled in ADR 0004. Do not build from this model.
+
+<iframe src="../viewer/iter-0007/index.html?lang=en" title="FoldCade 3D model, iteration 0007" loading="lazy" style="width:100%; height:780px; border:1px solid rgba(0,0,0,.15); border-radius:6px"></iframe>
+
+[Open the model full screen](viewer/iter-0007/index.html){ target="_blank" } ·
+iteration 0007 · [logbook entry](journal/0007-c2-3d-model.md)
+
+## How to use it
+
+- **Open**, **Stow** and **Loop** play the sequence; the slider stops anywhere. Chips
+  **E0 to E4** are the states: closed cabinet, doors open, flipping, arcade, panel out.
+- Drag to orbit, wheel or pinch to zoom, right-click to pan. The **3/4**, **Front**,
+  **Side** and **Top** buttons reset the camera.
+- **Mid section** shows the inside profile, **See-through** the mechanisms, **Players**
+  puts a 5th percentile woman and a 95th percentile man at the pulled-out panel.
+- **Parameters**: 12 settings; the model rebuilds and the 21 checks follow. The side
+  geometry is the same as in schematic 0006.
+
+## Concept C2 in 3D
+
+| Element | Principle |
+|---|---|
+| Cabinet | 950 × 760 × 500 mm, two doors, low casters hidden by the sides. No top: the flipped module's plate forms it. |
+| Module | 27" screen and marquee on the rear half, control panel on the front half. It rotates 180° around an axis carried by stub axles in the sides, at 905 mm. |
+| Drawer panel | Over the full depth of the module; it slides out 220 mm, its solid-wood part comes out from under the screen. |
+| Locks | High-position locks at the front, rear stops, between the module's side and the cabinet's side (5 mm gap each side). |
+| Anti-tip plate | 10 mm metal plate at floor level, 560 mm wide, hidden under the cabinet in furniture mode. It **slides out by itself in the last 60 degrees of the flip**, pulled by a cable wound on the axis, and retracts when stowing. It stops **8 mm behind the panel's edge**: it stays in the space under the panel, where feet do not go. |
+
+In arcade mode: 1,717 mm tall, panel at 950 mm, screen centre at 1,376 mm.
+
+## Why the plate does not get in the way
+
+A standing player places their toes about 5 cm in front of the panel's edge. The plate
+stops just before that edge: it is under the panel, never under the feet, and nobody walks
+there to get past. It is 10 mm thick, with a visible orange nose and rubber pads. It is
+enough for stability: with 750 N on the panel's edge, the margin goes from 0.82 (the
+arcade tips) to 14.6.
+
+So it cannot be forgotten, the flip itself drives it: a pulley on the axis winds a cable
+that pulls the plate out as the module comes upright; a spring brings it back when
+stowing. A simpler variant to study: a foot pedal, with a lock that prevents pulling out
+the panel while the plate is in.
+
+## Renders of iteration 0007
+
+| | |
+|---|---|
+| ![E0 closed cabinet](viewer/iter-0007/renders/e0-meuble-ferme.png) | ![E1 doors open](viewer/iter-0007/renders/e1-portes-ouvertes.png) |
+| ![E2 flipping](viewer/iter-0007/renders/e2-retournement.png) | ![E3 arcade](viewer/iter-0007/renders/e3-borne.png) |
+| ![E4 panel out](viewer/iter-0007/renders/e4-pupitre-sorti.png) | ![Side view, players at the panel and floor plate](viewer/iter-0007/renders/profil-joueurs.png) |
+
+The renders carry the French captions of the model; switch it to EN for English.
+
+## Iterations
+
+Every iteration stays viewable; a new iteration creates a new `docs/viewer/iter-NNNN/`
+folder and a logbook entry.
+
+| Iteration | Date | Level | Content | Logbook |
+|---|---|---|---|---|
+| [0007](viewer/iter-0007/index.html) | 2026-11-24 | LOD0 | Concept C2: forward flip, module half screen half panel, anti-tip plate | [0007](journal/0007-c2-3d-model.md) |
+| [0004](viewer/iter-0004/index.html) | 2026-11-24 | LOD0 | Concept C1, **set aside**: rising head (loses the arcade look while playing) | [0004](journal/0004-digital-model.md) |
+
+The 2D schematics (iterations 0005 and 0006) are on the [kinematic schematic](schematic.md) page.
+
+## Limits
+
+- LOD0: simplified volumes, no hardware or wiring; the plate's pulley and cable are not drawn.
+- Estimated masses; weight balancing assumed ideal.
+- Collisions checked in side view (schematic); the width is handled by construction
+  (module between the sides, 5 mm gap).
+- Approximate players (average proportions), to check against ISO 7250 or DINED.
+- Video (MP4/GIF) and glTF export required by FC8.5: not produced yet.
+
+The model is a single HTML file (three.js 0.160 loaded from jsDelivr). Model licence:
+CERN-OHL-P-2.0; code: MIT.

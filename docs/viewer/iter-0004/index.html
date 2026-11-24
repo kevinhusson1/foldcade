@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FoldCade Maquette 3D</title>
+<!--
+  FoldCade — maquette numérique LOD0, itération 0004 (concept de travail C1).
+  Licence : CERN-OHL-P-2.0 (modèle) · MIT (code). Attribution : FoldCade contributors.
+  Unités : millimètres. Repère : x largeur (centre du meuble), y hauteur (sol = 0),
+  z profondeur (façade avant = 0, le fond est en z = -D, le tiroir sort vers +z).
+  La table de paramètres unique est DEFAULTS ci-dessous (FC8.2).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  /* Layout : scène 3D plein cadre, colonne de mesures à droite, frise des états sous la scène */
+  --bg: #eceeea;
+  --surface: #f8f9f6;
+  --ink: #1c2226;
+  --muted: #59646b;
+  --line: #d3d8d2;
+  --accent: #d2561a;
+  --accent-ink: #ffffff;
+  --ok: #2c7a4b;
+  --warn: #9a6210;
+  --bad: #b8322a;
+  --info: #45598a;
+  --scene: #e3e7e2;
+  --floor: #d4d9d1;
+  --wall: #eef0ec;
+  --grid: #b3bbb2;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-cond: "IBM Plex Sans Condensed", "Arial Narrow", "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111518; --surface: #191e22; --ink: #e3e8ea; --muted: #97a3aa; --line: #2b3338;
+    --accent: #ee7337; --accent-ink: #15110e; --ok: #5cc48a; --warn: #e2ac4a; --bad: #f0715f;
+    --info: #8fa6d6; --scene: #161b1f; --floor: #1e2428; --wall: #22292e; --grid: #323b41;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111518; --surface: #191e22; --ink: #e3e8ea; --muted: #97a3aa; --line: #2b3338;
+  --accent: #ee7337; --accent-ink: #15110e; --ok: #5cc48a; --warn: #e2ac4a; --bad: #f0715f;
+  --info: #8fa6d6; --scene: #161b1f; --floor: #1e2428; --wall: #22292e; --grid: #323b41;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font-sans); }
+.app {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 368px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "head head" "stage side" "time side";
+}
+.bar {
+  grid-area: head; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px 20px; padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; min-width: 0; }
+.brand .mark { font: 600 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.brand h1 { margin: 0; font: 600 21px/1.1 var(--font-cond); letter-spacing: .005em; text-wrap: balance; }
+.brand .meta { font: 12px/1.3 var(--font-mono); color: var(--muted); }
+.bar-tools { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.group { display: flex; flex-wrap: wrap; gap: 4px; }
+button, select {
+  font: 500 13px/1 var(--font-sans); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--muted); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.stage { grid-area: stage; position: relative; min-height: 0; overflow: hidden; background: var(--scene); }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.tag3d {
+  font: 500 11px/1.25 var(--font-sans); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  padding: 3px 6px; border-radius: 3px; white-space: nowrap;
+}
+.caption {
+  position: absolute; top: 12px; left: 12px; max-width: min(450px, calc(100% - 24px));
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; pointer-events: none;
+}
+.caption .code { font: 600 12px/1 var(--font-mono); color: var(--accent); letter-spacing: .04em; }
+.caption h2 { margin: 3px 0 4px; font: 600 18px/1.15 var(--font-cond); text-wrap: balance; }
+.caption p { margin: 0; font-size: 13px; color: var(--muted); }
+.readout { position: absolute; right: 12px; bottom: 10px; font: 11px/1 var(--font-mono); color: var(--muted); pointer-events: none; font-variant-numeric: tabular-nums; }
+.err { position: absolute; left: 12px; right: 12px; bottom: 34px; background: var(--bad); color: var(--surface); border-radius: 6px; padding: 10px 12px; font-size: 13px; }
+.time {
+  grid-area: time; background: var(--surface); border-top: 1px solid var(--line);
+  padding-block: 10px 12px; display: grid; gap: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.time-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.transport { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.states { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.states button { padding: 6px 9px; font-size: 12px; }
+.states .code { font: 600 11px/1 var(--font-mono); color: var(--accent); margin-right: 5px; }
+.states button.is-active { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.states button.is-active .code { color: inherit; }
+#seq { width: 100%; accent-color: var(--accent); margin: 0; }
+.side {
+  grid-area: side; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--line);
+  padding: 4px 16px 28px;
+}
+.side h2 { margin: 18px 0 6px; font: 600 13px/1.2 var(--font-cond); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.note { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+.checks { list-style: none; margin: 0; padding: 0; }
+.chk { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 3px 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.chk .pill { align-self: start; min-width: 52px; text-align: center; font: 600 10px/1 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; padding: 4px 5px; border-radius: 3px; color: var(--surface); background: var(--ok); }
+.chk.is-warn .pill { background: var(--warn); }
+.chk.is-bad .pill { background: var(--bad); }
+.chk.is-info .pill { background: var(--info); }
+.chk .lbl { font-weight: 500; min-width: 0; }
+.chk .ref { font: 500 11px/1 var(--font-mono); color: var(--muted); }
+.chk .val { grid-column: 2 / 4; font: 12.5px/1.35 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.toggles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.toggles label { display: flex; gap: 7px; align-items: center; cursor: pointer; }
+.toggles input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.param { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; padding: 6px 0; }
+.param label { font-weight: 500; }
+.param .ref { font: 11px/1 var(--font-mono); color: var(--muted); margin-left: 6px; }
+.param output { font: 12.5px/1.4 var(--font-mono); font-variant-numeric: tabular-nums; }
+.param input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.json { margin: 8px 0 0; padding: 8px; max-height: 160px; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; font: 11.5px/1.4 var(--font-mono); white-space: pre; }
+.about p { margin: 0 0 8px; font-size: 13px; color: var(--muted); max-width: 65ch; }
+@media (max-width: 880px) {
+  .app { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "head" "stage" "time" "side"; }
+  .stage { height: 62vh; min-height: 340px; }
+  .side { border-left: 0; border-top: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .caption { padding: 8px 10px; }
+  .caption p { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+/* ?bare=1 : scène seule, pour les rendus de la documentation */
+.bare .bar, .bare .side, .bare .time, .bare .readout { display: none; }
+.bare .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "stage"; height: 100%; }
+.bare .stage { height: 100%; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="brand">
+      <span class="mark">FoldCade</span>
+      <h1 data-i18n="h1">Maquette numérique animée</h1>
+      <span class="meta" data-i18n="meta">LOD0 · itération 0004 · concept de travail C1</span>
+    </div>
+    <div class="bar-tools">
+      <div class="group" role="group" aria-label="Vues">
+        <button type="button" id="vIso" data-view="iso" data-i18n="vIso">3/4</button>
+        <button type="button" id="vFront" data-view="front" data-i18n="vFront">Face</button>
+        <button type="button" id="vSide" data-view="side" data-i18n="vSide">Profil</button>
+        <button type="button" id="vTop" data-view="top" data-i18n="vTop">Dessus</button>
+      </div>
+      <div class="group" role="group" aria-label="Langue / Language">
+        <button type="button" id="langFr" aria-pressed="true">FR</button>
+        <button type="button" id="langEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="caption" id="caption" aria-live="polite">
+      <div class="code" id="capCode">E4</div>
+      <h2 id="capTitle">Pupitre sorti</h2>
+      <p id="capText"></p>
+    </div>
+    <div class="readout" id="readout"></div>
+    <div class="err" id="err" hidden></div>
+  </main>
+
+  <footer class="time">
+    <div class="time-row">
+      <div class="transport">
+        <button type="button" id="btnClose" data-i18n="close">Fermer</button>
+        <button type="button" id="btnOpen" class="primary" data-i18n="open">Ouvrir</button>
+        <button type="button" id="btnMaint" data-i18n="maint">Maintenance</button>
+        <button type="button" id="btnLoop" aria-pressed="false" data-i18n="loop">Boucle</button>
+        <select id="speed" aria-label="Vitesse">
+          <option value="0.5">× 0,5</option>
+          <option value="1" selected>× 1</option>
+          <option value="2">× 2</option>
+        </select>
+      </div>
+      <ol class="states" id="states"></ol>
+    </div>
+    <input type="range" id="seq" min="0" max="5" step="0.001" value="4" aria-label="Position dans la séquence">
+  </footer>
+
+  <aside class="side">
+    <section>
+      <h2 data-i18n="checksH">Vérifications du cahier des charges</h2>
+      <p class="note" data-i18n="checksNote">Calculées en direct sur le modèle.</p>
+      <ul class="checks" id="checks"></ul>
+    </section>
+    <section>
+      <h2 data-i18n="displayH">Affichage</h2>
+      <div class="toggles">
+        <label for="tgXray"><input type="checkbox" id="tgXray"><span data-i18n="tgXray">Transparence</span></label>
+        <label for="tgSection"><input type="checkbox" id="tgSection"><span data-i18n="tgSection">Coupe médiane</span></label>
+        <label for="tgManikins"><input type="checkbox" id="tgManikins"><span data-i18n="tgManikins">Mannequins</span></label>
+        <label for="tgLabels"><input type="checkbox" id="tgLabels"><span data-i18n="tgLabels">Étiquettes</span></label>
+        <label for="tgWall"><input type="checkbox" id="tgWall" checked><span data-i18n="tgWall">Mur</span></label>
+      </div>
+    </section>
+    <section>
+      <h2 data-i18n="paramsH">Paramètres</h2>
+      <p class="note" data-i18n="paramsNote">Table de paramètres unique.</p>
+      <div id="params"></div>
+      <div class="row">
+        <button type="button" id="btnReset" data-i18n="reset">Réinitialiser</button>
+        <button type="button" id="btnCopy" data-i18n="copy">Copier la table (JSON)</button>
+      </div>
+      <p class="note" id="copyMsg" aria-live="polite"></p>
+      <pre class="json" id="json" hidden></pre>
+    </section>
+    <section class="about">
+      <h2 data-i18n="aboutH">À propos de ce modèle</h2>
+      <p data-i18n="about1"></p>
+      <p data-i18n="about2"></p>
+    </section>
+  </aside>
+</div>
+<pre id="diag" hidden></pre>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { OBB } from 'three/addons/math/OBB.js';
+
+const $ = (id) => document.getElementById(id);
+const DIAG = { errors: [] };
+function showError(msg) {
+  DIAG.errors.push(String(msg));
+  const e = $('err'); e.textContent = String(msg); e.hidden = false;
+  $('diag').textContent = JSON.stringify(DIAG);
+}
+window.addEventListener('error', (e) => showError(e.message));
+window.addEventListener('unhandledrejection', (e) => showError(e.reason && e.reason.message || e.reason));
+
+/* ------------------------------------------------------------------ */
+/* Table de paramètres unique (FC8.2) — millimètres, kg, degrés        */
+/* ------------------------------------------------------------------ */
+const DEFAULTS = Object.freeze({
+  H: 1050,            // hauteur fermé (FP2.2 : 900–1100)
+  W: 760,             // largeur (FP2.2 : ≤ 800)
+  D: 500,             // profondeur hors tout (FP2.2 : ≤ 500)
+  t: 18,              // épaisseur des panneaux
+  tb: 8,              // épaisseur du fond
+  plinthH: 80,        // hauteur du socle
+  plinthGap: 10,      // garde au sol du socle (roulettes cachées, FP6.7)
+  toeKick: 50,        // retrait du socle sous la façade
+  gap: 3,             // jeu d'aspect des façades (FP3.9)
+  panelTop: 930,      // dessus du pupitre (FP1.5 : 900–1000)
+  panelDepth: 300,    // profondeur utile du pupitre (FP1.9 : 250–350)
+  drawerTravel: 250,  // course du tiroir (FP3.2 : 150–300)
+  drawerBoxH: 120,    // hauteur du caisson de tiroir
+  joyH: 72,           // hauteur d'un joystick au-dessus du pupitre, boule comprise
+  buttons: 8,         // boutons d'action par joueur (FP1.2 : 6 ou 8)
+  screenDiag: 27,     // diagonale de l'écran en pouces (FP1.4)
+  screenTilt: 10,     // inclinaison de l'écran vers l'arrière (FP1.7)
+  monDepth: 45,       // épaisseur de l'écran sans pied
+  bezel: 12,          // cadre de l'écran
+  marqueeH: 150,      // hauteur du fronton
+  speakerH: 120,      // bandeau haut-parleurs sous l'écran
+  headTravel: 718,    // course verticale de la tête
+  headOverlap: 160,   // engagement de la tête dans le meuble en mode borne (entraxe des galets)
+  stabTravel: 200,    // sortie du stabilisateur au pied (FP3.7)
+  rhoWood: 650,       // masse volumique des panneaux (kg/m³, contreplaqué)
+  mMonitor: 6, mSpeakers: 1.5, mPC: 9, mControls: 3.5, mMisc: 6, mComp: 8,
+  testLoad: 750       // charge d'essai au bord avant du pupitre (N, FP3.6)
+});
+const PARAM_UI = [
+  { k: 'H', min: 900, max: 1100, step: 5, ref: 'FP2.2', fr: 'Hauteur fermé', en: 'Closed height' },
+  { k: 'W', min: 650, max: 800, step: 5, ref: 'FP2.2', fr: 'Largeur', en: 'Width' },
+  { k: 'D', min: 440, max: 500, step: 5, ref: 'FP2.2', fr: 'Profondeur', en: 'Depth' },
+  { k: 'panelTop', min: 880, max: 1000, step: 5, ref: 'FP1.5', fr: 'Dessus du pupitre', en: 'Control panel top' },
+  { k: 'panelDepth', min: 250, max: 350, step: 5, ref: 'FP1.9', fr: 'Profondeur du pupitre', en: 'Control panel depth' },
+  { k: 'drawerTravel', min: 150, max: 300, step: 5, ref: 'FP3.2', fr: 'Course du tiroir', en: 'Drawer travel' },
+  { k: 'headTravel', min: 500, max: 850, step: 2, ref: 'FP1.6', fr: 'Course de la tête', en: 'Head travel' },
+  { k: 'screenDiag', min: 24, max: 32, step: 1, unit: '″', ref: 'FP1.4', fr: 'Diagonale de l\'écran', en: 'Screen diagonal' },
+  { k: 'screenTilt', min: 0, max: 15, step: 1, unit: '°', ref: 'FP1.7', fr: 'Inclinaison de l\'écran', en: 'Screen tilt' },
+  { k: 'stabTravel', min: 0, max: 300, step: 10, ref: 'FP3.7', fr: 'Sortie du stabilisateur', en: 'Stabiliser reach' },
+  { k: 'buttons', min: 6, max: 8, step: 2, unit: '', ref: 'FP1.2', fr: 'Boutons par joueur', en: 'Buttons per player' }
+];
+const MANIKINS = [
+  { key: 'mk1', S: 1530, side: -1, color: 0x8ea3b8 },   // 5e centile femme (approx., à vérifier ISO 7250 / DINED)
+  { key: 'mk2', S: 1880, side: 1, color: 0x9a8fb8 }     // 95e centile homme (approx., à vérifier)
+];
+const LID_ANGLE = 55 * Math.PI / 180;    // dessus du pupitre relevé (E5, FP3.11)
+const DOOR_ANGLE = 105 * Math.PI / 180;
+const PC_TRAY = 180;
+
+/* ------------------------------------------------------------------ */
+/* Textes FR / EN                                                     */
+/* ------------------------------------------------------------------ */
+const T = {
+  fr: {
+    docTitle: 'FoldCade Maquette 3D', h1: 'Maquette numérique animée',
+    meta: 'LOD0 · itération 0004 · concept de travail C1',
+    vIso: '3/4', vFront: 'Face', vSide: 'Profil', vTop: 'Dessus',
+    close: 'Fermer', open: 'Ouvrir', maint: 'Maintenance', loop: 'Boucle', speed: 'Vitesse', seq: 'Position dans la séquence',
+    checksH: 'Vérifications du cahier des charges',
+    checksNote: 'Calculées en direct sur le modèle. Masses et gabarits humains estimés, à confirmer.',
+    displayH: 'Affichage', tgXray: 'Transparence', tgSection: 'Coupe médiane', tgManikins: 'Mannequins', tgLabels: 'Étiquettes', tgWall: 'Mur',
+    paramsH: 'Paramètres', paramsNote: 'Table de paramètres unique (FC8.2) : le modèle se reconstruit à chaque changement.',
+    reset: 'Réinitialiser', copy: 'Copier la table (JSON)', copied: 'Table copiée.', copyFail: 'Copie refusée par le navigateur : sélectionnez la table ci-dessous.',
+    aboutH: 'À propos de ce modèle',
+    about1: 'Concept de travail C1 : la tête (écran, haut-parleurs, barre IR, fronton) est rangée debout derrière le tiroir et monte verticalement ; le pupitre sort comme un tiroir, un stabilisateur sort au pied. Ce n\'est pas une décision : l\'étude comparera d\'autres concepts et tranchera dans l\'ADR 0004.',
+    about2: 'Volumes simplifiés (LOD0), cotes en millimètres, masses estimées. Ne construisez pas d\'après ce modèle.',
+    states: ['Meuble fermé', 'Déverrouillé', 'Transformation', 'Borne ouverte', 'Pupitre sorti', 'Accès maintenance'],
+    cap: [
+      (P) => `Buffet de ${cm(P.H)} × ${cm(P.W)} × ${cm(P.D)} cm. Aucun écran, bouton ni lumière visible ; verrous engagés.`,
+      () => 'Déverrouillage volontaire en deux gestes : les verrous libèrent la tête. Les roulettes restent freinées.',
+      () => 'La tête monte verticalement dans son logement, guidée par des rails à galets. Sa masse est compensée : lâchée, elle ne tombe pas (FP2.7).',
+      (P) => `Borne ouverte, ${fmt(P.H + P.headTravel)} mm de haut. Verrous engagés en position haute, écran allumé. On peut déjà jouer assis à la manette.`,
+      (P) => `Le stabilisateur sort au pied (${fmt(P.stabTravel)} mm), puis le pupitre (${fmt(P.drawerTravel)} mm), puis l'abattant se rabat. La tête ne peut pas redescendre tant que le pupitre est sorti (FP2.9).`,
+      () => 'Dessus du pupitre relevé pour le câblage, portes ouvertes, plateau PC sorti : tout est accessible sans outil (FC5.1).'
+    ],
+    pill: { ok: 'OK', warn: 'À revoir', bad: 'Hors spec', info: 'Info' },
+    ck: {
+      env: 'Enveloppe fermée (H × L × P)', hopen: 'Hauteur en mode borne', scrc: 'Centre de l\'écran',
+      tilt: 'Inclinaison de l\'écran', screen: 'Écran logé dans la tête', headd: 'Profondeur de tête (requise / disponible)',
+      headfit: 'Tête rangée : garde sous la tête', ptop: 'Dessus du pupitre', pw: 'Largeur utile du pupitre',
+      pd: 'Profondeur utile du pupitre', travel: 'Course du tiroir', ctrl: 'Commandes devant le plateau, pupitre sorti',
+      joy: 'Joysticks sous le plateau, meuble fermé', pinch: 'Anti-pincement : jeux < 8 ou > 25 mm',
+      clr: 'Jeu mini entre pièces mobiles', coll: 'Collisions sur toute la séquence',
+      stab: 'Non-basculement, 750 N au bord avant', mass: 'Masse estimée', door: 'Passage d\'une porte de 700 mm',
+      gaze: 'Regard vers le centre de l\'écran (pupitre sorti)'
+    },
+    none: (n) => `aucune sur ${n} positions`, pending: 'calcul en cours…',
+    withoutStab: 'sans stabilisateur', side: (v) => `passe de profil (${v} mm)`,
+    gap: { joy: 'joystick ↔ plateau', head: 'tête ↔ plateau', flap: 'abattant ↔ plateau', part: 'tête ↔ cloison', back: 'tête ↔ fond' },
+    tags: {
+      head: 'Tête : écran, haut-parleurs, barre IR, fronton', roof: 'Dessus mobile = toit de la tête', drawer: 'Pupitre-tiroir',
+      flap: 'Abattant', stab: 'Stabilisateur au pied', pc: 'PC ≤ 15 L sur plateau coulissant', store: 'Manettes, Wiimotes, recharge',
+      rails: 'Rails à galets + compensation', locks: 'Verrous', mk1: '5e centile femme · 1 530 mm', mk2: '95e centile homme · 1 880 mm'
+    }
+  },
+  en: {
+    docTitle: 'FoldCade 3D Model', h1: 'Animated digital model',
+    meta: 'LOD0 · iteration 0004 · working concept C1',
+    vIso: '3/4', vFront: 'Front', vSide: 'Side', vTop: 'Top',
+    close: 'Close', open: 'Open', maint: 'Maintenance', loop: 'Loop', speed: 'Speed', seq: 'Position in the sequence',
+    checksH: 'Specification checks',
+    checksNote: 'Computed live on the model. Masses and human templates are estimates, to be confirmed.',
+    displayH: 'Display', tgXray: 'See-through', tgSection: 'Mid section', tgManikins: 'Manikins', tgLabels: 'Labels', tgWall: 'Wall',
+    paramsH: 'Parameters', paramsNote: 'Single parameter table (FC8.2): the model rebuilds on every change.',
+    reset: 'Reset', copy: 'Copy the table (JSON)', copied: 'Table copied.', copyFail: 'The browser refused the copy: select the table below.',
+    aboutH: 'About this model',
+    about1: 'Working concept C1: the head (screen, speakers, IR bar, marquee) is stored upright behind the drawer and rises vertically; the control panel slides out like a drawer and a stabiliser slides out at floor level. This is not a decision: the study will compare other concepts and settle it in ADR 0004.',
+    about2: 'Simplified volumes (LOD0), dimensions in millimetres, estimated masses. Do not build from this model.',
+    states: ['Closed cabinet', 'Unlocked', 'Transforming', 'Arcade open', 'Panel out', 'Maintenance access'],
+    cap: [
+      (P) => `Sideboard of ${cm(P.H)} × ${cm(P.W)} × ${cm(P.D)} cm. No screen, button or light visible; locks engaged.`,
+      () => 'Deliberate two-step unlock: the locks release the head. The casters stay braked.',
+      () => 'The head rises vertically out of its bay, guided by roller rails. Its weight is balanced: let go, it does not fall (FP2.7).',
+      (P) => `Arcade open, ${fmt(P.H + P.headTravel)} mm tall. Locks engaged in the high position, screen on. Seated gamepad play is already possible.`,
+      (P) => `The stabiliser slides out at floor level (${fmt(P.stabTravel)} mm), then the panel (${fmt(P.drawerTravel)} mm), then the flap folds down. The head cannot go down while the panel is out (FP2.9).`,
+      () => 'Panel top raised for wiring, doors open, PC tray out: everything is reachable without tools (FC5.1).'
+    ],
+    pill: { ok: 'OK', warn: 'Review', bad: 'Out of spec', info: 'Info' },
+    ck: {
+      env: 'Closed envelope (H × W × D)', hopen: 'Height in arcade mode', scrc: 'Screen centre height',
+      tilt: 'Screen tilt', screen: 'Screen fits in the head', headd: 'Head depth (needed / available)',
+      headfit: 'Head stowed: clearance below', ptop: 'Control panel top', pw: 'Usable panel width',
+      pd: 'Usable panel depth', travel: 'Drawer travel', ctrl: 'Controls in front of the top, panel out',
+      joy: 'Joysticks under the top, cabinet closed', pinch: 'Anti-pinch: gaps < 8 or > 25 mm',
+      clr: 'Smallest gap between moving parts', coll: 'Collisions over the whole sequence',
+      stab: 'No tipping, 750 N at the front edge', mass: 'Estimated mass', door: 'Through a 700 mm door',
+      gaze: 'Gaze to the screen centre (panel out)'
+    },
+    none: (n) => `none over ${n} positions`, pending: 'computing…',
+    withoutStab: 'without stabiliser', side: (v) => `goes through sideways (${v} mm)`,
+    gap: { joy: 'joystick ↔ top', head: 'head ↔ top', flap: 'flap ↔ top', part: 'head ↔ partition', back: 'head ↔ back' },
+    tags: {
+      head: 'Head: screen, speakers, IR bar, marquee', roof: 'Moving top = roof of the head', drawer: 'Drawer control panel',
+      flap: 'Flap', stab: 'Floor stabiliser', pc: 'PC ≤ 15 L on a sliding tray', store: 'Gamepads, Wiimotes, charging',
+      rails: 'Roller rails + balancing', locks: 'Locks', mk1: '5th percentile woman · 1,530 mm', mk2: '95th percentile man · 1,880 mm'
+    }
+  }
+};
+
+const qs = new URLSearchParams(location.search);
+let lang = qs.get('lang') || ((navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+if (lang !== 'fr' && lang !== 'en') lang = 'fr';
+const tr = () => T[lang];
+function fmt(v, d = 0) {
+  return new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
+}
+function cm(v) { return fmt(v / 10, v % 10 ? 1 : 0); }
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+
+let params = { ...DEFAULTS };
+try { const saved = JSON.parse(localStorage.getItem('foldcade-iter0004-params') || 'null'); if (saved) params = { ...DEFAULTS, ...saved }; } catch (e) { /* stockage indisponible */ }
+for (const p of PARAM_UI) { if (qs.has(p.k)) params[p.k] = Number(qs.get(p.k)); }
+
+/* ------------------------------------------------------------------ */
+/* Cotes dérivées                                                     */
+/* ------------------------------------------------------------------ */
+function derive(P) {
+  const G = {};
+  const r = Math.PI / 180;
+  G.Wi = P.W - 2 * P.t;                       // largeur intérieure
+  G.slide = 13;                               // épaisseur d'une glissière / d'un rail
+  G.yTopU = P.H - P.t;                        // dessous du plateau
+  G.yBotT = P.plinthH + P.t;                  // dessus du fond
+  const k = P.screenDiag * 25.4 / Math.hypot(16, 9);
+  G.scrW = 16 * k; G.scrH = 9 * k;
+  G.monW = G.scrW + 2 * P.bezel; G.monH = G.scrH + 2 * P.bezel;
+  // pupitre-tiroir
+  G.dw = G.Wi - 2 * G.slide;                  // caisson du tiroir
+  G.panelW = G.Wi - 4;                        // dessus du pupitre (déborde au-dessus des glissières)
+  G.yDB = P.panelTop - P.drawerBoxH;          // fond du caisson
+  G.yFacB = G.yDB - 20;                       // bas de la façade du tiroir
+  G.flapH = G.yTopU - P.gap - P.panelTop;     // abattant au-dessus du pupitre
+  // tête
+  G.zHF = -(P.panelDepth + P.t);              // face avant de la tête
+  G.zHB = -P.D + P.tb + 12;                   // face arrière (12 mm pour la chaîne de câbles)
+  G.headDepth = G.zHF - G.zHB;
+  G.headDepthReq = 6 + P.monDepth + G.monH * Math.sin(P.screenTilt * r) + 12 + 6;
+  G.hw = G.Wi - 2 * G.slide;
+  G.headH = P.headTravel + P.headOverlap;
+  G.yHB = G.yTopU - G.headH;                  // bas de la tête, fermé
+  G.yScrTop = G.yTopU - P.marqueeH;
+  G.yScrBot = G.yScrTop - G.monH;
+  G.ySpkBot = G.yScrBot - P.speakerH;
+  G.zc = (G.zHF + G.zHB) / 2;
+  G.zFixTopB = G.zHF + 3;                     // arrière du plateau fixe (jeu de 3 mm)
+  // cloison, étagère, portes
+  G.zPartF = -(P.panelDepth + 6); G.zPartB = -(P.panelDepth + 12);
+  G.yPartTop = G.yDB - 8;
+  G.yShelf = Math.min(470, G.yDB - 200);
+  G.yDoorB = P.plinthH + 2; G.yDoorT = G.yFacB - P.gap;
+  // roulettes
+  G.zCastF = -P.toeKick - P.t - 45; G.zCastR = -P.D + 20 + P.t + 45;
+  G.xCast = P.W / 2 - 80;
+  return G;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scène                                                              */
+/* ------------------------------------------------------------------ */
+const stage = $('stage');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+} catch (e) {
+  showError(lang === 'fr' ? 'WebGL n\'est pas disponible dans ce navigateur : la vue 3D ne peut pas s\'afficher.' : 'WebGL is not available in this browser: the 3D view cannot be shown.');
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
+stage.prepend(renderer.domElement);
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.domElement.className = 'labels';
+stage.appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 20, 30000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.minDistance = 700; controls.maxDistance = 9000;
+controls.maxPolarAngle = Math.PI * 0.495;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f88, 1.25));
+const sun = new THREE.DirectionalLight(0xffffff, 2.3);
+sun.position.set(1800, 3300, 2600);
+sun.target.position.set(0, 700, -200);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -1900, right: 1900, top: 2300, bottom: -1100, near: 600, far: 9000 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 1.5;
+scene.add(sun, sun.target);
+const fill = new THREE.DirectionalLight(0xffffff, 0.55);
+fill.position.set(-2600, 1500, 900);
+scene.add(fill);
+
+const clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);   // garde x < 0
+const MATS = [];
+function regMat(m) { MATS.push(m); return m; }
+function std(o) { return regMat(new THREE.MeshStandardMaterial(o)); }
+
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function woodTexture() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+  const g = c.getContext('2d'); const rand = rng(4);
+  g.fillStyle = '#c99f6f'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 64; i++) {
+    g.strokeStyle = `rgba(112,72,36,${0.05 + rand() * 0.09})`; g.lineWidth = 1 + rand() * 2.2;
+    g.beginPath(); const y0 = rand() * 256; g.moveTo(0, y0);
+    for (let x = 0; x <= 256; x += 16) g.lineTo(x, y0 + Math.sin(x / 38 + i) * 3 + (rand() - 0.5) * 2);
+    g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+  return t;
+}
+const screenCanvas = document.createElement('canvas'); screenCanvas.width = 640; screenCanvas.height = 360;
+const marqueeCanvas = document.createElement('canvas'); marqueeCanvas.width = 1024; marqueeCanvas.height = 220;
+function drawScreen() {
+  const g = screenCanvas.getContext('2d'); const W = 640, H = 360;
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0f1530'); bg.addColorStop(1, '#2a1f45');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#f08a3e'; for (let i = 0; i < 6; i++) g.fillRect(250 + i * 4, 70 + i * 10, 140 - i * 8, 8);
+  g.fillStyle = '#1d6f8f'; const peaks = [[0, 250], [90, 170], [170, 230], [260, 150], [360, 220], [450, 160], [560, 230], [640, 190]];
+  g.beginPath(); g.moveTo(0, H); peaks.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(W, H); g.fill();
+  g.strokeStyle = 'rgba(240,138,62,.55)'; g.lineWidth = 2;
+  for (let i = 0; i < 9; i++) { const y = 262 + i * i * 1.6; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  for (let i = -8; i <= 8; i++) { g.beginPath(); g.moveTo(320 + i * 14, 262); g.lineTo(320 + i * 90, H); g.stroke(); }
+  g.textAlign = 'center'; g.fillStyle = '#ffd9b8'; g.font = '700 54px "IBM Plex Mono", monospace'; g.fillText('FOLDCADE', 320, 52 + 10);
+  g.fillStyle = '#ffffff'; g.font = '600 22px "IBM Plex Mono", monospace'; g.fillText('PRESS START', 320, 330);
+  g.textAlign = 'left'; g.font = '500 16px "IBM Plex Mono", monospace'; g.fillText('1P 004200', 16, 24);
+  g.textAlign = 'right'; g.fillText('2P 000000', 624, 24);
+}
+function drawMarquee() {
+  const g = marqueeCanvas.getContext('2d'); const W = 1024, H = 220;
+  g.fillStyle = '#16191d'; g.fillRect(0, 0, W, H);
+  const gr = g.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, '#f08a3e'); gr.addColorStop(1, '#ffc46b');
+  g.fillStyle = gr; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '700 132px "IBM Plex Sans Condensed", "Arial Narrow", sans-serif'; g.fillText('FOLDCADE', W / 2, H / 2 + 6);
+  g.fillStyle = '#f08a3e'; g.fillRect(40, H - 22, W - 80, 4);
+}
+drawScreen(); drawMarquee();
+const screenTex = new THREE.CanvasTexture(screenCanvas); screenTex.colorSpace = THREE.SRGBColorSpace;
+const marqueeTex = new THREE.CanvasTexture(marqueeCanvas); marqueeTex.colorSpace = THREE.SRGBColorSpace;
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawScreen(); drawMarquee(); screenTex.needsUpdate = true; marqueeTex.needsUpdate = true; });
+
+const MAT = {
+  wood: std({ color: 0xffffff, map: woodTexture(), roughness: 0.62 }),
+  ply: std({ color: 0xd9bd8f, roughness: 0.7 }),
+  board: std({ color: 0xa98a63, roughness: 0.8 }),
+  plinth: std({ color: 0x3b332c, roughness: 0.8 }),
+  charcoal: std({ color: 0x2a2e34, roughness: 0.62 }),
+  panel: std({ color: 0x23272c, roughness: 0.45 }),
+  black: std({ color: 0x0d0f12, roughness: 0.35 }),
+  steel: std({ color: 0x9aa3ab, metalness: 0.6, roughness: 0.35 }),
+  rubber: std({ color: 0x1b1b1b, roughness: 0.9 }),
+  accent: std({ color: 0xe0601f, roughness: 0.45 }),
+  p2: std({ color: 0x2386ad, roughness: 0.45 }),
+  bolt: std({ color: 0xd23a2a, roughness: 0.4, metalness: 0.3 }),
+  pc: std({ color: 0x5a646f, roughness: 0.5, metalness: 0.2 }),
+  pcb: std({ color: 0x2f6b3d, roughness: 0.6 }),
+  pad: std({ color: 0x3b4652, roughness: 0.55 }),
+  white: std({ color: 0xe9e7e1, roughness: 0.5 }),
+  screen: std({ color: 0x050608, roughness: 0.2, emissive: 0xffffff, emissiveMap: screenTex, emissiveIntensity: 0 }),
+  marquee: std({ color: 0x15181c, roughness: 0.4, emissive: 0xffffff, emissiveMap: marqueeTex, emissiveIntensity: 0 })
+};
+const BTN_COLORS = [0xe0601f, 0xf2c14e, 0x2386ad, 0xe9e7e1];
+const btnMats = BTN_COLORS.map((c) => std({ color: c, roughness: 0.4 }));
+const edgeMat = regMat(new THREE.LineBasicMaterial({ color: 0x15181b, transparent: true, opacity: 0.32 }));
+function xrayOf(m) {
+  if (!m.userData.x) { const x = m.clone(); x.transparent = true; x.opacity = 0.13; x.depthWrite = false; regMat(x); m.userData.x = x; }
+  return m.userData.x;
+}
+
+const floorMat = std({ color: 0xd4d9d1, roughness: 0.95 });
+const wallMat = std({ color: 0xeef0ec, roughness: 1 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), floorMat);
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(4200, 2600), wallMat);
+wall.receiveShadow = true; scene.add(wall);
+let grid = null;
+
+/* ------------------------------------------------------------------ */
+/* Construction du modèle                                             */
+/* ------------------------------------------------------------------ */
+let M = null;
+function grp(parent, asm, x = 0, y = 0, z = 0) {
+  const g = new THREE.Group(); g.userData.asm = asm; g.position.set(x, y, z); parent.add(g); return g;
+}
+function B(parent, name, x0, x1, y0, y1, z0, z1, material, o = {}) {
+  const sx = x1 - x0, sy = y1 - y0, sz = z1 - z0;
+  if (sx <= 0.5 || sy <= 0.5 || sz <= 0.5) return null;
+  const geo = new THREE.BoxGeometry(sx, sy, sz);
+  const m = new THREE.Mesh(geo, material);
+  m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  m.name = name; m.castShadow = true; m.receiveShadow = true;
+  const wood = o.wood ? sx * sy * sz * 1e-9 * params.rhoWood : 0;
+  m.userData = { asm: o.asm || parent.userData.asm, matN: material, shell: !!o.shell, collide: o.collide !== false, mass: (o.mass || 0) + wood };
+  if (o.edges !== false && !Array.isArray(material)) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat));
+  parent.add(m);
+  return m;
+}
+function C(parent, name, r, h, axis, x, y, z, material, o = {}) {
+  const geo = o.sphere ? new THREE.SphereGeometry(r, 24, 16) : new THREE.CylinderGeometry(o.r2 ?? r, r, h, o.seg || 28);
+  const m = new THREE.Mesh(geo, material);
+  if (axis === 'x') m.rotation.z = Math.PI / 2; else if (axis === 'z') m.rotation.x = Math.PI / 2;
+  m.position.set(x, y, z); m.name = name; m.castShadow = true; m.receiveShadow = true;
+  m.userData = { asm: o.asm || parent.userData.asm, matN: material, collide: o.collide !== false, mass: o.mass || 0 };
+  parent.add(m);
+  return m;
+}
+function tag(parent, key, x, y, z) {
+  const div = document.createElement('div'); div.className = 'tag3d'; div.textContent = tr().tags[key];
+  const o = new CSS2DObject(div); o.position.set(x, y, z); parent.add(o); M.tags.push({ o, key });
+  return o;
+}
+
+function build() {
+  const P = params, G = derive(P);
+  if (M) disposeModel();
+  M = { G, tags: [], bolts: [], mk: [] };
+  const root = new THREE.Group(); root.userData.asm = 'fixed'; M.root = root;
+  const fx = root;
+  const W2 = P.W / 2, Wi2 = G.Wi / 2, t = P.t;
+
+  // --- Socle et roulettes (fixe)
+  B(fx, 'socle-g', -W2 + 20, -W2 + 20 + t, P.plinthGap, P.plinthH, -P.D + 20, -P.toeKick, MAT.plinth, { wood: true, shell: true });
+  B(fx, 'socle-d', W2 - 20 - t, W2 - 20, P.plinthGap, P.plinthH, -P.D + 20, -P.toeKick, MAT.plinth, { wood: true, shell: true });
+  B(fx, 'socle-ar', -W2 + 20 + t, W2 - 20 - t, P.plinthGap, P.plinthH, -P.D + 20, -P.D + 20 + t, MAT.plinth, { wood: true, shell: true });
+  for (const sx of [-1, 1]) for (const z of [G.zCastF, G.zCastR]) {
+    C(fx, 'roulette', 25, 20, 'x', sx * G.xCast, 25, z, MAT.rubber, { mass: 0.25 });
+    B(fx, 'chape', sx * G.xCast - 18, sx * G.xCast + 18, 52, P.plinthH, z - 20, z + 20, MAT.steel, { mass: 0.1, edges: false });
+  }
+  // guides du stabilisateur (sous le fond)
+  for (const sx of [-1, 1]) B(fx, 'guide-stab', sx * 150 - 22, sx * 150 + 22, P.plinthGap + 42, P.plinthH, -P.toeKick - t - 340, -P.toeKick - t - 10, MAT.steel, { mass: 0.8, edges: false });
+
+  // --- Caisson (fixe)
+  B(fx, 'cote-g', -W2, -Wi2, P.plinthH, G.yTopU, -P.D, -t, MAT.wood, { wood: true, shell: true });
+  B(fx, 'cote-d', Wi2, W2, P.plinthH, G.yTopU, -P.D, -t, MAT.wood, { wood: true, shell: true });
+  B(fx, 'fond-bas', -Wi2, Wi2, P.plinthH, G.yBotT, -P.D + P.tb, -t, MAT.wood, { wood: true, shell: true });
+  B(fx, 'dos', -Wi2, Wi2, P.plinthH, G.yTopU, -P.D, -P.D + P.tb, MAT.board, { wood: true, shell: true });
+  B(fx, 'plateau-fixe', -W2, W2, G.yTopU, P.H, G.zFixTopB, 0, MAT.wood, { wood: true, shell: true });
+  B(fx, 'cloison', -Wi2, Wi2, G.yBotT, G.yPartTop, G.zPartB, G.zPartF, MAT.board, { wood: true, shell: true });
+  B(fx, 'etagere', -Wi2, Wi2, G.yShelf - t, G.yShelf, G.zPartF, -t - 2, MAT.wood, { wood: true });
+  B(fx, 'grille-sortie', -200, 200, G.yTopU - 210, G.yTopU - 70, -P.D - 1, -P.D, MAT.black, { collide: false, edges: false });
+  // rangement et recharge (FP5)
+  B(fx, 'socle-recharge', -Wi2 + 30, Wi2 - 30, G.yShelf, G.yShelf + 20, -120, -55, MAT.charcoal, { mass: P.mMisc });
+  [-255, -85, 85, 255].forEach((x, i) => B(fx, 'manette-' + i, x - 72, x + 72, G.yShelf, G.yShelf + 55, -285, -185, MAT.pad, { mass: 0 }));
+  [-200, -150, 150, 200].forEach((x, i) => B(fx, 'wiimote-' + i, x - 18, x + 18, G.yShelf + 20, G.yShelf + 50, -175, -127, MAT.white, { mass: 0 }));
+  // rails de la tête + compensation (FP2.7)
+  for (const sx of [-1, 1]) {
+    const xa = sx < 0 ? -Wi2 : Wi2 - G.slide, xb = sx < 0 ? -Wi2 + G.slide : Wi2;
+    B(fx, 'rail-tete', xa, xb, G.yBotT + 2, G.yTopU - 2, G.zc - 20, G.zc + 20, MAT.steel, { mass: 1.5 + P.mComp / 2, edges: false });
+  }
+  // glissières fixes du tiroir
+  for (const sx of [-1, 1]) {
+    const xa = sx < 0 ? -Wi2 : Wi2 - 5, xb = sx < 0 ? -Wi2 + 5 : Wi2;
+    B(fx, 'glissiere-fixe', xa, xb, G.yDB + 30, G.yDB + 75, -P.panelDepth + 5, -t - 5, MAT.steel, { mass: 0.5, edges: false });
+  }
+  // verrous de la tête (FP2.8)
+  for (const sx of [-1, 1]) {
+    const b = C(fx, 'verrou', 5, 21, 'x', 0, G.yTopU - 60, G.zHF - 20, MAT.bolt, { collide: false, asm: 'bolt' });
+    b.userData.x0 = sx * (Wi2 - 10.5); b.userData.dir = sx;   // centre engagé : 8 mm dans le flanc de la tête
+    M.bolts.push(b);
+  }
+
+  // --- Portes (FP5.3 : rangement accessible en mode meuble)
+  M.doorL = grp(fx, 'doorL', -W2 + P.gap / 2, 0, 0);
+  B(M.doorL, 'porte-g', 0, W2 - P.gap, G.yDoorB, G.yDoorT, -t, 0, MAT.wood, { wood: true, shell: true });
+  M.doorR = grp(fx, 'doorR', W2 - P.gap / 2, 0, 0);
+  B(M.doorR, 'porte-d', -(W2 - P.gap), 0, G.yDoorB, G.yDoorT, -t, 0, MAT.wood, { wood: true, shell: true });
+
+  // --- Plateau PC coulissant
+  M.pc = grp(fx, 'pc');
+  B(M.pc, 'plateau-pc', 20, Wi2 - 10, G.yBotT + 4, G.yBotT + 16, -285, -t - 8, MAT.ply, { wood: true });
+  const pcBox = B(M.pc, 'pc-15l', Wi2 - 25 - 300, Wi2 - 25, G.yBotT + 16, G.yBotT + 216, -280, -30, MAT.pc, { mass: P.mPC });
+  B(fx, 'alim-iec', -Wi2 + 20, -Wi2 + 130, G.yBotT, G.yBotT + 50, -200, -60, MAT.charcoal);
+
+  // --- Stabilisateur au pied (FP3.7)
+  M.stab = grp(fx, 'stab');
+  B(M.stab, 'plinthe-stab', -W2 + 20 + t + 2, W2 - 20 - t - 2, P.plinthGap, P.plinthH - 2, -P.toeKick - t, -P.toeKick, MAT.plinth, { wood: true, shell: true });
+  for (const sx of [-1, 1]) {
+    B(M.stab, 'bras-stab', sx * 150 - 15, sx * 150 + 15, P.plinthGap + 10, P.plinthGap + 40, -P.toeKick - t - 320, -P.toeKick - t, MAT.steel, { mass: 2, edges: false });
+    B(M.stab, 'patin', sx * (W2 - 20 - t - 60) - 30, sx * (W2 - 20 - t - 60) + 30, 0, P.plinthGap, -P.toeKick - t + 2, -P.toeKick - 2, MAT.rubber, { mass: 0.1, edges: false });
+  }
+
+  // --- Tête (monte de headTravel)
+  M.head = grp(fx, 'head');
+  const hd = M.head, hw2 = G.hw / 2;
+  B(hd, 'toit-tete', -W2, W2, G.yTopU, P.H, -P.D, G.zHF, MAT.wood, { wood: true, shell: true });
+  B(hd, 'tete-cote-g', -hw2, -hw2 + 12, G.yHB, G.yTopU, G.zHB, G.zHF, MAT.charcoal, { wood: true, shell: true });
+  B(hd, 'tete-cote-d', hw2 - 12, hw2, G.yHB, G.yTopU, G.zHB, G.zHF, MAT.charcoal, { wood: true, shell: true });
+  B(hd, 'tete-dos', -hw2 + 12, hw2 - 12, G.yHB, G.yTopU, G.zHB, G.zHB + 6, MAT.charcoal, { wood: true, shell: true });
+  B(hd, 'tete-fond', -hw2 + 12, hw2 - 12, G.yHB, G.yHB + 12, G.zHB + 6, G.zHF - 12, MAT.charcoal, { wood: true, shell: true });
+  B(hd, 'tete-face-basse', -hw2 + 12, hw2 - 12, G.yHB, G.yScrBot, G.zHF - 12, G.zHF, MAT.charcoal, { wood: true, shell: true, mass: P.mSpeakers });
+  const sideW = hw2 - 12 - (G.monW / 2 + 2);
+  if (sideW > 1) {
+    B(hd, 'cadre-g', -hw2 + 12, -G.monW / 2 - 2, G.yScrBot, G.yScrTop, G.zHF - 12, G.zHF, MAT.charcoal, { wood: true, shell: true });
+    B(hd, 'cadre-d', G.monW / 2 + 2, hw2 - 12, G.yScrBot, G.yScrTop, G.zHF - 12, G.zHF, MAT.charcoal, { wood: true, shell: true });
+  }
+  B(hd, 'fronton', -hw2 + 12, hw2 - 12, G.yScrTop, G.yTopU, G.zHF - 12, G.zHF,
+    [MAT.charcoal, MAT.charcoal, MAT.charcoal, MAT.charcoal, MAT.marquee, MAT.charcoal], { wood: true });
+  for (const sx of [-1, 1]) B(hd, 'liseret', sx < 0 ? -hw2 : hw2 - 12, sx < 0 ? -hw2 + 12 : hw2, G.yHB, G.yTopU, G.zHF, G.zHF + 1, MAT.accent, { edges: false, collide: false });
+  const spkY = (G.ySpkBot + G.yScrBot) / 2;
+  for (const sx of [-1, 1]) C(hd, 'haut-parleur', 42, 1, 'z', sx * (hw2 - 120), spkY, G.zHF + 0.2, MAT.black, { collide: false });
+  B(hd, 'barre-ir', -120, 120, G.yScrBot - 34, G.yScrBot - 14, G.zHF - 10, G.zHF + 0.5, MAT.black, { collide: false, edges: false });
+  const mon = grp(hd, 'head', 0, G.yScrBot, G.zHF - 14);
+  mon.rotation.x = -P.screenTilt * Math.PI / 180;
+  B(mon, 'ecran', -G.monW / 2, G.monW / 2, 0, G.monH, -P.monDepth, 0, MAT.black, { mass: P.mMonitor });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(G.scrW, G.scrH), MAT.screen);
+  face.position.set(0, G.monH / 2, 0.6); face.userData = { collide: false }; mon.add(face);
+  M.screenFace = face;
+  for (const sx of [-1, 1]) for (const y of [G.yHB + 25, G.yHB + P.headOverlap - 25])
+    C(hd, 'galet', 12, 8, 'x', sx * (Wi2 - 6.5), y, G.zc, MAT.steel, { collide: false, mass: 0.15 });
+
+  // --- Pupitre-tiroir (sort de drawerTravel)
+  M.drawer = grp(fx, 'drawer');
+  const dr = M.drawer, dw2 = G.dw / 2;
+  B(dr, 'tiroir-fond', -dw2, dw2, G.yDB, G.yDB + 12, -P.panelDepth, -t, MAT.ply, { wood: true });
+  B(dr, 'tiroir-cote-g', -dw2, -dw2 + 12, G.yDB + 12, P.panelTop - 15, -P.panelDepth, -t, MAT.ply, { wood: true });
+  B(dr, 'tiroir-cote-d', dw2 - 12, dw2, G.yDB + 12, P.panelTop - 15, -P.panelDepth, -t, MAT.ply, { wood: true });
+  B(dr, 'tiroir-dos', -dw2 + 12, dw2 - 12, G.yDB + 12, P.panelTop - 15, -P.panelDepth, -P.panelDepth + 12, MAT.ply, { wood: true });
+  B(dr, 'encodeur', -50, 50, G.yDB + 12, G.yDB + 20, -200, -120, MAT.pcb, { collide: false, edges: false });
+  B(dr, 'facade-tiroir', -W2 + P.gap / 2, W2 - P.gap / 2, G.yFacB, P.panelTop, -t, 0, MAT.wood, { wood: true, shell: true });
+  for (const sx of [-1, 1]) {
+    const xa = sx < 0 ? -Wi2 + 9 : Wi2 - 13, xb = sx < 0 ? -Wi2 + 13 : Wi2 - 9;
+    B(dr, 'glissiere-int', xa, xb, G.yDB + 30, G.yDB + 75, -P.panelDepth + 5, -t - 5, MAT.steel, { mass: 0.4, edges: false });
+  }
+  M.slideD = grp(fx, 'slideD');
+  for (const sx of [-1, 1]) {
+    const xa = sx < 0 ? -Wi2 + 5 : Wi2 - 9, xb = sx < 0 ? -Wi2 + 9 : Wi2 - 5;
+    B(M.slideD, 'glissiere-mil', xa, xb, G.yDB + 30, G.yDB + 75, -P.panelDepth + 5, -t - 5, MAT.steel, { mass: 0.3, edges: false });
+  }
+  // dessus du pupitre (charnière arrière, se relève en E5)
+  M.lid = grp(dr, 'lid', 0, P.panelTop, -P.panelDepth);
+  const lid = M.lid, zr = (zw) => zw + P.panelDepth;
+  B(lid, 'dessus-pupitre', -G.panelW / 2, G.panelW / 2, -15, 0, 0, P.panelDepth - t, MAT.panel, { wood: true, mass: P.mControls });
+  M.ctrl = [];
+  for (const sx of [-1, 1]) {
+    const xP = sx * G.panelW / 4, pm = sx < 0 ? MAT.accent : MAT.p2;
+    const xJ = xP - 70, zJ = zr(-(t + 115));
+    C(lid, 'joystick-embase', 28, 2, 'y', xJ, 1, zJ, MAT.black, { collide: false });
+    C(lid, 'joystick-tige', 4, P.joyH - 35, 'y', xJ, (P.joyH - 35) / 2, zJ, MAT.black);
+    C(lid, 'joystick-boule', 17.5, 0, 'y', xJ, P.joyH - 17.5, zJ, pm, { sphere: true });
+    const n = P.buttons / 2;
+    for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) {
+      const arc = (i > 0 && i < n - 1) ? 7 : 0;
+      const x = xP - 15 + i * 36 - (r ? 8 : 0), z = zr(-(t + (r ? 137 : 95) + arc));
+      C(lid, 'bouton', 15, 10, 'y', x, 5, z, btnMats[(i + r) % btnMats.length]);
+    }
+    C(lid, 'start', 11, 7, 'y', xP + 35, 3.5, zr(-(t + 205)), MAT.white);
+    C(lid, 'credit', 11, 7, 'y', xP + 70, 3.5, zr(-(t + 205)), MAT.white);
+    M.ctrl.push({ joy: new THREE.Vector3(xJ, P.panelTop + P.joyH - 17.5, -(t + 115)), btn: new THREE.Vector3(xP + 40, P.panelTop + 14, -(t + 116)) });
+  }
+  for (const sx of [-1, 1]) C(lid, 'fonction', 10, 7, 'y', sx * 18, 3.5, zr(-(t + 205)), MAT.white);
+  // abattant (charnière basse, se rabat devant la façade en E4)
+  M.flap = grp(dr, 'flap', 0, P.panelTop, 0);
+  if (G.flapH > 4) B(M.flap, 'abattant', -W2 + P.gap / 2, W2 - P.gap / 2, 0, G.flapH, -t, 0, MAT.wood, { wood: true, shell: true });
+
+  // --- Glissières intermédiaires de la tête : aucune (rails à galets), groupe conservé pour l'animation
+  // --- Mannequins (FC8.7)
+  M.mkGroup = grp(root, 'mk');
+  for (const d of MANIKINS) M.mk.push(buildManikin(M.mkGroup, d, G));
+
+  // --- Étiquettes
+  tag(hd, 'head', 0, G.yScrTop + 40, G.zHF + 10);
+  tag(hd, 'roof', W2 - 60, P.H + 20, -P.D + 60);
+  tag(dr, 'drawer', -G.panelW / 2 + 40, P.panelTop + 30, -60);
+  if (G.flapH > 4) tag(M.flap, 'flap', W2 - 120, G.flapH / 2, 10);
+  tag(M.stab, 'stab', 0, P.plinthH + 10, -P.toeKick + 10);
+  tag(M.pc, 'pc', Wi2 - 175, G.yBotT + 240, -150);
+  tag(fx, 'store', -Wi2 + 150, G.yShelf + 80, -200);
+  tag(fx, 'rails', -Wi2 + 20, (G.yBotT + G.yTopU) / 2, G.zc);
+  tag(fx, 'locks', Wi2 - 20, G.yTopU - 60, G.zHF - 20);
+  M.mk.forEach((m) => { const o = tag(M.mkGroup, m.d.key, 0, 0, 0); m.tag = o; });
+
+  scene.add(root);
+  M.pcBox = pcBox;
+  applyDisplay();
+  wall.position.set(0, 1300, -P.D - 25);
+  return M;
+}
+function disposeModel() {
+  scene.remove(M.root);
+  M.root.traverse((o) => {
+    if (o.geometry) o.geometry.dispose();
+    if (o.isCSS2DObject && o.element && o.element.parentNode) o.element.parentNode.removeChild(o.element);
+  });
+}
+
+/* Mannequins : silhouettes simplifiées à partir de la stature S (proportions moyennes, à vérifier) */
+const Y_UP = new THREE.Vector3(0, 1, 0);
+const MK_MATS = {};
+function buildManikin(parent, d, G) {
+  const S = d.S, mat = MK_MATS[d.key] || (MK_MATS[d.key] = std({ color: d.color, roughness: 0.75, transparent: true, opacity: 0.9 }));
+  const cap = (r, len) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, Math.max(1, len), 6, 14), mat); m.castShadow = true; m.userData = { collide: false }; parent.add(m); return m; };
+  const L = { ua: 0.186 * S, fa: 0.19 * S, th: 0.245 * S, sh: 0.24 * S };
+  const m = {
+    d, S, L,
+    torso: cap(0.075 * S, 0.2 * S), neck: cap(0.03 * S, 0.035 * S),
+    head: new THREE.Mesh(new THREE.SphereGeometry(0.062 * S, 24, 16), mat),
+    th: [cap(0.05 * S, L.th), cap(0.05 * S, L.th)], sh: [cap(0.038 * S, L.sh), cap(0.038 * S, L.sh)],
+    ua: [cap(0.03 * S, L.ua), cap(0.03 * S, L.ua)], fa: [cap(0.025 * S, L.fa), cap(0.025 * S, L.fa)],
+    hand: [new THREE.Mesh(new THREE.SphereGeometry(0.03 * S, 16, 12), mat), new THREE.Mesh(new THREE.SphereGeometry(0.03 * S, 16, 12), mat)],
+    foot: [new THREE.Mesh(new THREE.BoxGeometry(0.06 * S, 0.045 * S, 0.15 * S), mat), new THREE.Mesh(new THREE.BoxGeometry(0.06 * S, 0.045 * S, 0.15 * S), mat)]
+  };
+  m.torso.scale.set(1.45, 1, 1);
+  [m.head, ...m.hand, ...m.foot].forEach((o) => { o.castShadow = true; o.userData = { collide: false }; parent.add(o); });
+  return m;
+}
+function placeLimb(mesh, a, b) {
+  mesh.position.copy(a).add(b).multiplyScalar(0.5);
+  mesh.quaternion.setFromUnitVectors(Y_UP, b.clone().sub(a).normalize());
+}
+function solveArm(sh, target, L1, L2, pole) {
+  const d = target.clone().sub(sh);
+  const dist = Math.min(d.length(), L1 + L2 - 1);
+  const dir = d.normalize();
+  const hand = sh.clone().addScaledVector(dir, dist);
+  const a = (L1 * L1 - L2 * L2 + dist * dist) / (2 * dist);
+  const h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const pv = pole.clone().addScaledVector(dir, -pole.dot(dir)).normalize();
+  const elbow = sh.clone().addScaledVector(dir, a).addScaledVector(pv, h);
+  return { elbow, hand };
+}
+function standPose(m, i, drawerZ) {
+  const P = params, S = m.S, x0 = m.d.side * M.G.panelW / 4;
+  const zb = drawerZ + 0.11 * S + 60;
+  const ctrl = M.ctrl[i];
+  const hipY = 0.53 * S, kneeY = 0.285 * S, ankleY = 0.045 * S, shY = 0.818 * S, neckY = 0.86 * S;
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  m.torso.position.set(x0, (hipY + shY) / 2, zb);
+  placeLimb(m.neck, V(x0, shY + 0.02 * S, zb), V(x0, neckY + 0.03 * S, zb));
+  m.head.position.set(x0, 0.935 * S, zb - 0.01 * S);
+  for (let k = 0; k < 2; k++) {
+    const sx = k ? 1 : -1, xh = x0 + sx * 0.085 * S;
+    placeLimb(m.th[k], V(xh, hipY, zb), V(xh, kneeY, zb));
+    placeLimb(m.sh[k], V(xh, kneeY, zb), V(xh, ankleY, zb));
+    m.foot[k].position.set(xh, 0.0225 * S, zb - 0.045 * S);
+    const sh = V(x0 + sx * 0.12 * S, shY, zb);
+    const target = (k === 0 ? ctrl.joy : ctrl.btn).clone(); target.z += drawerZ;
+    const { elbow, hand } = solveArm(sh, target, m.L.ua, m.L.fa, V(sx * 0.45, -1, 0.5));
+    placeLimb(m.ua[k], sh, elbow); placeLimb(m.fa[k], elbow, hand); m.hand[k].position.copy(hand);
+  }
+  m.eye = V(x0, 0.933 * S, zb - 0.06 * S);
+  if (m.tag) m.tag.position.set(x0, S + 70, zb);
+}
+
+/* ------------------------------------------------------------------ */
+/* Séquence : s ∈ [0, 5], E0…E5 aux valeurs entières                  */
+/* ------------------------------------------------------------------ */
+function phases(s) {
+  return {
+    lock: s <= 1 ? s : (s < 2.85 ? 1 : (s < 3 ? 1 - (s - 2.85) / 0.15 : 0)),
+    head: ease((s - 1) / 1.85),
+    power: clamp01((s - 2.85) / 0.15),
+    stab: ease((s - 3) / 0.3),
+    drawer: ease((s - 3.3) / 0.45),
+    flap: ease((s - 3.75) / 0.25),
+    doors: ease((s - 4) / 0.45),
+    lid: ease((s - 4.3) / 0.4),
+    tray: ease((s - 4.55) / 0.45)
+  };
+}
+function applyState(s) {
+  const P = params, f = phases(s);
+  M.head.position.y = P.headTravel * f.head;
+  for (const b of M.bolts) b.position.x = b.userData.x0 + b.userData.dir * 10 * f.lock;
+  M.stab.position.z = P.stabTravel * f.stab;
+  M.drawer.position.z = P.drawerTravel * f.drawer;
+  M.slideD.position.z = P.drawerTravel * f.drawer / 2;
+  M.flap.rotation.x = Math.PI * f.flap;
+  M.lid.rotation.x = -LID_ANGLE * f.lid;
+  M.doorL.rotation.y = -DOOR_ANGLE * f.doors;
+  M.doorR.rotation.y = DOOR_ANGLE * f.doors;
+  M.pc.position.z = PC_TRAY * f.tray;
+  MAT.screen.emissiveIntensity = 0.95 * f.power;
+  MAT.marquee.emissiveIntensity = 1.1 * f.power;
+  M.root.updateMatrixWorld(true);
+  M.mk.forEach((m, i) => standPose(m, i, M.drawer.position.z));
+  mkVis(f);
+}
+/* Les mannequins n'apparaissent qu'au pupitre sorti (E4), pas en maintenance */
+function mkVis(f) {
+  const v = f.drawer * (1 - f.doors);
+  for (const k in MK_MATS) MK_MATS[k].opacity = 0.62 * v;
+  if (!M || !M.mkGroup) return;
+  M.mkGroup.visible = disp.manikins && v > 0.02;
+  M.mk.forEach((m) => { if (m.tag) m.tag.visible = disp.manikins && v > 0.5; });
+}
+function evalAt(s, fn) { applyState(s); const r = fn(); applyState(cur.s); return r; }
+function stateIndex(s) {
+  if (s <= 0.02) return 0; if (s <= 1.02) return 1; if (s < 2.98) return 2; if (s <= 3.02) return 3; if (s <= 4.02) return 4; return 5;
+}
+
+/* ------------------------------------------------------------------ */
+/* Vérifications                                                      */
+/* ------------------------------------------------------------------ */
+const _c = new THREE.Vector3();
+function worldCenter(o, out) { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); return o.geometry.boundingBox.getCenter(out).applyMatrix4(o.matrixWorld); }
+function setOBB(obb, o) {
+  const bb = o.geometry.boundingBox;
+  worldCenter(o, _c);
+  obb.center.set(0, 0, 0); obb.rotation.identity();
+  bb.getSize(obb.halfSize).multiplyScalar(0.5);
+  obb.halfSize.set(Math.max(0.05, obb.halfSize.x - 0.6), Math.max(0.05, obb.halfSize.y - 0.6), Math.max(0.05, obb.halfSize.z - 0.6));
+  obb.applyMatrix4(o.matrixWorld);
+  obb.center.copy(_c);
+  obb.r = obb.halfSize.length();
+}
+function sweep() {
+  const parts = [];
+  M.root.traverse((o) => { if (o.isMesh && o.userData.collide && o.userData.asm) { o.geometry.computeBoundingBox(); parts.push(o); } });
+  const pairs = [];
+  for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
+    const a = parts[i].userData.asm, b = parts[j].userData.asm;
+    if (a !== b && !(a === 'fixed' && b === 'fixed')) pairs.push([i, j]);
+  }
+  const obbs = parts.map(() => new OBB());
+  const hits = new Map(); let n = 0;
+  for (let k = 0; k <= 250; k++) {
+    const s = k * 0.02; n++;
+    applyState(s);
+    parts.forEach((o, i) => setOBB(obbs[i], o));
+    for (const [i, j] of pairs) {
+      const A = obbs[i], Bo = obbs[j];
+      if (A.center.distanceTo(Bo.center) > A.r + Bo.r) continue;
+      if (A.intersectsOBB(Bo)) { const key = parts[i].name + ' ↔ ' + parts[j].name; if (!hits.has(key)) hits.set(key, s); }
+    }
+  }
+  applyState(cur.s);
+  return { n, hits: [...hits.entries()] };
+}
+function stability() {
+  const P = params, G = M.G;
+  let m = 0; const c = new THREE.Vector3(), p = new THREE.Vector3();
+  evalAt(4, () => M.root.traverse((o) => { if (o.isMesh && o.userData.mass > 0) { worldCenter(o, p); c.addScaledVector(p, o.userData.mass); m += o.userData.mass; } }));
+  c.multiplyScalar(1 / m);
+  const g = 9.81, F = P.testLoad, zLoad = P.drawerTravel;
+  const zPad0 = -P.toeKick - 2;
+  const zTip0 = Math.max(G.zCastF, zPad0);
+  const zTip = Math.max(zTip0, zPad0 + P.stabTravel);
+  const fac = (zt) => { const Mo = F * (zLoad - zt); return Mo <= 0 ? Infinity : (m * g * (zt - c.z)) / Mo; };
+  return { m, cg: c, f: fac(zTip), f0: fac(zTip0) };
+}
+let lastSweep = null;
+function computeChecks() {
+  const P = params, G = M.G, L = tr(), rows = [];
+  const add = (key, st, val, ref) => rows.push({ key, st, val, ref });
+  const inR = (v, a, b) => v >= a && v <= b;
+  add('env', inR(P.H, 900, 1100) && P.W <= 800 && P.D <= 500 ? 'ok' : 'bad', `${fmt(P.H)} × ${fmt(P.W)} × ${fmt(P.D)} mm`, 'FP2.2');
+  const hOpen = P.H + P.headTravel;
+  add('hopen', hOpen <= 1850 ? 'ok' : 'bad', `${fmt(hOpen)} mm`, 'FP2.3');
+  const sc = evalAt(3, () => M.screenFace.getWorldPosition(new THREE.Vector3()));
+  add('scrc', inR(sc.y, 1350, 1500) ? 'ok' : 'bad', `${fmt(sc.y)} mm`, 'FP1.6');
+  add('tilt', inR(P.screenTilt, 5, 15) ? 'ok' : 'bad', `${fmt(P.screenTilt)}°`, 'FP1.7');
+  const fits = G.monW <= G.hw - 28;
+  add('screen', fits && inR(P.screenDiag, 24, 32) ? 'ok' : 'bad', `${P.screenDiag}″ · ${fmt(G.scrW)} × ${fmt(G.scrH)} mm`, 'FP1.4');
+  add('headd', G.headDepthReq <= G.headDepth ? 'ok' : 'bad', `${fmt(G.headDepthReq)} / ${fmt(G.headDepth)} mm`, 'FP2.2');
+  const below = G.yHB - G.yBotT;
+  add('headfit', below >= 10 ? 'ok' : 'bad', `${fmt(below)} mm`, 'FP2.1');
+  add('ptop', inR(P.panelTop, 900, 1000) ? 'ok' : 'bad', `${fmt(P.panelTop)} mm`, 'FP1.5');
+  add('pw', G.panelW >= 700 ? 'ok' : 'bad', `${fmt(G.panelW)} mm`, 'FP1.8');
+  add('pd', inR(P.panelDepth, 250, 350) ? 'ok' : 'bad', `${fmt(P.panelDepth)} mm`, 'FP1.9');
+  add('travel', inR(P.drawerTravel, 150, 300) ? 'ok' : 'bad', `${fmt(P.drawerTravel)} mm`, 'FP3.2');
+  const ctrl = P.drawerTravel - (P.t + 205 + 12);
+  add('ctrl', ctrl >= 0 ? 'ok' : 'warn', `${ctrl >= 0 ? '+' : ''}${fmt(ctrl)} mm`, 'FP1.9');
+  const joy = G.yTopU - (P.panelTop + P.joyH);
+  add('joy', joy >= 5 ? 'ok' : 'bad', `${fmt(joy)} mm`, 'FP2.1');
+  const gaps = [{ n: L.gap.joy, v: joy }, { n: L.gap.head, v: 3 }, { n: L.gap.flap, v: P.gap }];
+  const risky = gaps.filter((g) => g.v >= 8 && g.v <= 25);
+  add('pinch', risky.length ? 'warn' : 'ok', (risky.length ? risky : gaps).map((g) => `${g.n} ${fmt(g.v)} mm`).join(' · '), 'FC1.1');
+  const cl = [{ n: L.gap.head, v: 3 }, { n: L.gap.part, v: G.zPartB - G.zHF }, { n: L.gap.back, v: G.zHB - (-P.D + P.tb) }, { n: L.gap.flap, v: P.gap }, { n: L.gap.joy, v: joy }];
+  const mn = cl.reduce((a, b) => (b.v < a.v ? b : a));
+  add('clr', mn.v >= 3 ? 'ok' : 'bad', `${fmt(mn.v)} mm (${mn.n})`, 'FC8.6');
+  if (lastSweep) add('coll', lastSweep.hits.length ? 'bad' : 'ok', lastSweep.hits.length ? lastSweep.hits.slice(0, 4).map(([k, s]) => `${k} (s = ${fmt(s, 2)})`).join(' · ') : L.none(lastSweep.n), 'FC8.6');
+  else add('coll', 'info', L.pending, 'FC8.6');
+  const st = stability();
+  const fx = (v) => (v === Infinity || v > 99 ? '> 99' : fmt(v, 2));
+  add('stab', st.f >= 1.5 ? 'ok' : (st.f >= 1 ? 'warn' : 'bad'), `× ${fx(st.f)} · ${L.withoutStab} × ${fx(st.f0)}`, 'FP3.7');
+  add('mass', st.m <= 100 ? 'ok' : 'bad', `${fmt(st.m, 1)} kg`, 'FP6.4');
+  add('door', Math.min(P.W, P.D) <= 700 ? 'ok' : 'bad', L.side(fmt(Math.min(P.W, P.D))), 'FP6.5');
+  const gz = evalAt(4, () => M.mk.map((m) => {
+    const e = m.eye, dz = Math.abs(e.z - sc.z);
+    return { a: Math.atan2(sc.y - e.y, dz) * 180 / Math.PI, d: Math.hypot(dz, sc.y - e.y) };
+  }));
+  const who = lang === 'fr' ? ['5e F', '95e H'] : ['5th F', '95th M'];
+  add('gaze', 'info', gz.map((g, i) => `${who[i]} ${fmt(g.a)}° ${lang === 'fr' ? 'à' : 'at'} ${fmt(g.d)} mm`).join(' · '), 'FC8.7');
+  renderChecks(rows);
+  DIAG.checks = rows; DIAG.stability = { m: st.m, cg: st.cg.toArray().map((v) => Math.round(v)), f: st.f, f0: st.f0 };
+  DIAG.sweep = lastSweep; DIAG.params = params;
+  DIAG.viewport = [window.innerWidth, document.documentElement.scrollWidth];
+  $('diag').textContent = JSON.stringify(DIAG);
+}
+function renderChecks(rows) {
+  const L = tr(), ul = $('checks');
+  ul.replaceChildren(...rows.map((r) => {
+    const li = document.createElement('li'); li.className = 'chk is-' + r.st;
+    li.innerHTML = '<span class="pill"></span><span class="lbl"></span><span class="ref"></span><span class="val"></span>';
+    li.children[0].textContent = L.pill[r.st]; li.children[1].textContent = L.ck[r.key];
+    li.children[2].textContent = r.ref; li.children[3].textContent = r.val;
+    return li;
+  }));
+}
+
+/* ------------------------------------------------------------------ */
+/* Affichage, thème, vues                                             */
+/* ------------------------------------------------------------------ */
+const disp = { xray: false, section: false, manikins: true, labels: false, wall: true };
+function applyDisplay() {
+  if (!M) return;
+  M.root.traverse((o) => { if (o.isMesh && o.userData.shell && o.userData.matN && !Array.isArray(o.userData.matN)) o.material = disp.xray ? xrayOf(o.userData.matN) : o.userData.matN; });
+  for (const m of MATS) { m.clippingPlanes = disp.section ? [clipPlane] : null; m.needsUpdate = true; }
+  labelRenderer.domElement.hidden = !disp.labels;
+  mkVis(phases(cur.s));
+  wall.visible = disp.wall;
+}
+function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function applyTheme() {
+  scene.background = new THREE.Color(cssVar('--scene') || '#e3e7e2');
+  floorMat.color.set(cssVar('--floor') || '#d4d9d1');
+  wallMat.color.set(cssVar('--wall') || '#eef0ec');
+  if (grid) { scene.remove(grid); grid.geometry.dispose(); grid.material.dispose(); }
+  const gc = new THREE.Color(cssVar('--grid') || '#b3bbb2');
+  grid = new THREE.GridHelper(6000, 60, gc, gc); grid.position.y = 0.6;
+  grid.material.transparent = true; grid.material.opacity = 0.55; scene.add(grid);
+}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+const VIEWS = {
+  iso: { p: [2150, 1750, 2750], t: [-200, 900, -220] },
+  front: { p: [-180, 1150, 4000], t: [-180, 930, -220] },
+  side: { p: [4100, 1150, -340], t: [0, 930, -340] },
+  top: { p: [0, 4700, -139], t: [0, 0, -140] }
+};
+if (qs.get('bare') === '1') document.documentElement.classList.add('bare');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let camTween = null;
+function setView(name, instant) {
+  const v = VIEWS[name]; if (!v) return;
+  const aspect = camera.aspect || 1.5, k = Math.max(1, 1.3 / aspect);
+  const t = new THREE.Vector3(...v.t), p = new THREE.Vector3(...v.p).sub(t).multiplyScalar(k).add(t);
+  if (instant || reduceMotion) { camera.position.copy(p); controls.target.copy(t); controls.update(); camTween = null; return; }
+  camTween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: p, t1: t, u: 0 };
+}
+
+/* ------------------------------------------------------------------ */
+/* Interface                                                          */
+/* ------------------------------------------------------------------ */
+const cur = { s: 4, target: 4, loop: false, demo: 0, wait: 0, speed: 1 };
+function applyLang() {
+  const L = tr();
+  document.documentElement.lang = lang;
+  document.title = L.docTitle;
+  document.querySelectorAll('[data-i18n]').forEach((el) => { const k = el.dataset.i18n; if (typeof L[k] === 'string') el.textContent = L[k]; });
+  $('speed').setAttribute('aria-label', L.speed); $('seq').setAttribute('aria-label', L.seq);
+  $('langFr').setAttribute('aria-pressed', String(lang === 'fr')); $('langEn').setAttribute('aria-pressed', String(lang === 'en'));
+  const ol = $('states');
+  ol.replaceChildren(...L.states.map((name, i) => {
+    const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.id = 'st' + i;
+    b.innerHTML = `<span class="code">E${i}</span>`; b.append(name); b.addEventListener('click', () => goTo(i)); li.append(b); return li;
+  }));
+  buildParamUI();
+  if (M) { M.tags.forEach(({ o, key }) => { o.element.textContent = L.tags[key]; }); computeChecks(); }
+  lastIdx = -1; updateUI(true);
+}
+let lastIdx = -1;
+function updateUI(force) {
+  const L = tr(), i = stateIndex(cur.s);
+  if (i !== lastIdx || force) {
+    lastIdx = i;
+    $('capCode').textContent = 'E' + i; $('capTitle').textContent = L.states[i]; $('capText').textContent = L.cap[i](params);
+    for (let k = 0; k < 6; k++) { const b = $('st' + k); if (b) b.classList.toggle('is-active', k === i); }
+  }
+  const seq = $('seq'); if (document.activeElement !== seq) seq.value = cur.s.toFixed(3);
+  $('readout').textContent = 's = ' + fmt(cur.s, 2);
+}
+function stopAuto() { cur.loop = false; cur.demo = 0; cur.wait = 0; $('btnLoop').setAttribute('aria-pressed', 'false'); }
+function goTo(s) { stopAuto(); cur.target = s; }
+$('btnOpen').addEventListener('click', () => goTo(4));
+$('btnClose').addEventListener('click', () => goTo(0));
+$('btnMaint').addEventListener('click', () => goTo(5));
+$('btnLoop').addEventListener('click', () => {
+  const on = !cur.loop; stopAuto(); cur.loop = on; $('btnLoop').setAttribute('aria-pressed', String(on));
+  if (on) cur.target = cur.s >= 2 ? 0 : 4;
+});
+$('speed').addEventListener('change', (e) => { cur.speed = Number(e.target.value); });
+$('seq').addEventListener('input', (e) => { stopAuto(); cur.s = cur.target = Number(e.target.value); applyState(cur.s); updateUI(); });
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+$('langFr').addEventListener('click', () => { lang = 'fr'; applyLang(); });
+$('langEn').addEventListener('click', () => { lang = 'en'; applyLang(); });
+for (const [id, key] of [['tgXray', 'xray'], ['tgSection', 'section'], ['tgManikins', 'manikins'], ['tgLabels', 'labels'], ['tgWall', 'wall']]) {
+  const el = $(id);
+  if (qs.has(key)) el.checked = qs.get(key) === '1';
+  disp[key] = el.checked;
+  el.addEventListener('change', () => { disp[key] = el.checked; applyDisplay(); if (key === 'section' && el.checked) setView('side'); });
+}
+
+function buildParamUI() {
+  const box = $('params');
+  box.replaceChildren(...PARAM_UI.map((p) => {
+    const d = document.createElement('div'); d.className = 'param';
+    const unit = p.unit ?? ' mm';
+    d.innerHTML = `<label for="p-${p.k}"></label><output for="p-${p.k}" id="o-${p.k}"></output><input type="range" id="p-${p.k}" min="${p.min}" max="${p.max}" step="${p.step}">`;
+    d.querySelector('label').append(p[lang]); const ref = document.createElement('span'); ref.className = 'ref'; ref.textContent = p.ref; d.querySelector('label').append(ref);
+    const inp = d.querySelector('input'); inp.value = params[p.k];
+    const out = d.querySelector('output'); out.textContent = fmt(params[p.k]) + unit;
+    inp.addEventListener('input', () => { params[p.k] = Number(inp.value); out.textContent = fmt(params[p.k]) + unit; scheduleRebuild(); });
+    return d;
+  }));
+}
+let rebuildTimer = 0, sweepTimer = 0;
+function scheduleRebuild() {
+  clearTimeout(rebuildTimer);
+  rebuildTimer = setTimeout(() => {
+    try { localStorage.setItem('foldcade-iter0004-params', JSON.stringify(params)); } catch (e) { /* stockage indisponible */ }
+    rebuild();
+  }, 120);
+}
+function rebuild() {
+  build(); applyState(cur.s); lastSweep = null; computeChecks(); updateUI(true);
+  clearTimeout(sweepTimer); sweepTimer = setTimeout(() => { lastSweep = sweep(); computeChecks(); }, 350);
+}
+$('btnReset').addEventListener('click', () => {
+  params = { ...DEFAULTS };
+  try { localStorage.removeItem('foldcade-iter0004-params'); } catch (e) { /* stockage indisponible */ }
+  buildParamUI(); rebuild();
+});
+$('btnCopy').addEventListener('click', () => {
+  const txt = JSON.stringify(params, null, 2), pre = $('json');
+  pre.textContent = txt;
+  const fail = () => { pre.hidden = false; $('copyMsg').textContent = tr().copyFail; const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+  try {
+    navigator.clipboard.writeText(txt).then(() => { pre.hidden = false; $('copyMsg').textContent = tr().copied; }, fail);
+  } catch (e) { fail(); }
+});
+
+/* ------------------------------------------------------------------ */
+/* Boucle de rendu                                                    */
+/* ------------------------------------------------------------------ */
+function resize() {
+  const r = stage.getBoundingClientRect();
+  const w = Math.max(1, Math.floor(r.width)), h = Math.max(1, Math.floor(r.height));
+  renderer.setSize(w, h, false); labelRenderer.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+
+function tick(dt) {
+  if (cur.wait > 0) { cur.wait -= dt; return; }
+  if (cur.s === cur.target) return;
+  const step = 0.42 * cur.speed * dt, d = cur.target - cur.s;
+  cur.s = Math.abs(d) <= step ? cur.target : cur.s + Math.sign(d) * step;
+  applyState(cur.s); updateUI();
+  if (cur.s === cur.target) {
+    if (cur.loop) { cur.wait = 1.2; cur.target = cur.target === 0 ? 4 : 0; }
+    else if (cur.demo > 0) { cur.demo--; cur.wait = 1.0; cur.target = cur.target === 0 ? 4 : 0; }
+  }
+}
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  tick(dt);
+  if (camTween) {
+    camTween.u = Math.min(1, camTween.u + dt / 0.7); const e = ease(camTween.u);
+    camera.position.lerpVectors(camTween.p0, camTween.p1, e); controls.target.lerpVectors(camTween.t0, camTween.t1, e);
+    if (camTween.u >= 1) camTween = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  if (disp.labels) labelRenderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+/* Démarrage */
+applyTheme();
+resize();
+build();
+if (qs.has('s')) { cur.s = cur.target = Math.min(5, Math.max(0, Number(qs.get('s')))); }
+applyState(cur.s);
+applyLang();
+setView(qs.get('view') || (disp.section ? 'side' : 'iso'), true);
+computeChecks();
+setTimeout(() => { lastSweep = sweep(); computeChecks(); }, 50);
+if (!reduceMotion && !qs.has('s') && qs.get('demo') !== '0') { cur.demo = 1; cur.wait = 1.6; cur.target = 0; }
+requestAnimationFrame(frame);
+window.FOLDCADE = { get params() { return params; }, derive, sweep, stability, applyState, setView, goTo };
+</script>
+</body>
+</html>

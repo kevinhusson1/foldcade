@@ -11,6 +11,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Journal de bord (`docs/journal/`) avec les entrées 0001 (analyse des références) et 0002 (cadrage).
 - Specification v0.1 (`docs/specification`): functional analysis, drawer control panel, animated 3D model, 3D-printed scale model, acceptance tests; logbook entry 0003.
 - Cahier des charges v0.1 (`docs/specification`) : analyse fonctionnelle, pupitre-tiroir, maquette 3D animée, maquette imprimée, essais de recette ; entrée de journal 0003.
+- Digital model iteration 0004 (`docs/viewer/iter-0004/`, `docs/model`): parametric 3D viewer animating working concept C1 (states E0–E5), 20 live specification checks, renders; logbook entry 0004.
+- Maquette numérique, itération 0004 (`docs/viewer/iter-0004/`, `docs/model`) : visionneuse 3D paramétrique animant le concept de travail C1 (états E0–E5), 20 vérifications en direct, rendus ; entrée de journal 0004.
 
 ### Changed / Modifié
 - Concept: Swap Arcade public specs, decisions D1–D8, requirements R1–R14 (floor-standing movable cabinet, powerful PC, motion controls, basic tools + 3D printing).
