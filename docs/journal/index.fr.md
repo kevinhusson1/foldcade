@@ -13,6 +13,7 @@ qui veut nous rejoindre.
 | [0002](0002-scoping.md) | 2026-11-24 | Cadrage du besoin | v0.0 | Meuble posé au sol et déplaçable, mini-PC puissant, commandes de mouvement, outils de base + impression 3D |
 | [0003](0003-specification.md) | 2026-11-24 | Cahier des charges complet | v0.0 | Cahier des charges v0.1 : pupitre-tiroir rigide, maquette 3D animée, maquette imprimée 1:5 |
 | [0004](0004-digital-model.md) | 2026-11-24 | Maquette numérique animée (LOD0) | v0.0 | Concept de travail C1 animé E0–E5, 20 vérifications en direct, stabilisateur indispensable |
+| [0005](0005-flip-schematic.md) | 2026-11-24 | Retournement par l'avant : schéma cinématique | v0.0 | C1 écarté ; concept C2 (retournement autour d'un axe central) validé en schéma 2D ; verrou haut obligatoire |
 
 ## Règles
 

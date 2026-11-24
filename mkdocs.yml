@@ -35,10 +35,12 @@ plugins:
             Logbook: Journal de bord
             Specification: Cahier des charges
             Digital model: Maquette numérique
+            Kinematic schematic: Schéma cinématique
 nav:
   - Home: index.md
   - Concept: concept.md
   - Specification: specification.md
+  - Kinematic schematic: schematic.md
   - Digital model: model.md
   - Safety: safety.md
   - Roadmap: roadmap.md
@@ -48,6 +50,7 @@ nav:
       - journal/0002-scoping.md
       - journal/0003-specification.md
       - journal/0004-digital-model.md
+      - journal/0005-flip-schematic.md
   - Design study: study-hybrid-concept.md
   - Legal: legal.md
   - Build guide: build-guide/index.md
