@@ -12,7 +12,7 @@
 ![software](https://img.shields.io/badge/software-MIT-green)
 ![docs](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)
 
-![The cabinet opens, flips and becomes an arcade](docs/viewer/iter-0009/renders/sequence.gif)
+![The cabinet opens, flips and becomes an arcade](docs/viewer/iter-0013/renders/sequence.gif)
 
 **[See the whole project evolve, version by version →](docs/evolution.en.md)**
 

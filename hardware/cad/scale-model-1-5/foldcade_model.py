@@ -19,7 +19,7 @@ from build123d import (Align, Axis, Box, CenterArc, Circle, Cone, Cylinder, Plan
 HERE = Path(__file__).resolve().parent
 T = json.loads((HERE / "params.json").read_text(encoding="utf-8"))
 S, C, M = T["scale"], {k: v * T["scale"] for k, v in T["concept"].items()}, T["model"]
-TILT, N_BTN = radians(T["concept"]["tilt"]), T["concept"]["buttons"]
+TILT, SLOPE, N_BTN = radians(T["concept"]["tilt"]), radians(T["concept"]["slope"]), T["concept"]["buttons"]
 FIT, SL = M["fit"], M["slide"]
 
 # ------------------------------------------------------------------ cotes derivees
@@ -39,14 +39,15 @@ HC = AX_Y - A                                            # hauteur du meuble
 TRAVEL = C["drawerTravel"]
 PANEL_T = 2.4                                            # dos du module
 UR = UB + PANEL_T                                        # arriere des flancs du module
-_k = C["screenDiag"] / S * 25.4 / hypot(16, 9) * S
-SCR_W, SCR_H = 16 * _k, 9 * _k
-MON_H, MON_W = SCR_H + 2 * C["bezel"], SCR_W + 2 * C["bezel"]
-VSB = VP + C["gapPS"]
-UST, VST = -MON_H * sin(TILT), VSB + MON_H * cos(TILT)
-VMQ, VTOP = VST + 3, VST + 3 + C["marqueeH"]
-UMQ = UST + 9
-CH = C["backChamfer"]
+DROP = UF * tan(SLOPE)                                   # baisse du bord avant des commandes
+SU = C["stripU"]                                         # pied de la bande de boutons, sous l'ecran
+VSB, SCL = VP + C["strip"], C["screenL"]                 # bas et longueur du logement d'ecran
+SCR_W, SCR_H = C["imageW"], C["imageH"]
+MON_W, MON_H, MON_T = C["monitorW"], C["monitorH"], C["monitorT"]
+UST, VST = -SCL * sin(TILT), VSB + SCL * cos(TILT)
+UMQ, VMQ, VTOP = C["hoodU"], C["hoodV"], C["hoodV"] + C["hoodH"]          # casquette
+UTB, VBK = C["topU"], VTOP - C["topCh"]
+VBR = VBK + PANEL_T * (VTOP - VBK) / (UTB - UB)
 Y0C = 2.4                                                # bas des flancs du meuble
 V0C = Y0C - AX_Y
 UC0, UC1 = -C["D"] - AX_Z, -C["td"] - 0.2 - AX_Z          # flancs du meuble en u (0,2 mm de jeu derriere les portes)
@@ -352,7 +353,13 @@ def cabinet_back():
     p = box(-w, w, BASE_Y0, HC, -C["D"], -C["D"] + 2.0)
     for y0, y1 in BACK_TABS:
         p += box(-WI - 2.2, WI + 2.2, y0, y1, -C["D"], -C["D"] + 2.0)
-    return p
+    for y in SHELF_Y:                                     # mortaises des etageres
+        for x in SHELF_X:
+            p -= box(x - 7 - FIT, x + 7 + FIT, y - SHELF_T - FIT, y + FIT, -C["D"] - 1, -C["D"] + 3)
+    for y in (84.0, 87.5, 91.0, 119.0, 122.5, 126.0):     # ouies d'aeration derriere les appareils
+        for x in (-56, -28, 0, 28, 56):
+            p -= box(x - 9, x + 9, y, y + 1.6, -C["D"] - 1, -C["D"] + 3)
+    return p - cyl(60, 24, -C["D"] - 1, 4, 5, "z")         # cable secteur
 
 
 DOOR_LUGS = [(DOOR_Y0, DOOR_Y0 + 3.5), (HINGE_Y[1][0] - 3.8, HINGE_Y[1][0] - 0.25), (HINGE_Y[1][1] + 0.25, HINGE_Y[1][1] + 3.8)]
@@ -451,13 +458,13 @@ def stop_pin():
 
 
 # ------------------------------------------------------------------ module
-SIL = [(UR, A + 1.4), (UF, A + 1.4), (UF, VP + 4), (0, VP + 4), (0, VSB), (UST, VST), (UMQ, VMQ), (UMQ + 3, VTOP),
-       (UB + CH, VTOP), (UR, VTOP - CH + PANEL_T)]
+SIL = [(UR, A + 1.4), (UF, A + 1.4), (UF, VP + 4 - DROP), (C["cheekU0"], VP + 4), (C["cheekU1"], C["cheekV1"]), (UMQ, VMQ), (UMQ, VTOP),
+       (UTB, VTOP), (UR, VBR)]
 
 
 def _flank_sk():
     s = poly(*SIL)
-    s -= poly((UF, VP + 4), (UF - 2.5, VP + 4), (UF, VP + 1.5))
+    s -= poly((UF + 1, VP + 5 - DROP), (UF - 2.5, VP + 4.4 - DROP), (UF, VP + 1.5 - DROP), (UF + 1, VP + 1.5 - DROP))
     s -= disc(0, 0, 5.5) & rect(-10, 4.1, -10, 10)
     s -= disc(M["stop_u"], M["stop_v"], M["pin_r"] + 0.1)
     return s
@@ -474,6 +481,7 @@ def _tongue():
 def _flank_right(tongue=True):
     p = ext(_flank_sk(), WF, WM)
     p -= ext(rect(M["tongue_u0"], NUB1 + 0.6, TV0 - 0.6, TV1 + 0.6), WF - 1, WM + 1)
+    p += ext(_cradle(), WF - 4, WF + 0.1)
     return p + _tongue() if tongue else p
 
 
@@ -484,56 +492,126 @@ def _screen_frame(s0, s1, n0, n1):
     return poly(f(s0, n0), f(s1, n0), f(s1, n1), f(s0, n1))
 
 
-_MQL = hypot(3, VTOP - VMQ)
+_MQL = VTOP - VMQ
 
 
 def _marquee_frame(s0, s1, n0, n1):
-    ds = (3 / _MQL, (VTOP - VMQ) / _MQL)
-    dn = (-ds[1], ds[0])
-    f = lambda s, n: (UMQ + s * ds[0] + n * dn[0], VMQ + s * ds[1] + n * dn[1])
-    return poly(f(s0, n0), f(s1, n0), f(s1, n1), f(s0, n1))
+    return rect(UMQ - n1, UMQ - n0, VMQ + s0, VMQ + s1)
 
 
-SCR = dict(s0=2.0, s1=70.0, w=61.0)
-MQ = dict(s0=2.1, s1=28.1, w=64.0)
-REC = 1.9
+# ecran : cadre (0 a 2 mm), ecran, puis traverse VESA appuyee sur deux tasseaux colles aux flancs
+FRAME_T, REC = 2.0, 1.9
+MN0, MN1 = FRAME_T + 0.1, FRAME_T + 0.1 + MON_T
+VN0, VN1 = MN1 + 0.1, MN1 + 0.1 + 3.6                     # contreplaque de 18 mm
+VS0, VS1 = SCL / 2 - 20, SCL / 2 + 20
+SCR = dict(s0=(SCL - SCR_H) / 2, s1=(SCL + SCR_H) / 2, w=SCR_W / 2)
+MQ = dict(s0=1.6, s1=21.6, w=69.0)
 SH1 = (VP + SL, VP + SL + 2.0)                            # plancher sous ecran = plafond du tiroir
-SH2 = (SH1[1] + 2.2, SH1[1] + 3.8)
-PC_V = (SH2[1] + 0.2, SH2[1] + 0.2 + C["pcV"])
+SH2 = (SH1[1] + 2.2, SH1[1] + 3.8)                        # tablette technique
+CLIP_V = VTOP - 20.4                                      # glissiere haute du dos du module
+
+
+def _cradle():
+    """Tasseau derriere la traverse, avec un rebord dessous et un dessus : il porte l'ecran a l'endroit comme a l'envers."""
+    s = _screen_frame(VS0 - 1.7, VS1 + 1.7, VN1 + 0.1, VN1 + 4)
+    return s + _screen_frame(VS0 - 1.7, VS0 - 0.1, VN0 + 0.2, VN1 + 4) + _screen_frame(VS1 + 0.1, VS1 + 1.7, VN0 + 0.2, VN1 + 4)
+
+
+def _strip_plane(x, k, off=0.0):
+    """Repere pose sur la bande de boutons : x en largeur, k de bas (0) en haut (1), z sort vers le joueur."""
+    du, dv = -SU, VSB - SH1[0]
+    nu, nv = dv / hypot(du, dv), -du / hypot(du, dv)
+    return Plane((x, SH1[0] + k * dv + off * nv, SU + k * du + off * nu), x_dir=(1, 0, 0), z_dir=(0, nv, nu))
+
+
+def _hood_plane(x, k, off=0.0):
+    """Repere sous la casquette : k de l'ecran (0) au bord avant (1), z sort vers le bas."""
+    du, dv = UMQ - UST, VMQ - VST
+    nu, nv = dv / hypot(du, dv), -du / hypot(du, dv)
+    return Plane((x, VST + k * dv + off * nv, UST + k * du + off * nu), x_dir=(1, 0, 0), z_dir=(0, nv, nu))
+
+
+BTN_X = dict(power=-58.0, reset=-45.0, usb=(-4.6, 4.6), volume=56.0)
+SPK_X, SPK_R = 51.0, 13.2
 
 
 def _body_walls():
-    pts = [(UR, SH1[0]), (0, SH1[0]), (0, VSB), (UST, VST), (UMQ, VMQ), (UMQ + 3, VTOP), (UB + CH, VTOP), (UR, VTOP - CH + PANEL_T)]
-    inner = offset_poly(pts, [2.0, 2.4, 3.6, 2.4, 3.6, 2.4, 2.4, 0])
+    pts = [(UR, SH1[0]), (SU, SH1[0]), (0, VSB), (UST, VST), (UMQ, VMQ), (UMQ, VTOP), (UTB, VTOP), (UR, VBR)]
+    inner = offset_poly(pts, [2.0, 2.4, 2.4, 2.4, 3.6, 2.4, 2.4, 0])
     inner[0] = (UR - 1, inner[0][1])
     inner[-1] = (UR - 1, inner[-1][1] - 1)
     s = poly(*pts) - poly(*inner)
-    s += rect(UR, -1, *SH2) + rect(UR + 7, UR + 8.6, SH1[1] - 0.5, SH2[0] + 0.5)
-    v1 = 128.0
-    s += rect(UR, UR + 9, v1, v1 + 1.6) + rect(UR, UR + 9, v1 + 3.8, v1 + 5.4) + rect(UR + 7.4, UR + 9, v1, 146.5)
-    s += rect(-24, -3.5, PC_V[1] + 0.3, PC_V[1] + 1.9)     # retenue du PC
-    return s
+    s -= _screen_frame(0, SCL, -1, 6)                      # l'ecran se pose par l'avant
+    s += rect(UR, 2.4, *SH2) + rect(UR + 7, UR + 8.6, SH1[1] - 0.5, SH2[0] + 0.5)
+    v1 = CLIP_V
+    return s + rect(UR, UR + 9, v1, v1 + 1.6) + rect(UR, UR + 9, v1 + 3.8, v1 + 5.4) + rect(UR + 7.4, UR + 9, v1, VTOP - 4)
 
 
 def body():
     """Corps monobloc : flanc gauche + toutes les parois, imprime debout sur le flanc, sans support."""
     p = mir(_flank_right()) + ext(_body_walls(), -WF - 0.1, WF + 1.2)
-    p -= ext(_screen_frame(SCR["s0"] - 0.2, SCR["s1"] + 0.2, -3, REC), -SCR["w"] - 0.2, SCR["w"] + 0.2)
     p -= ext(_marquee_frame(MQ["s0"] - 0.2, MQ["s1"] + 0.2, -3, REC), -MQ["w"] - 0.2, MQ["w"] + 0.2)
-    # retombees a 45 deg : pas de plafond horizontal a l'impression
-    for fr, d in ((_screen_frame, SCR), (_marquee_frame, MQ)):
-        for k in range(1, 7):
-            n = REC * k / 7
-            p -= ext(fr(d["s0"] - 0.2, d["s1"] + 0.2, -3, REC - n), d["w"] + 0.2 + n - REC / 7, d["w"] + 0.2 + n)
-    # haut-parleurs et barre infrarouge
-    vh = (VP + VSB) / 2 + 2
+    for k in range(1, 7):                                  # retombee a 45 deg : pas de plafond horizontal a l'impression
+        n = REC * k / 7
+        p -= ext(_marquee_frame(MQ["s0"] - 0.2, MQ["s1"] + 0.2, -3, REC - n), MQ["w"] + 0.2 + n - REC / 7, MQ["w"] + 0.2 + n)
+    # enceintes sous la casquette, barre infrarouge entre les deux
+    g = None
     for sx in (-1, 1):
-        for r, n in ((0, 1), (3.2, 6), (6.4, 12)):
+        for r, n in ((0, 1), (3.3, 6), (6.6, 12), (9.9, 18), (SPK_R, 24)):
             for i in range(n):
                 a = 2 * pi * i / n
-                p -= cyl(sx * 45.8 + r * cos(a), vh + r * sin(a), -3, 0.95, 4, "z")
-    p -= box(-22, 22, VSB - 6.8, VSB - 2.8, -0.8, 1)
+                q = Pos(sx * SPK_X + r * cos(a), r * sin(a)) * Circle(0.95)
+                g = q if g is None else g + q
+    p -= extrude(_hood_plane(0, 0.5, -4) * g, amount=6)
+    p -= extrude(_hood_plane(0, 0.88, -0.8) * Rectangle(44, 2.2), amount=3)
+    # bande de boutons : trous des tenons, reset en creux, deux prises USB
+    for x in (BTN_X["power"], BTN_X["volume"]):
+        p -= extrude(_strip_plane(x, 0.5, -4) * Circle(1.6), amount=6)
+    p -= extrude(_strip_plane(BTN_X["reset"], 0.5, -1.2) * Circle(1.0), amount=3)
+    for x in BTN_X["usb"]:
+        p -= extrude(_strip_plane(x, 0.5, -1.2) * Rectangle(4.0, 1.5), amount=3)
     return p
+
+
+def monitor():
+    """Ecran de 32 pouces, sans son pied : 713 x 427 mm. Quatre avant-trous VESA 100 x 100 au dos."""
+    p = ext(_screen_frame((SCL - MON_H) / 2, (SCL + MON_H) / 2, MN0, MN1), -MON_W / 2, MON_W / 2)
+    p -= ext(_screen_frame(SCR["s0"] - 0.2, SCR["s1"] + 0.2, MN0 - 1, MN0 + REC), -SCR["w"] - 0.2, SCR["w"] + 0.2)
+    return p - _vesa_holes(MN1 - 4, 4.5)
+
+
+def _vesa_holes(n, h):
+    q = None
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            c = Pos(sx * C["vesa"] / 2, sy * C["vesa"] / 2) * Circle(0.95)
+            q = c if q is None else q + c
+    return extrude(_scr_plane(SCL / 2, n + h) * q, amount=h)
+
+
+def crossbar():
+    """Traverse VESA : une planche de 18 mm entre les deux flancs. Quatre vis dans l'ecran, un trou pour les cables."""
+    p = ext(_screen_frame(VS0, VS1, VN0, VN1), -WF + 0.15, WF - 0.15) - _vesa_holes(VN0 - 1, 6)
+    for x in (-40, 0, 40):
+        p -= extrude(_scr_plane(SCL / 2, VN1 + 1) * (Pos(x, 0) * Circle(6)), amount=6)
+    return p
+
+
+def screen_frame():
+    """Cadre : cache le bord de l'ecran, se depose par l'avant."""
+    p = ext(_screen_frame(0.15, SCL - 0.15, 0, FRAME_T), -WF + 0.15, WF - 0.15)
+    return p - ext(_screen_frame(SCR["s0"] + 0.5, SCR["s1"] - 0.5, -1, FRAME_T + 1), -SCR["w"] + 0.5, SCR["w"] - 0.5)
+
+
+def power_button():
+    p = extrude(_strip_plane(BTN_X["power"], 0.5, 0.05) * Circle(3.4), amount=1.3) + extrude(_strip_plane(BTN_X["power"], 0.5, -2.2) * Circle(1.45), amount=2.4)
+    return p - extrude(_strip_plane(BTN_X["power"], 0.5, 0.95) * (Circle(2.3) - Circle(1.6)), amount=1)
+
+
+def volume_knob():
+    """Molette : elle tourne sur son tenon."""
+    p = extrude(_strip_plane(BTN_X["volume"], 0.5, 0.15) * Circle(4.4), amount=3.4) + extrude(_strip_plane(BTN_X["volume"], 0.5, -2.2) * Circle(1.4), amount=2.5)
+    return p - extrude(_strip_plane(BTN_X["volume"], 0.5, 2.95) * (Pos(0, 2.6) * Rectangle(0.9, 3.0)), amount=1)
 
 
 def flank_right():
@@ -560,33 +638,72 @@ def deck():
     return p
 
 
-PANEL_RIBS = [(SH1[1] + 0.1, SH2[0] - 0.1), (128.0 + 1.7, 128.0 + 3.7)]
+PANEL_RIBS = [(SH1[1] + 0.1, SH2[0] - 0.1), (CLIP_V + 1.7, CLIP_V + 3.7)]
 
 
 def module_back():
-    """Dos du module, amovible : trappe de maintenance, et facade haute du meuble en mode range."""
-    p = ext(poly((UB, DECK), (UR, DECK), (UR, VTOP - CH + PANEL_T), (UB, VTOP - CH)), -WM, WM)
+    """Dos du module, amovible : acces aux vis de l'ecran, et facade haute du meuble en mode range."""
+    p = ext(poly((UB, DECK), (UR, DECK), (UR, VBR), (UB, VBK)), -WM, WM)
     for v0, v1 in PANEL_RIBS:
         for x in (-48, 0, 48):
             p += box(x - 11, x + 11, v0 + 0.05, v1 - 0.05, UR - 0.1, UR + 5.0)
             for dx in (-7, 7):                            # nervures d'ecrasement
                 p += box(x + dx - 0.4, x + dx + 0.4, v0 - 0.15, v1 + 0.15, UR - 0.1, UR + 4.0)
-    for x in (-PC_X - 1.8, PC_X + 0.2):
-        p += box(x, x + 1.6, 40, 60, UR - 0.1, UR + 4)
     return p
 
 
-PC_X = 33.0
+# ------------------------------------------------------------------ etageres (repere meuble)
+SHELF_Y, SHELF_T, SHELF_X = (C["shelfLow"], C["shelfHigh"]), 3.0, (-50.0, 0.0, 50.0)
+SHELF_Z = -C["D"] + 2.0 + C["shelfDepth"]                 # bord avant
 
 
-def pc():
-    """PC compact 13-15 L (volume) : bac a lest ouvert vers le dos."""
-    u0, u1 = UR + 0.5, UR + 0.5 + C["pcU"]
-    p = box(-PC_X, PC_X, PC_V[0], PC_V[1], u0, u1)
-    p -= box(-PC_X + 1.6, PC_X - 1.6, PC_V[0] + 1.6, PC_V[1] - 1.6, u0 - 1, u1 - 1.6)
-    for i in range(5):
-        for j in range(3):
-            p -= cyl(-20 + i * 10, PC_V[0] + 14 + j * 12, u1 - 3, 2.2, 5, "z")
+def shelf(i):
+    """Etagere contre le dos, dans le creux que laisse l'ecran une fois la borne rangee."""
+    y, w = SHELF_Y[i], WI - 0.15
+    p = box(-w, w, y - SHELF_T, y, -C["D"] + 2.05, SHELF_Z)
+    p = chamfer(p.edges().filter_by(Axis.X).group_by(Axis.Z)[-1], 0.5)
+    for x in SHELF_X:
+        p += box(x - 7, x + 7, y - SHELF_T, y, -C["D"] + 0.1, -C["D"] + 2.2)
+    for x in (-25, 25):                                   # passage des cables
+        p -= box(x - 6, x + 6, y - 5, y + 1, -C["D"] + 2, -C["D"] + 5)
+    return p
+
+
+def _item(x, i, w, d, h):
+    return box(x - w / 2, x + w / 2, SHELF_Y[i] + 0.02, SHELF_Y[i] + h, -C["D"] + 4, -C["D"] + 4 + d)
+
+
+def mini_pc():
+    p = chamfer(_item(-45, 1, 36, 36, 9).edges().filter_by(Axis.Y), 2)
+    z = -C["D"] + 40
+    for x in (-54, -50):
+        p -= box(x - 1.2, x + 1.2, SHELF_Y[1] + 3.5, SHELF_Y[1] + 4.7, z - 1, z + 1)
+    return p - cyl(-36, SHELF_Y[1] + 4.2, z - 0.8, 1.2, 3, "z")
+
+
+def console():
+    p = chamfer(_item(-34, 0, 60, 36, 12).edges().filter_by(Axis.Y), 1.5)
+    z = -C["D"] + 40
+    return p - box(-55, -25, SHELF_Y[0] + 5.6, SHELF_Y[0] + 6.6, z - 1, z + 1)
+
+
+def usb_hub():
+    p = _item(45, 1, 24, 10, 4)
+    for x in (37, 42.3, 47.7, 53):
+        p -= box(x - 1.6, x + 1.6, SHELF_Y[1] + 1.4, SHELF_Y[1] + 2.8, -C["D"] + 13, -C["D"] + 15)
+    return p
+
+
+def gamepad(k):
+    """Manette generique, posee sur l'etagere basse."""
+    x0, y, z0 = (20.0, 53.0)[k], SHELF_Y[0], -C["D"] + 21
+    p = box(x0 - 10, x0 + 10, y + 0.02, y + 4, z0 - 6, z0 + 5)
+    for sx in (-1, 1):
+        p += cyl(x0 + sx * 9.5, y + 0.02, z0 - 0.5, 5.5, 4 - 0.02)
+        p += cyl(x0 + sx * 11.5, y + 0.02, z0 + 7, 3.4, 4 - 0.02)
+    p += cyl(x0 - 4, y + 3.9, z0 + 1.5, 1.6, 1.5) + cyl(x0 + 4, y + 3.9, z0 + 1.5, 1.6, 1.5)
+    for a in range(4):
+        p += cyl(x0 + 10 + 2.3 * cos(a * pi / 2), y + 3.9, z0 - 2 + 2.3 * sin(a * pi / 2), 0.9, 0.7)
     return p
 
 
@@ -597,6 +714,16 @@ XB = WF - 2.6
 VT = VP - TOP_T
 UD0 = UR + 0.4
 ZF = UF - 3.6
+TRIM_V = (-3.0, -1.4)                                     # lisere, sur la facade du pupitre
+
+
+def slope(p):
+    """Incline une piece dessinee a plat : rotation autour du bas de l'ecran (u = 0, v = VP)."""
+    return p.rotate(Axis((0, VP, 0), (1, 0, 0)), degrees(SLOPE))
+
+
+def _above(dv):
+    return slope(box(-90, 90, VP + dv, VP + 30, 0, 60))
 
 
 def btn_layout(sx):
@@ -606,11 +733,11 @@ def btn_layout(sx):
     for r in range(2):
         for i in range(n):
             arc = 1.2 if 0 < i < n - 1 else 0
-            out.append((xp - 2 + i * 6.8 - (1.4 if r else 0), ZF - (23.6 if r else 15.2) - arc, 2.8, 1.8))
+            out.append((xp + 1 + i * 6.8 - (1.4 if r else 0), ZF - (23.6 if r else 15.2) - arc, 2.8, 1.8))
     for x in (xp + 6, xp + 12.4):
-        out.append((x, 6.0, 2.0, 1.4))
-    if sx < 0:                                            # touches communes : menu, volume (FP1.3)
-        out += [(-3.2, 6.0, 1.7, 1.2), (3.2, 6.0, 1.7, 1.2)]
+        out.append((x, 9.6, 2.0, 1.4))
+    if sx < 0:                                            # touches communes : menu, pause (FP1.3)
+        out += [(-3.2, 9.6, 1.7, 1.2), (3.2, 9.6, 1.7, 1.2)]
     return out, (xp - 12.4, ZF - 20)
 
 
@@ -629,16 +756,21 @@ def tray():
         p += box(a, b, v0, VT, 30, ZF + 0.1)
         pts = [(sx * x, u) for u, x in land[1:]] + [(sx * (XB - 1.0), land[-1][0]), (sx * (XB - 1.0), land[1][0])]
         p += ext_y(pts, v0, TV1 - 0.4)
-    # appuis des peignes de boutons
+    # appuis des peignes de boutons et colonnes des clips, coupes a la pente des commandes
+    q = None
     for sx in (-1, 1):
         xp = sx * WF / 2
         for x in (xp - 16, xp + 2.5, xp + 22):
             for u in (4.5, 29.5):
-                p += box(x - 1.5, x + 1.5, v0 + 1.9, VT - 1.3, u - 1.5, u + 1.5)
+                b = box(x - 1.5, x + 1.5, v0 + 1.9, VT, u - 1.5, u + 1.5)
+                q = b if q is None else q + b
+    p += q - _above(-TOP_T - 1.3)
     for x, u in TOP_PEGS:
         p += cyl(x, v0 + 1.9, u, 3.4, VT - v0 - 1.9)
-        p -= cyl(x, v0 + 3.5, u, 1.6, 20)
-    p -= box(-XT + 4, XT - 4, VP - 3.4, VP - 1.8, UF - 1.2, UF + 1)          # rainure du lisere
+    p -= _above(-TOP_T)
+    for x, u in TOP_PEGS:
+        p -= slope(cyl(x, VT - 3.8, u, 1.6, 20)) if u > 0 else cyl(x, v0 + 3.5, u, 1.6, 20)
+    p -= box(-XT + 4, XT - 4, *TRIM_V, UF - 1.2, UF + 1)                    # rainure du lisere
     return p
 
 
@@ -655,13 +787,13 @@ def _top(u0, u1):
 
 def control_panel():
     """Dessus des commandes, amovible (FP3.11)."""
-    p = _top(0.05, ZF - 0.1)
+    p = _top(0.35, UF / cos(SLOPE) - 0.05)
     for sx in (-1, 1):
         btns, (jx, ju) = btn_layout(sx)
         for x, u, r, _ in btns:
             p -= cyl(x, VT - 1, u, r + 0.2, 6)
         p -= cyl(jx, VT - 1, ju, 3.8, 6)
-    return p
+    return slope(p)
 
 
 def wood_top():
@@ -675,7 +807,7 @@ def controls(sx):
     v0 = VT - 1.2
     p = box(xp - 18, xp + 24, v0, VT, 2.6, 31)
     if sx < 0:
-        p += box(xp, 6.5, v0, VT, 2.6, 9.4)
+        p += box(xp, 6.5, v0, VT, 2.6, 13.0)
     for x, u, r, h in btns:
         c = cyl(x, VT - 0.1, u, r, TOP_T + h + 0.1)
         p += chamfer(c.edges().group_by(Axis.Y)[-1], 0.4)
@@ -684,11 +816,11 @@ def controls(sx):
     p += cyl(jx, VT, ju, 1.6, yb - VT)
     p += Pos(jx, yb, ju) * Sphere(3.5)
     p += Plane((jx, yb - 3.6, ju), z_dir=(0, 1, 0)) * Cone(1.6, 3.2, 1.8, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    return p
+    return slope(p)
 
 
 def trim():
-    return box(-XT + 4.15, XT - 4.15, VP - 3.3, VP - 1.9, UF - 1.15, UF + 0.3)
+    return box(-XT + 4.15, XT - 4.15, TRIM_V[0] + 0.1, TRIM_V[1] - 0.1, UF - 1.15, UF + 0.3)
 
 
 # ------------------------------------------------------------------ decors (deux couleurs sans AMS : fond orange + masque)
@@ -730,34 +862,32 @@ def _scr_plane(s, n):
 
 
 def _mq_plane(s, n):
-    ds = (3 / _MQL, (VTOP - VMQ) / _MQL)
-    dn = (-ds[1], ds[0])
-    return Plane((0, VMQ + s * ds[1] + n * dn[1], UMQ + s * ds[0] + n * dn[0]), x_dir=(1, 0, 0), z_dir=(0, -dn[1], -dn[0]))
+    return Plane((0, VMQ + s, UMQ - n), x_dir=(1, 0, 0), z_dir=(0, 0, 1))
 
 
 def screen_back():
     d = SCR
-    return extrude(_scr_plane((d["s0"] + d["s1"]) / 2, REC - 0.05) * Rectangle(2 * d["w"], d["s1"] - d["s0"]), amount=BACK_T)
+    return extrude(_scr_plane(SCL / 2, MN0 + REC - 0.05) * Rectangle(2 * d["w"], d["s1"] - d["s0"]), amount=BACK_T)
 
 
 def screen_mask():
     d = SCR
-    h = d["s1"] - d["s0"]
+    h, z = d["s1"] - d["s0"], d["w"] / 61.0                # dessin fait pour un ecran de 122 mm, agrandi
     s = Rectangle(2 * d["w"], h)
-    s -= _cells_sketch([(x, y + 22) for x, y in text_cells("FOLDCADE", 1.9)], 1.9)
+    s -= _cells_sketch([(x, y + 22 * z) for x, y in text_cells("FOLDCADE", 1.9 * z)], 1.9 * z)
     for i in range(6):                                    # soleil raye
         y = 11.5 - i * 2.7
         r2 = 15.0 ** 2 - (y + 3.5) ** 2
-        s -= Pos(0, y) * Rectangle(2 * max(4.0, r2 ** 0.5), 1.5)
+        s -= Pos(0, y * z) * Rectangle(2 * z * max(4.0, r2 ** 0.5), 1.5 * z)
     for sx in (-1, 1):                                    # montagnes
         pts = [(sx * 57, -4), (sx * 44, 6), (sx * 37, 1), (sx * 27, 8), (sx * 19, -5)]
-        up = [(x, y + 0.9) for x, y in pts]
-        dn = [(x, y - 0.9) for x, y in reversed(pts)]
+        up = [(x * z, (y + 0.9) * z) for x, y in pts]
+        dn = [(x * z, (y - 0.9) * z) for x, y in reversed(pts)]
         s -= poly(*(up + dn))
     for i, (y, w) in enumerate(((-9, 57), (-13.5, 57), (-19, 57), (-26, 57))):      # horizon en perspective
         for sx in (-1, 1):
-            s -= Pos(sx * (w / 2 + 1.0), y) * Rectangle(w - 2.0, 1.3 + 0.25 * i)
-    return extrude(_scr_plane((d["s0"] + d["s1"]) / 2, REC - 0.05 - BACK_T - 0.02) * s, amount=MASK_T)
+            s -= Pos(sx * (w / 2 + 1.0) * z, y * z) * Rectangle((w - 2.0) * z, (1.3 + 0.25 * i) * z)
+    return extrude(_scr_plane(SCL / 2, MN0 + REC - 0.05 - BACK_T - 0.02) * s, amount=MASK_T)
 
 
 def marquee_back():
@@ -768,8 +898,8 @@ def marquee_back():
 def marquee_mask():
     d = MQ
     h = d["s1"] - d["s0"]
-    s = Rectangle(2 * d["w"], h) - _cells_sketch([(x, y + 1.2) for x, y in text_cells("FOLDCADE", 2.45)], 2.45)
-    s -= Pos(0, -h / 2 + 2.4) * Rectangle(116, 1.2)
+    s = Rectangle(2 * d["w"], h) - _cells_sketch([(x, y + 1.3) for x, y in text_cells("FOLDCADE", 2.1)], 2.1)
+    s -= Pos(0, -h / 2 + 2.1) * Rectangle(116, 1.2)
     return extrude(_mq_plane((d["s0"] + d["s1"]) / 2, REC - 0.05 - BACK_T - 0.02) * s, amount=MASK_T)
 
 
@@ -780,7 +910,10 @@ XP, XN, YP, YN, ZP, ZN = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1)
 
 
 _sn = (0, -sin(TILT), -cos(TILT))                         # decors : face visible contre le plateau
-_mn = (0, 3 / _MQL, -(VTOP - VMQ) / _MQL)
+_mn = (0, 0, -1)
+_on = (0, cos(SLOPE), sin(SLOPE))                         # normale des commandes inclinees
+_bn = tuple(_strip_plane(0, 0.5).z_dir)
+_neg = lambda n: tuple(-c for c in n)
 
 CATALOG = {
     "flanc-coeur-D": (lambda: _to_cabinet(core("R")), "meuble", WOOD, XP, "Flanc droit, cœur", "Right side, core"),
@@ -799,14 +932,21 @@ CATALOG = {
     "plateau": (deck, "module", WOOD, YP, "Plateau (dessus du meuble)", "Deck (cabinet top)"),
     "dos-module": (module_back, "module", WOOD, ZP, "Dos du module, amovible", "Module back, removable"),
     "dessus-bois": (wood_top, "tiroir", WOOD, YN, "Pupitre, partie bois", "Panel, wood part"),
-    "commandes-J2": (lambda: controls(1), "tiroir", WOOD, YP, "Commandes joueur 2", "Player 2 controls"),
+    "traverse-vesa": (crossbar, "module", WOOD, _sn, "Traverse VESA, porte l'écran", "VESA crossbar, carries the screen"),
+    "etagere-basse": (lambda: shelf(0), "meuble", WOOD, YN, "Étagère basse", "Lower shelf"),
+    "etagere-haute": (lambda: shelf(1), "meuble", WOOD, YN, "Étagère haute", "Upper shelf"),
+    "commandes-J2": (lambda: controls(1), "tiroir", WOOD, _on, "Commandes joueur 2", "Player 2 controls"),
     "corps": (body, "module", DARK, XP, "Corps monobloc de la borne", "One-piece arcade body"),
     "flanc-module-D": (flank_right, "module", DARK, XN, "Flanc droit du module", "Module right flank"),
     "tiroir": (tray, "tiroir", DARK, YP, "Caisson du pupitre", "Panel drawer box"),
-    "dessus-commandes": (control_panel, "tiroir", DARK, YN, "Pupitre, partie commandes", "Panel, controls part"),
+    "dessus-commandes": (control_panel, "tiroir", DARK, _neg(_on), "Pupitre, partie commandes", "Panel, controls part"),
+    "ecran": (monitor, "module", DARK, _neg(_sn), "Écran 32 pouces", "32-inch monitor"),
+    "cadre-ecran": (screen_frame, "module", DARK, _sn, "Cadre de l'écran", "Screen frame"),
     "ecran-masque": (screen_mask, "module", DARK, _sn, "Écran, masque", "Screen mask"),
     "fronton-masque": (marquee_mask, "module", DARK, _mn, "Fronton, masque", "Marquee mask"),
-    "pc": (pc, "module", DARK, ZN, "PC (bac à lest)", "PC (ballast tray)"),
+    "mini-pc": (mini_pc, "meuble", DARK, YP, "Mini-PC (volume)", "Mini PC (volume)"),
+    "console": (console, "meuble", DARK, YP, "Console (volume)", "Console (volume)"),
+    "hub-usb": (usb_hub, "meuble", DARK, YP, "Hub USB (volume)", "USB hub (volume)"),
     "plaque": (plate, "plaque", DARK, YP, "Plaque anti-basculement", "Anti-tip plate"),
     "plaque-nez": (plate_nose, "plaque", ORANGE, YP, "Nez de la plaque", "Plate nose"),
     "levier-D": (lambda: _to_cabinet(lever()), "levier", ORANGE, XN, "Levier de plaque droit", "Right plate lever"),
@@ -818,7 +958,9 @@ CATALOG = {
     "tourillon-G": (lambda: mir(journal()), "module", ORANGE, XN, "Tourillon à maneton", "Crank journal"),
     "pion-D": (stop_pin, "module", ORANGE, YP, "Pion de butée", "Stop pin"),
     "pion-G": (lambda: mir(stop_pin()), "module", ORANGE, YP, "Pion de butée", "Stop pin"),
-    "commandes-J1": (lambda: controls(-1), "tiroir", ORANGE, YP, "Commandes joueur 1", "Player 1 controls"),
+    "bouton-marche": (power_button, "module", ORANGE, _neg(_bn), "Bouton de marche", "Power button"),
+    "molette-volume": (volume_knob, "module", ORANGE, _neg(_bn), "Molette de volume", "Volume knob"),
+    "commandes-J1": (lambda: controls(-1), "tiroir", ORANGE, _on, "Commandes joueur 1", "Player 1 controls"),
     "lisere": (trim, "tiroir", ORANGE, YP, "Liseré du pupitre", "Panel trim"),
     "ecran-fond": (screen_back, "module", ORANGE, _sn, "Écran, fond", "Screen backing"),
     "fronton-fond": (marquee_back, "module", ORANGE, _mn, "Fronton, fond", "Marquee backing"),
@@ -828,6 +970,9 @@ for _i, (_sx, _zz) in enumerate(((1, 0), (-1, 0), (1, -77), (-1, -77))):
 for _i, (_sx, _k2) in enumerate(((1, 1), (-1, 1), (1, 0), (-1, 0))):
     CATALOG[f"paumelle-{_i + 1}"] = ((lambda sx=_sx, k=_k2: Pos(0, HINGE_Y[k][0] - HINGE_Y[1][0], 0) * (bracket() if sx > 0 else mir(bracket()))),
                                      "meuble", WOOD, YP, "Paumelle", "Hinge bracket")
+
+for _i in (0, 1):
+    CATALOG[f"manette-{_i + 1}"] = ((lambda k=_i: gamepad(k)), "meuble", DARK, YP, "Manette (volume)", "Gamepad (volume)")
 
 MODULE_GROUPS = {"module", "tiroir"}
 

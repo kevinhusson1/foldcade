@@ -1,7 +1,7 @@
 """Images et GIF de la documentation, tires des visionneuses (Edge ou Chrome sans fenetre).
 
-  python renders.py [0009|0010]          0009 : maquette imprimable, 0010 : prototype en bois (environ 1 min 30 chacune)
-  python renders.py 0009 borne sequence.gif   quelques images seulement
+  python renders.py [0013|0010|0009]     0013 : maquette 32 pouces, 0010 : prototype en bois, 0009 : maquette 27 pouces (environ 1 min 30 chacune)
+  python renders.py 0013 borne sequence.gif   quelques images seulement
 """
 import base64
 import io
@@ -10,39 +10,62 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
-ITER = sys.argv[1] if len(sys.argv) > 1 else "0009"
+ITER = sys.argv[1] if len(sys.argv) > 1 else "0013"
 PAGE = (ROOT / f"docs/viewer/iter-{ITER}/index.html").as_uri()
 BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe", "google-chrome", "chromium", "microsoft-edge"]
 STILLS = {
+    "0013": {"meuble": "q=0&cam=400,300,620,0,105,-20", "retournement": "q=2.05&cam=460,300,660,0,160,20", "borne": "q=4&cam=400,300,640,0,165,0", "face": "q=4&cam=30,215,820,0,165,0",
+             "etageres": "q=4&cam=130,235,430,0,120,-40", "etageres-rangees": "q=0&section=1&labels=0&cam=470,150,20,0,97,-48", "fixation-ecran": "q=4&view=screen&cam=-300,400,-520,0,235,-55",
+             "commandes": "q=4&labels=0&cam=130,330,250,0,212,-5", "mecanisme": "q=4&view=mech&labels=0&cam=690,255,350,0,148,-10", "montage-ecran": "step=3.42&cam=640,330,500,225,95,20",
+             "montage-etageres": "step=1.4&cam=420,330,560,0,90,-20"},
     "0009": {"meuble": "q=0&cam=400,300,620,0,105,-20", "portes": "q=0.5&cam=400,300,640,0,105,0", "borne": "q=4&cam=400,300,640,0,165,0", "retournement": "q=2.05&cam=460,300,660,0,160,20",
              "mecanisme": "q=4&view=mech&labels=0&cam=680,255,340,0,148,-10", "transparence": "q=4&xray=1&cam=460,290,600,0,165,0", "pupitre": "q=4&cam=150,330,230,-5,195,5"},
     "0010": {"meuble": "q=0&cam=400,300,620,0,105,-20", "plaque": "q=2&cam=400,300,640,0,105,0", "retournement": "q=3&cam=440,290,650,0,160,10", "borne": "q=5&cam=400,300,640,0,165,0",
              "mecanisme": "q=4.03&view=mech&equip=0&cam=380,275,215,30,172,-45", "montage-module": "step=1.4&cam=540,320,560,240,85,-20", "montage-cote": "step=6.45&cam=520,330,620,10,95,-50",
              "montage-pupitre": "step=9.45&cam=420,360,700,0,170,20"}}[ITER]
-GIFS = {"0009": {"sequence": "cam=440,290,650,0,166,5", "mecanisme": "view=mech&labels=0&cam=700,250,330,10,152,10"}, "0010": {"sequence": "cam=440,290,650,0,166,5"}}[ITER]
+GIFS = {"0013": {"sequence": "cam=440,290,650,0,166,5"}, "0009": {"sequence": "cam=440,290,650,0,166,5", "mecanisme": "view=mech&labels=0&cam=700,250,330,10,152,10"}, "0010": {"sequence": "cam=440,290,650,0,166,5"}}[ITER]
 FRAMES, LOTS = 72, 4
 
 
-def browser(tmp, name, query, *extra, wait=150):
+def command(tmp, name, query, *extra):
     exe = next(b for b in BROWSERS if Path(b).exists() or shutil.which(b))
-    cmd = [exe, "--headless=new", f"--user-data-dir={tmp / ('p_' + name)}", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+    return [exe, "--headless=new", f"--user-data-dir={tmp / ('p_' + name)}", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
            "--virtual-time-budget=7000", *extra, f"{PAGE}?bare=1&cap=0&lang=fr&{query}"]
-    return subprocess.run(cmd, capture_output=True, timeout=wait).stdout.decode("utf-8", "ignore")
+
+
+def browser(tmp, name, query, *extra, wait=150):
+    return subprocess.run(command(tmp, name, query, *extra), capture_output=True, timeout=wait).stdout.decode("utf-8", "ignore")
+
+
+def shoot(tmp, png, name, query, wait=45):
+    """Une capture. Edge ecrit l'image puis tarde parfois a se fermer : on le ferme des que l'image est complete."""
+    png.unlink(missing_ok=True)
+    p = subprocess.Popen(command(tmp, name, query + "&still=1", "--window-size=1200,940", f"--screenshot={png}"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    end, size = time.time() + wait, -1
+    while time.time() < end and p.poll() is None:
+        time.sleep(0.5)
+        now = png.stat().st_size if png.exists() else -1
+        if now > 0 and now == size:
+            break
+        size = now
+    if p.poll() is None:                                  # seulement ce navigateur-la, et ses processus enfants
+        subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"] if sys.platform == "win32" else ["kill", str(p.pid)], capture_output=True)
+        p.kill()
+    return png.exists()
 
 
 def still(tmp, out, name):
     png = tmp / f"{name}.png"
-    for _ in range(3):                                    # la capture part parfois avant la scene : image unie
-        try:
-            browser(tmp, name, STILLS[name], "--window-size=1200,940", f"--screenshot={png}", wait=40)
-        except subprocess.TimeoutExpired:                 # Edge reste parfois bloque au demarrage
+    for k in range(3):                                    # la capture part parfois avant la scene : image unie
+        if not shoot(tmp, png, f"{name}_{k}", STILLS[name]):
             continue
         img = Image.open(png).convert("RGB").crop((0, 0, 1200, 900))   # Edge repete le haut de page sous la zone visible
         if len(img.resize((60, 45)).getcolors(3000)) > 60:
@@ -78,7 +101,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 2:                                 # quelques images seulement
         STILLS = {k: v for k, v in STILLS.items() if k in sys.argv[2:]}
         GIFS = {k: v for k, v in GIFS.items() if f"{k}.gif" in sys.argv[2:]}
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t, ThreadPoolExecutor(4) as ex:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as t, ThreadPoolExecutor(3) as ex:
         t = Path(t)
         lots = {n: [ex.submit(lot, t, n, k) for k in range(LOTS)] for n in GIFS}
         imgs = [ex.submit(still, t, dst, n) for n in STILLS]

@@ -21,6 +21,7 @@ qui veut nous rejoindre.
 | [0010](0010-simple-wooden-prototype.md) | 2026-12-23 | Prototype en bois à mécanisme simplifié | v0.0 | Côtés en une planche, axe en vis M12, cales et broches ; plans cotés, 3 panneaux ; version finale conservée |
 | [0011](0011-project-evolution.md) | 2026-12-23 | Retracer l'évolution du projet | v0.0 | Page d'évolution en images, une étiquette par étape, idées écartées conservées |
 | [0012](0012-32-inch-sketches.md) | 2026-12-23 | Croquis de la borne 32 pouces | v0.0 | Trois silhouettes comparées ; C retenue : grande casquette, son et LED au-dessus de l'écran ; registre des décisions |
+| [0013](0013-32-inch-scale-model.md) | 2026-12-23 | Maquette imprimable de la borne 32 pouces | v0.0 | 58 pièces, 11 plateaux ; étagères derrière l'écran rangé, traverse VESA ; vérins à gaz proposés |
 
 ## Règles
 

@@ -10,9 +10,9 @@ was set aside.
 |---|---|---|
 | 1. Idea and needs | 0001 to 0003 | Done |
 | 2. Designing the transformation | 0004 to 0007 | Done: the arcade flips forward |
-| 3. Printed 1:5 scale model | 0008 and 0009 | To redo for 32 inches, never printed for 27 |
+| 3. Printed 1:5 scale model | 0008 and 0009 | Replaced by 0013, never printed |
 | 4. Wooden prototype, full size | 0010 | Drawings to redo for 32 inches |
-| 5. New 32-inch arcade | 0012 | Outline chosen from sketches |
+| 5. New 32-inch arcade | 0012 and 0013 | Outline chosen, scale model ready to print |
 | 6. Final version | To come | Depends on the prototype tests |
 
 Who decided what, and what changed minds: the [decision register](decisions.en.md).
@@ -29,6 +29,7 @@ Who decided what, and what changed minds: the [decision register](decisions.en.m
 | **0009** Full-height doors | ![0009, closed cabinet](viewer/iter-0009/renders/meuble.jpg) | ![0009, transformation](viewer/iter-0009/renders/retournement.jpg) | ![0009, in play](viewer/iter-0009/renders/borne.jpg) |
 | **0010** Wooden prototype | ![0010, closed cabinet](viewer/iter-0010/renders/meuble.jpg) | ![0010, transformation](viewer/iter-0010/renders/retournement.jpg) | ![0010, in play](viewer/iter-0010/renders/borne.jpg) |
 | **0012** 32-inch sketches, deep marquee | ![0012, closed cabinet](viewer/iter-0012/renders/c-ferme.jpg) | ![0012, transformation](viewer/iter-0012/renders/c-retournement.jpg) | ![0012, in play](viewer/iter-0012/renders/c-borne.jpg) |
+| **0013** 32-inch scale model, shelves | ![0013, closed cabinet](viewer/iter-0013/renders/meuble.jpg) | ![0013, transformation](viewer/iter-0013/renders/retournement.jpg) | ![0013, in play](viewer/iter-0013/renders/borne.jpg) |
 
 ## Step by step
 
@@ -49,6 +50,7 @@ documentation site; on GitHub, the link shows their code.
 | [0010](journal/0010-simple-wooden-prototype.en.md) | Wooden prototype with a simple mechanism | Straight boards, M12 screws, hand pins | [Open](viewer/iter-0010/index.html) | [iter-0010](https://github.com/kevinhusson1/foldcade/tree/iter-0010) |
 | [0011](journal/0011-project-evolution.en.md) | This page and the repository layout | One tag per step | | [iter-0011](https://github.com/kevinhusson1/foldcade/tree/iter-0011) |
 | [0012](journal/0012-32-inch-sketches.en.md) | Three sketches of the 32-inch arcade | Sound and LEDs above the screen, lower screen | [Open](viewer/iter-0012/index.html) | [iter-0012](https://github.com/kevinhusson1/foldcade/tree/iter-0012) |
+| [0013](journal/0013-32-inch-scale-model.en.md) | Printable scale model of the 32-inch arcade, 58 parts | Shelves fit behind the stowed screen; no metal to make | [Open](viewer/iter-0013/index.html) | [iter-0013](https://github.com/kevinhusson1/foldcade/tree/iter-0013) |
 
 ## Ideas set aside, but kept
 
@@ -72,8 +74,13 @@ Ready to edit:
 
 - the images of each step, in `docs/viewer/iter-NNNN/renders/`;
 - the animations of steps [0008](viewer/iter-0008/renders/sequence.gif),
-  [0009](viewer/iter-0009/renders/sequence.gif) and [0010](viewer/iter-0010/renders/sequence.gif);
-- the 3D views, to screen-record: they play the opening, the stowing and the assembly.
+  [0009](viewer/iter-0009/renders/sequence.gif), [0010](viewer/iter-0010/renders/sequence.gif) and
+  [0013](viewer/iter-0013/renders/sequence.gif);
+- the 3D views, to screen-record: they play the opening, the stowing and the assembly. To open them
+  without the site, download the repository and double-click `docs/viewer/iter-NNNN/index.html`
+  (internet connection needed);
+- the [decision register](decisions.en.md), to tell who suggested what, the AI included, and what
+  was challenged.
 
 To film or photograph at the time, because it cannot be redone:
 

@@ -1,11 +1,13 @@
 {
-  "_comment": "Table unique de la maquette imprimee. 'concept' = copie exacte de DEFAULTS de docs/viewer/iter-0007 (mm reels) ; check.py verifie qu'elle n'a pas derive. 'model' = mm imprimes.",
+  "_comment": "Table unique de la maquette imprimee. 'concept' = croquis C de docs/viewer/iter-0012 (mm reels) ; check.py verifie qu'elle n'a pas derive. 'model' = mm imprimes.",
   "scale": 0.2,
   "concept": {
-    "W": 760, "D": 500, "t": 18, "tb": 8, "td": 18, "gap": 3, "sideGap": 5,
-    "floorIn": 60, "pivotY": 905, "plateOff": -45, "modDepth": 450, "deckH": 90, "split": 50, "drawerTravel": 220,
-    "gapPS": 250, "screenDiag": 27, "tilt": 12, "monDepth": 45, "bezel": 12, "marqueeH": 150, "backChamfer": 120,
-    "pcU": 160, "pcV": 260, "joyH": 72, "buttons": 8, "stabX": 200, "casterInset": 60
+    "W": 816, "D": 500, "t": 18, "tb": 8, "td": 18, "gap": 3, "sideGap": 5,
+    "floorIn": 60, "pivotY": 905, "plateOff": -45, "modDepth": 450, "deckH": 90, "drawerTravel": 220, "slope": 6,
+    "strip": 100, "stripU": 30, "screenL": 440, "tilt": 10, "monitorW": 713, "monitorH": 427, "monitorT": 50, "imageW": 698, "imageH": 392, "vesa": 100,
+    "hoodU": 215, "hoodV": 676, "hoodH": 116, "topU": -160, "topCh": 50, "cheekU0": 48, "cheekU1": -30, "cheekV1": 560,
+    "shelfDepth": 200, "shelfLow": 343, "shelfHigh": 518,
+    "joyH": 72, "buttons": 6, "stabX": 200, "casterInset": 60
   },
   "model": {
     "core": 4.0, "skin": 1.4, "flank": 3.6, "fit": 0.15, "slide": 0.3,

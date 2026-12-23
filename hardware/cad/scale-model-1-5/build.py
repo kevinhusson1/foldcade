@@ -22,13 +22,13 @@ from meshes import load, tess
 
 ROOT = F.HERE.parents[2]
 OUT = ROOT / "hardware" / "3d-prints" / "scale-model-1-5"
-VIEW = ROOT / "docs" / "viewer" / "iter-0009"
+VIEW = ROOT / "docs" / "viewer" / "iter-0013"
 COL = {F.WOOD: "#C99F6F", F.DARK: "#2A2E34", F.ORANGE: "#E0601F"}
 FIL = {F.WOOD: 1, F.DARK: 2, F.ORANGE: 3}
 
 
 def base_name(n):
-    return re.sub(r"-\d$", "", n) if n.startswith(("patin", "paumelle")) else n
+    return re.sub(r"-\d$", "", n) if n.startswith(("patin", "paumelle", "manette")) else n
 
 
 # ------------------------------------------------------------------ eprouvette : vrais morceaux des pieces
@@ -47,19 +47,19 @@ PLATES = [
     ("1 Bois : flancs", F.WOOD, [("flanc-coeur-D", 10, 8, 0), ("flanc-coeur-G", 10, 110, 0),
                                  ("paumelle", 205, 20, 0), ("paumelle", 213, 20, 0), ("paumelle", 221, 20, 0), ("paumelle", 229, 20, 0)]),
     ("2 Bois : parements", F.WOOD, [("parement-D", 10, 8, 0), ("parement-G", 10, 110, 0)]),
-    ("3 Bois : dos et commandes joueur 2", F.WOOD, [("dos-meuble", 10, 20, 0), ("commandes-J2", 170, 30, 0)]),
-    ("4 Bois : portes et pupitre", F.WOOD, [("porte-D", 10, 10, 0), ("porte-G", 92, 10, 0), ("dessus-bois", 178, 10, 1),
-                                         ("taquet-D", 178, 160, 0), ("taquet-G", 195, 160, 0), ("couvre-joint-D", 10, 210, 0), ("couvre-joint-G", 92, 210, 0)]),
-    ("5 Bois : plateau et dos du module", F.WOOD, [("plateau", 10, 6, 0), ("dos-module", 10, 101, 0)]),
+    ("3 Bois : dos, traverse d'écran, commandes joueur 2", F.WOOD, [("dos-meuble", 10, 15, 0), ("traverse-vesa", 10, 208, 0), ("commandes-J2", 180, 30, 0)]),
+    ("4 Bois : portes et pupitre", F.WOOD, [("porte-D", 8, 10, 0), ("porte-G", 96, 10, 0), ("dessus-bois", 186, 10, 1),
+                                         ("taquet-D", 186, 165, 0), ("taquet-G", 203, 165, 0), ("couvre-joint-D", 8, 205, 0), ("couvre-joint-G", 96, 205, 0)]),
+    ("5 Bois : plateau, dos du module, étagères", F.WOOD, [("plateau", 8, 4, 0), ("dos-module", 8, 96, 0), ("etagere-basse", 167, 8, 1), ("etagere-haute", 211, 8, 1)]),
     ("6 Bois : socle", F.WOOD, [("socle", 10, 20, 0), ("fond-couvercle", 10, 122, 0)]),
-    ("7 Anthracite : corps de la borne", F.DARK, [("corps", 8, 8, 0), ("flanc-module-D", 8, 102, 0), ("pc", 184, 70, 0),
-                                                 ("patin", 190, 130, 0), ("patin", 204, 130, 0), ("patin", 218, 130, 0), ("patin", 232, 130, 0)]),
-    ("8 Anthracite : pupitre, plaque, masques", F.DARK, [("tiroir", 8, 6, 0), ("dessus-commandes", 8, 98, 0), ("plaque", 8, 144, 0),
-                                                        ("fronton-masque", 8, 214, 0), ("ecran-masque", 164, 10, 1)]),
-    ("9 Orange : tout le mécanisme", F.ORANGE, [("levier-D", 10, 10, 0), ("levier-G", 10, 23, 0), ("lisere", 10, 36, 0), ("plaque-nez", 10, 42, 0),
+    ("7 Anthracite : corps de la borne, appareils", F.DARK, [("corps", 8, 8, 0), ("flanc-module-D", 8, 102, 0), ("console", 180, 8, 0), ("mini-pc", 180, 50, 0), ("hub-usb", 222, 50, 0),
+                                                 ("manette", 180, 92, 0), ("manette", 214, 92, 0), ("patin", 180, 130, 0), ("patin", 194, 130, 0), ("patin", 208, 130, 0), ("patin", 222, 130, 0)]),
+    ("8 Anthracite : pupitre et plaque", F.DARK, [("tiroir", 8, 6, 0), ("dessus-commandes", 8, 98, 0), ("plaque", 8, 148, 0)]),
+    ("9 Anthracite : écran, cadre, masques", F.DARK, [("ecran", 8, 8, 0), ("cadre-ecran", 8, 98, 0), ("fronton-masque", 8, 192, 0), ("ecran-masque", 160, 8, 1)]),
+    ("10 Orange : tout le mécanisme", F.ORANGE, [("levier-D", 10, 10, 0), ("levier-G", 10, 23, 0), ("lisere", 10, 36, 0), ("plaque-nez", 10, 42, 0),
                                                 ("loquet", 10, 54, 0), ("cran-borne", 100, 54, 0), ("cran-range", 100, 68, 0), ("tourillon-D", 150, 54, 0),
                                                 ("tourillon-G", 168, 54, 0), ("pion-D", 150, 72, 0), ("pion-G", 162, 72, 0), ("commandes-J1", 10, 88, 0),
-                                                ("ecran-fond", 10, 122, 0), ("fronton-fond", 10, 194, 0)]),
+                                                ("bouton-marche", 90, 90, 0), ("molette-volume", 104, 90, 0), ("ecran-fond", 10, 122, 0), ("fronton-fond", 10, 205, 0)]),
 ]
 
 
@@ -138,6 +138,7 @@ def do_viewer():
         parts.append(dict(n=n, g=g, c=col, fr=fr, en=en, g_=round(ref[n]["vol"] * 1.24e-3, 1), v=b64(np.round(v * 100).astype("<i2")), i=b64(f.astype("<u2"))))
     K = dict(axY=F.AX_Y, axZ=F.AX_Z, CR=F.CR, LD=F.LD, LA=F.LA, travel=F.TRAVEL, hx=F.HINGE_X, hz=F.HINGE_Z, HC=F.HC, WO=F.WO, D=F.C["D"], S=F.S,
              VTOP=F.VTOP, VP=F.VP, UF=F.UF, WM=F.WM, WF=F.WF, tongue=[F.M["tongue_u0"], F.NUB0, F.NUB1, F.TV0, F.TV1],
+             vesa=[[round(float(c), 2) for c in F._scr_plane(F.SCL / 2, F.VN1 + 0.2).origin], [round(float(c), 4) for c in F._scr_plane(0, 0).z_dir], F.C["vesa"] / 2],
              push=[round(F.tongue_push(s), 3) for s in np.linspace(0, F.TRAVEL, 89)], stop=[F.M["stop_u"], F.M["stop_v"]],
              latch=[F.LATCH["foot"][1], F.LATCH["v0"]], cran=[F.CRAN["foot"][1], F.CRAN["v0"]], scr=[F.SCR_W, F.SCR_H])
     (VIEW / "model.js").write_text("/* genere par hardware/cad/scale-model-1-5/build.py ; CERN-OHL-P-2.0, FoldCade contributors */\n"
@@ -220,8 +221,8 @@ def _quat(m):
     return [0, sin(a), 0, cos(a)]
 
 
-PLATE_EN = ["0 Test pieces (print first)", "1 Wood: sides", "2 Wood: outer skins", "3 Wood: back and player 2 controls", "4 Wood: doors and panel top",
-            "5 Wood: deck and module back", "6 Wood: base", "7 Charcoal: arcade body", "8 Charcoal: panel, plate, masks", "9 Orange: the whole mechanism"]
+PLATE_EN = ["0 Test pieces (print first)", "1 Wood: sides", "2 Wood: outer skins", "3 Wood: back, screen crossbar, player 2 controls", "4 Wood: doors and panel top",
+            "5 Wood: deck, module back, shelves", "6 Wood: base", "7 Charcoal: arcade body, devices", "8 Charcoal: panel and plate", "9 Charcoal: monitor, frame, masks", "10 Orange: the whole mechanism"]
 
 
 def do_report():

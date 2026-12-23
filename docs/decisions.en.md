@@ -50,8 +50,11 @@ the [project evolution](evolution.en.md).
 | D35 | Validate sketches before designing the new version | Make sure of the type of arcade wanted | Owner | [0012](journal/0012-32-inch-sketches.en.md) | Done |
 | D36 | **Sketch C, "Deep marquee"** | The sound stays in the screen area instead of spreading into the room: more immersion | Owner | [0012](journal/0012-32-inch-sketches.en.md) | In force |
 | D37 | A register of all decisions and changes of mind; every 3D view in the repository | Traceability, and showing on video how an AI helped create this cabinet | Owner | [0012](journal/0012-32-inch-sketches.en.md) | In force: this page |
-| D38 | Shelves in the lower cabinet that do not get in the way of closing | Hold a mini PC, a console, USB gamepads | Owner | Next step | To design |
-| D39 | No metal part to make | The owner works with wood, not steel | Owner | Next step | In force |
+| D38 | Shelves in the lower cabinet that do not get in the way of closing | Hold a mini PC, a console, USB gamepads | Owner | [0013](journal/0013-32-inch-scale-model.en.md) | Done on the scale model |
+| D39 | No metal part to make | The owner works with wood, not steel | Owner | [0013](journal/0013-32-inch-scale-model.en.md) | In force |
+| D40 | The computer goes on a shelf and no longer flips with the arcade | Less weight to lift, easier to reach | AI | [0013](journal/0013-32-inch-scale-model.en.md) | Suggested |
+| D41 | The screen is screwed onto a wooden crossbar between the two flanks | Standard VESA mount, no metal to make | AI | [0013](journal/0013-32-inch-scale-model.en.md) | Suggested, done on the scale model |
+| D42 | Two off-the-shelf gas struts, and single-board sides with a 22 mm gap | Force divided by two and a half, no more double side to hollow out | AI | [0013](journal/0013-32-inch-scale-model.en.md) | **To be validated by the owner** |
 
 ## Changes of mind
 
@@ -71,6 +74,8 @@ What changed along the way, and why.
 | 0012 | Width limited to 80 cm | A 32-inch screen is already 71 to 73 cm wide | Limit raised to 85 cm |
 | 0012 | Sketch B, **advised by the AI** for children | The owner prefers enveloping sound, held under the hood | Sketch C (D36) |
 | 0012 | Keep the final mechanism as it is (D27) | No steel part can be made | Final mechanism to rethink with wood, 3D printing and off-the-shelf hardware (D39) |
+| 0013 | The PC inside the arcade, behind the screen | Shelves are possible in the lower cabinet | The PC goes on a shelf (D40) |
+| 0013 | Struts bringing the force down to 11 N, **the AI's first calculation** | The strut went through the axle screw: the calculation was wrong | Struts moved away from the axle, realistic force of 44 N (D42) |
 
 ## What the AI suggested
 
@@ -84,9 +89,11 @@ What changed along the way, and why.
 | 0010 | Single-board sides, M12 screw axle, blocks and pins | Drawings done, not built yet |
 | 0012 | Three outlines: A Classic, B Family, C Deep marquee | C chosen |
 | 0012 | Two USB ports below the screen, reset to be held for 3 seconds | Pending |
+| 0013 | PC on a shelf, wooden screen crossbar, gas struts with single-board sides | Pending |
 
 ## Open questions
 
+- Single-board sides and gas struts for the final version (D42)?
 - LED marquee: a fixed light-up logo, or an animated display?
 - 6 or 8 buttons per player?
 - Which exact 32-inch screen model?

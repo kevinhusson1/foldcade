@@ -1,7 +1,7 @@
 """Verifications de la maquette imprimable (echoue avec un code non nul si un critere n'est pas tenu).
 
   python check.py            verifications geometriques (~1 min)
-Sorties : docs/viewer/iter-0009/checks.json
+Sorties : docs/viewer/iter-0013/checks.json
 """
 import json
 import re
@@ -34,13 +34,16 @@ def manifold(mesh):
 
 def main():
     t0 = time.time()
-    # 1. table de parametres = maquette numerique 0007
-    src = (ROOT / "docs/viewer/iter-0007/index.html").read_text(encoding="utf-8")
-    blk = re.search(r"const DEFAULTS = Object\.freeze\(\{(.*?)\}\)", src, re.S).group(1)
-    blk = re.sub(r"//.*", "", blk)
-    ref = {k: float(v) for k, v in re.findall(r"(\w+):\s*(-?[\d.]+)", blk)}
-    diff = {k: (v, ref.get(k)) for k, v in F.T["concept"].items() if ref.get(k) != v}
-    add(("Table de paramètres identique à la maquette 0007", "Same parameter table as model 0007"), not diff, (f"{len(F.T['concept'])} cotes", f"{len(F.T['concept'])} dimensions") if not diff else str(diff), "FC9.6")
+    # 1. table de parametres = croquis C valide par le porteur (iteration 0012)
+    src = (ROOT / "docs/viewer/iter-0012/index.html").read_text(encoding="utf-8")
+    num = lambda blk: {k: float(v) for k, v in re.findall(r"(\w+): (-?[\d.]+)", blk)}
+    sk = num(re.search(r"\{ id: 'C'(.*?)\}", src).group(1)) | num(re.search(r"const K = \{(.*?)\};", src).group(1))
+    c = F.T["concept"]
+    pairs = {"hauteur": (c["pivotY"] - c["plateOff"], sk["H"]), "inclinaison": (c["tilt"], sk["tilt"]), "bande": (c["strip"], sk["strip"]), "casquette u": (c["hoodU"], sk["uo"]),
+             "casquette v": (c["hoodV"], sk["vso"]), "bandeau": (c["hoodH"], sk["ban"]), "dessus": (c["topU"], sk["ut"]), "pan coupe": (c["topCh"], sk["ch"]), "pente": (c["slope"], sk["slope"]),
+             "largeur utile": (c["W"] - 2 * (c["t"] + c["sideGap"]) - 2 * F.M["flank"] / F.S, sk["cw"]), "profondeur": (c["D"], sk["D"]), "ecran l": (c["monitorW"], sk["w"]), "ecran h": (c["monitorH"], sk["h"])}
+    diff = {k: v for k, v in pairs.items() if abs(v[0] - v[1]) > 1e-6}
+    add(("Mêmes cotes que le croquis C choisi (0012)", "Same dimensions as the chosen sketch C (0012)"), not diff, (f"{len(pairs)} cotes", f"{len(pairs)} dimensions") if not diff else str(diff), "FC9.6")
 
     ms = load()
     print(f"  maillages : {time.time() - t0:.0f} s")
@@ -179,6 +182,29 @@ def main():
     print("  jeux mini :", ", ".join(f"{a}/{b} {v[0]}" for (a, b), v in mins.items()))
     add(("Jeu mini entre pièces mobiles", "Smallest gap between moving parts"), worst >= 0.3, f"{worst} mm", "FC9.6")
 
+    # 5 bis. etageres : la borne passe devant sans rien toucher, appareils en place
+    fixed = [n for n in M if n.startswith(("etagere", "mini-pc", "console", "hub", "manette"))]
+    near = (99.0, 0, "", "")
+    solid = mf.Manifold.batch_boolean([M[n] for n in fixed], mf.OpType.Add)
+    for t in range(180, -1, -4):
+        P = pose(theta=t, doors=270)
+        for a in M:
+            if grp[a] in ("module", "tiroir"):
+                g = P[a].min_gap(solid, 12.0)
+                if g < near[0]:
+                    near = (g, t, a, "")
+    add(("Étagères : la borne se range sans rien vider", "Shelves: the arcade stows with nothing to empty"), near[0] >= 1.0,
+        (f"au plus près {near[0]:.1f} mm ({near[0] / F.S:.0f} mm réels), à {near[1]}° ({near[2]})", f"closest {near[0]:.1f} mm ({near[0] / F.S:.0f} mm real), at {near[1]}°"), "FP5.4")
+    y0, y1 = (c / F.S for c in F.SHELF_Y)
+    room = min(y1 - F.SHELF_T / F.S - y0, 665 - y1)
+    add(("Étagères : place pour un mini-PC et une console", "Shelves: room for a mini PC and a console"), room >= 130,
+        (f"2 niveaux de {F.T['concept']['shelfDepth']} mm de profondeur, {y1 - F.SHELF_T / F.S - y0:.0f} et {665 - y1:.0f} mm de haut", f"2 levels, {F.T['concept']['shelfDepth']} mm deep, {y1 - F.SHELF_T / F.S - y0:.0f} and {665 - y1:.0f} mm high"), "FP5.4")
+
+    # 5 ter. ecran : il tient entre les flancs, et le cadre ne mord pas sur l'image
+    side = F.WF - F.MON_W / 2
+    add(("Écran de 32 pouces : il passe entre les flancs", "32-inch monitor: fits between the flanks"), side / F.S >= 3 and 2 * F.WF / F.S >= 728,
+        (f"{side / F.S:.0f} mm réels de chaque côté ; écrans jusqu'à 728 mm de large", f"{side / F.S:.0f} mm real on each side; monitors up to 728 mm wide"), "FP1.4")
+
     # 6. verrouillages : on veut des collisions la ou le mouvement doit etre interdit
     def nub_blocks(theta, push):
         return min((nub_at(sx, theta, push) ^ M[c]).volume() for sx, c in ((1, "flanc-coeur-D"), (-1, "flanc-coeur-G")))
@@ -298,14 +324,14 @@ def main():
     shut, wide = ({n: manifold(ms[n]["asm"]).transform(group_matrix(grp[n], theta=0, doors=d)[:3, :4]) for n in ms} for d in (0, 270))
     miss = assembly_paths(shut, wide, COLLE)
     add(("Montage : chaque pièce entre par un trajet droit", "Assembly: every part goes in along a straight path"), not miss,
-        ("12 étapes, dans l'ordre de la notice", "12 steps, in the order of the guide") if not miss else str(miss[:6]), "FC9.7")
+        ("13 étapes, dans l'ordre de la notice", "13 steps, in the order of the guide") if not miss else str(miss[:6]), "FC9.7")
 
     H = F.AX_Y + F.VTOP
     add(("Maquette : fermée / ouverte", "Scale model: closed / open"), True, f"{F.HC:.0f} × {2 * F.WO:.1f} × {F.C['D']:.0f} mm / {H:.0f} mm", "FP2.2", "info")
-    add(("Équivalent réel", "Real-size equivalent"), F.HC / F.S <= 1100 and 2 * F.WO / F.S <= 800 and H / F.S <= 1850,
+    add(("Équivalent réel", "Real-size equivalent"), F.HC / F.S <= 1100 and 2 * F.WO / F.S <= 850 and H / F.S <= 1850,
         f"{F.HC / F.S:.0f} × {2 * F.WO / F.S:.0f} × {F.C['D'] / F.S:.0f} mm / {H / F.S:.0f} mm", "FP2.3")
-    (ROOT / "docs/viewer/iter-0009").mkdir(parents=True, exist_ok=True)
-    (ROOT / "docs/viewer/iter-0009/checks.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "docs/viewer/iter-0013").mkdir(parents=True, exist_ok=True)
+    (ROOT / "docs/viewer/iter-0013/checks.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
     nb = sum(r["st"] == "bad" for r in R)
     print(f"{len(R)} vérifications, {nb} en échec, {time.time() - t0:.0f} s")
     return 1 if nb else 0
@@ -313,27 +339,32 @@ def main():
 
 def assembly_paths(M, wide, tol):
     """Rejoue le montage (repere meuble, borne droite) ; portes fermees a la pose, puis ouvertes. Renvoie les contacts non voulus."""
-    scr, mar = (tuple(-c for c in n) for n in (F._sn, F._mn))         # normales de l'ecran et du fronton
+    out = lambda n: tuple(-c for c in n)
+    scr, mar, btn, top = out(F._sn), out(F._mn), F._bn, F._on          # normales de l'ecran, du bandeau, des boutons, des commandes
     X, x, Y, y, Z, z = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)
-    module = ("corps", "flanc-module-D", "plateau", "ecran-fond", "fronton-fond", "ecran-masque", "fronton-masque", "pc", "dos-module")
+    module = ("corps", "flanc-module-D", "plateau", "traverse-vesa", "ecran", "ecran-fond", "ecran-masque", "cadre-ecran", "fronton-fond", "fronton-masque",
+              "bouton-marche", "molette-volume", "dos-module")
     panel = ("tiroir", "lisere", "commandes-J1", "commandes-J2", "dessus-commandes", "dessus-bois")
     doors = ("porte-D", "porte-G", "taquet-D", "taquet-G", "couvre-joint-D", "couvre-joint-G")
+    gear = ("mini-pc", "console", "hub-usb", "manette-1", "manette-2")
     pat, pau = tuple(f"patin-{i}" for i in range(1, 5)), tuple(f"paumelle-{i}" for i in range(1, 5))
     # (atelier, pieces qui bougent, direction d'arrivee, distance)
     steps = [("m", ("socle",), Y, 0), ("m", pat, y, 12), ("m", ("fond-couvercle",), Y, 20), ("m", ("flanc-coeur-D",), X, 20), ("m", ("flanc-coeur-G",), x, 20),
-             ("m", ("dos-meuble",), z, 20), ("b", ("corps",), Y, 0), ("b", ("flanc-module-D",), X, 20), ("b", ("plateau",), y, 12), ("b", ("ecran-fond",), scr, 10),
-             ("b", ("ecran-masque",), scr, 10), ("b", ("fronton-fond",), mar, 10), ("b", ("fronton-masque",), mar, 10), ("b", ("pc",), z, 80), ("b", ("dos-module",), z, 12),
+             ("m", ("dos-meuble",), z, 20), ("m", ("etagere-basse", "etagere-haute"), Z, 90),
+             ("b", ("corps",), Y, 0), ("b", ("flanc-module-D",), X, 20), ("b", ("plateau",), y, 12),
+             ("b", ("traverse-vesa",), scr, 30), ("e", ("ecran",), Y, 0), ("e", ("ecran-fond",), scr, 10), ("e", ("ecran-masque",), scr, 10), ("b", ("ecran", "ecran-fond", "ecran-masque"), scr, 30),
+             ("b", ("cadre-ecran",), scr, 20), ("b", ("fronton-fond",), mar, 10), ("b", ("fronton-masque",), mar, 10), ("b", ("bouton-marche", "molette-volume"), btn, 10), ("b", ("dos-module",), z, 12),
              ("m", module, Y, 75), ("m", ("tourillon-D",), X, 20), ("m", ("tourillon-G",), x, 20), ("m", ("pion-D",), X, 20), ("m", ("pion-G",), x, 20),
              ("m", ("plaque", "plaque-nez"), y, 10), ("m", ("levier-D",), X, 12), ("m", ("levier-G",), x, 12), ("m", ("loquet", "cran-range"), X, 12), ("m", ("cran-borne",), x, 12),
              ("m", pau, Z, 14), ("m", ("parement-D",), X, 12), ("m", ("parement-G",), x, 12), ("d", ("porte-D", "porte-G"), Z, 0), ("d", ("taquet-D", "taquet-G", "couvre-joint-D", "couvre-joint-G"), z, 10), ("m", doors, Z, 20),
-             ("p", ("dessus-commandes",), Y, 0), ("p", ("commandes-J1", "commandes-J2"), y, 14), ("q", ("tiroir",), Y, 0), ("q", ("lisere",), Z, 12),
-             ("q", panel[2:], Y, 14), ("m", panel, Z, 150)]
+             ("p", ("dessus-commandes",), Y, 0), ("p", ("commandes-J1", "commandes-J2"), out(top), 14), ("q", ("tiroir",), Y, 0), ("q", ("lisere",), Z, 12),
+             ("q", panel[2:5], top, 14), ("q", panel[5:], Y, 14), ("m", panel, Z, 150), ("m", gear, Z, 120)]
     # contacts elastiques voulus : lames, bossages du dos, cran de porte, languettes du pupitre
     want = {("dos-module", "corps"), ("loquet", "flanc-coeur-D"), ("cran-range", "flanc-coeur-D"), ("cran-borne", "flanc-coeur-G"), ("taquet-D", "fond-couvercle"),
             ("taquet-G", "fond-couvercle"), ("tiroir", "corps"), ("tiroir", "flanc-module-D")}
-    done, bad = {"m": [], "b": [], "p": [], "q": [], "d": []}, []
+    done, bad = {k: [] for k in "mbepqd"}, []
     for shop, new, d, dist in steps:
-        if new == panel:                                  # le pupitre entre portes ouvertes
+        if new in (panel, gear):                                  # le pupitre entre portes ouvertes
             M = wide
         for t in np.linspace(0, dist, 16 if dist > 30 else 9) if dist else ():
             for a in new:

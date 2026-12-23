@@ -67,6 +67,9 @@ Détails dans l'[entrée 0008](journal/0008-printed-scale-model.md).
 Depuis l'itération 0009, les portes couvrent **toute la hauteur** et s'ouvrent à 270° contre les
 côtés ; elles restent ouvertes en jeu. Détails dans l'[entrée 0009](journal/0009-full-height-doors.md).
 
+**La borne actuelle a changé** : écran de 32 pouces, casquette, étagères. Voir la
+[maquette imprimable](scale-model.md), itération 0013. Cette page garde le concept d'origine en 27 pouces.
+
 ## Itérations
 
 Chaque itération reste consultable ; une nouvelle itération crée un nouveau dossier
@@ -74,6 +77,8 @@ Chaque itération reste consultable ; une nouvelle itération crée un nouveau d
 
 | Itération | Date | Niveau | Contenu | Journal |
 |---|---|---|---|---|
+| [0013](viewer/iter-0013/index.html) | 2026-12-23 | LOD1, 1:5 | [Maquette imprimable](scale-model.md) de la borne 32 pouces : grande casquette, étagères | [0013](journal/0013-32-inch-scale-model.md) |
+| [0012](viewer/iter-0012/index.html) | 2026-12-23 | Croquis | Trois silhouettes de borne 32 pouces | [0012](journal/0012-32-inch-sketches.md) |
 | [0010](viewer/iter-0010/index.html) | 2026-12-23 | Plans, 1:1 | [Prototype en bois](wood-prototype.md) : mécanisme simplifié, plans cotés, montage pas à pas | [0010](journal/0010-simple-wooden-prototype.md) |
 | [0009](viewer/iter-0009/index.html) | 2026-12-23 | LOD1, 1:5 | Maquette imprimable : portes sur toute la hauteur, ouvertes à 270° | [0009](journal/0009-full-height-doors.md) |
 | [0008](viewer/iter-0008/index.html) | 2026-12-23 | LOD1, 1:5 | Maquette imprimable : pièces réelles, mécanisme complet, montage pas à pas | [0008](journal/0008-printed-scale-model.md) |

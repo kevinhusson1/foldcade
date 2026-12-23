@@ -67,6 +67,9 @@ bring the width to **778 mm**. Details in [entry 0008](journal/0008-printed-scal
 Since iteration 0009 the doors cover the **full height** and open 270° against the sides; they
 stay open during play. Details in [entry 0009](journal/0009-full-height-doors.md).
 
+**The current arcade has changed**: 32-inch screen, marquee hood, shelves. See the
+[printable model](scale-model.md), iteration 0013. This page keeps the original 27-inch concept.
+
 ## Iterations
 
 Every iteration stays viewable; a new iteration creates a new `docs/viewer/iter-NNNN/`
@@ -74,6 +77,8 @@ folder and a logbook entry.
 
 | Iteration | Date | Level | Content | Logbook |
 |---|---|---|---|---|
+| [0013](viewer/iter-0013/index.html) | 2026-12-23 | LOD1, 1:5 | [Printable model](scale-model.md) of the 32-inch arcade: deep marquee, shelves | [0013](journal/0013-32-inch-scale-model.md) |
+| [0012](viewer/iter-0012/index.html) | 2026-12-23 | Sketches | Three outlines of the 32-inch arcade | [0012](journal/0012-32-inch-sketches.md) |
 | [0010](viewer/iter-0010/index.html) | 2026-12-23 | Drawings, 1:1 | [Wooden prototype](wood-prototype.md): simplified mechanism, dimensioned drawings, step-by-step assembly | [0010](journal/0010-simple-wooden-prototype.md) |
 | [0009](viewer/iter-0009/index.html) | 2026-12-23 | LOD1, 1:5 | Printable model: full-height doors, opening 270° | [0009](journal/0009-full-height-doors.md) |
 | [0008](viewer/iter-0008/index.html) | 2026-12-23 | LOD1, 1:5 | Printable model: actual parts, complete mechanism, step-by-step assembly | [0008](journal/0008-printed-scale-model.md) |

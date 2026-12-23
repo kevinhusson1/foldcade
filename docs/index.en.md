@@ -12,7 +12,8 @@ piece of furniture.
 - [Specification](specification.md) — functions, expected levels and tests
 - [Kinematic schematic](schematic.md) — the forward flip, side view (current concept)
 - [Digital model](model.md) — animated 3D view of the current concept (C2)
-- [Printable scale model](scale-model.md) — a working 1:5 model for the Bambu Lab A1
+- [Printable scale model](scale-model.md) — the 32-inch arcade at 1:5, fully working, for Bambu Lab A1
+- [Final version](final-design.md) — screen, shelves and lifting aid, with no metal to make
 - [Wooden prototype](wood-prototype.md) — simplified full-size version, dimensioned drawings, to check the motion
 - [Safety](safety.md) — read this first
 - [Roadmap](roadmap.md) — milestones

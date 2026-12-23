@@ -51,8 +51,11 @@ chaque version dans l'[évolution du projet](evolution.fr.md).
 | D35 | Valider des croquis avant de concevoir la nouvelle version | S'assurer du type de borne voulu | Porteur | [0012](journal/0012-32-inch-sketches.fr.md) | Réalisée |
 | D36 | **Croquis C, « Grande casquette »** | Le son reste dans la zone de l'écran au lieu de partir dans la pièce : plus d'immersion | Porteur | [0012](journal/0012-32-inch-sketches.fr.md) | En vigueur |
 | D37 | Un registre de toutes les décisions et remises en question ; toutes les vues 3D dans le dépôt | Traçabilité, et montrer en vidéo comment une IA a aidé à créer ce meuble | Porteur | [0012](journal/0012-32-inch-sketches.fr.md) | En vigueur : cette page |
-| D38 | Des étagères dans le bas du meuble, qui ne gênent pas la fermeture | Y mettre un mini-PC, une console, des manettes USB | Porteur | Étape suivante | À concevoir |
-| D39 | Aucune pièce en métal à fabriquer | Le porteur travaille le bois, pas l'acier | Porteur | Étape suivante | En vigueur |
+| D38 | Des étagères dans le bas du meuble, qui ne gênent pas la fermeture | Y mettre un mini-PC, une console, des manettes USB | Porteur | [0013](journal/0013-32-inch-scale-model.fr.md) | Réalisée sur la maquette |
+| D39 | Aucune pièce en métal à fabriquer | Le porteur travaille le bois, pas l'acier | Porteur | [0013](journal/0013-32-inch-scale-model.fr.md) | En vigueur |
+| D40 | L'ordinateur va sur une étagère, il ne se retourne plus avec la borne | Moins lourd à lever, plus facile d'accès | IA | [0013](journal/0013-32-inch-scale-model.fr.md) | Proposée |
+| D41 | L'écran est vissé sur une traverse en bois entre les deux flancs | Fixation VESA standard, sans métal à fabriquer | IA | [0013](journal/0013-32-inch-scale-model.fr.md) | Proposée, faite sur la maquette |
+| D42 | Deux vérins à gaz du commerce, et des côtés en une seule planche avec 22 mm d'espace | Effort divisé par deux et demi, plus de double côté à creuser | IA | [0013](journal/0013-32-inch-scale-model.fr.md) | **À valider par le porteur** |
 
 ## Remises en question
 
@@ -72,6 +75,8 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0012 | Largeur limitée à 80 cm | Un écran de 32 pouces mesure déjà 71 à 73 cm | Limite portée à 85 cm |
 | 0012 | Croquis B, **conseillé par l'IA** pour les enfants | Le porteur préfère un son enveloppant, tenu sous la casquette | Croquis C (D36) |
 | 0012 | Garder le mécanisme final tel quel (D27) | Aucune pièce en acier ne peut être fabriquée | Mécanisme final à repenser en bois, impression 3D et quincaillerie du commerce (D39) |
+| 0013 | Le PC logé dans la borne, derrière l'écran | Des étagères sont possibles dans le bas du meuble | Le PC va sur une étagère (D40) |
+| 0013 | Des vérins qui ramènent l'effort à 11 N, **premier calcul de l'IA** | Le vérin traversait la vis d'axe : le calcul était faux | Vérins écartés de l'axe, effort réaliste de 44 N (D42) |
 
 ## Ce que l'IA a proposé
 
@@ -85,9 +90,11 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0010 | Côtés en une planche, axe en vis M12, cales et broches | Plans faits, pas encore construits |
 | 0012 | Trois silhouettes : A Classique, B Famille, C Grande casquette | C retenue |
 | 0012 | Deux prises USB sous l'écran, reset à tenir 3 secondes | En attente |
+| 0013 | PC sur une étagère, traverse d'écran en bois, vérins à gaz avec côtés simples | En attente |
 
 ## Questions ouvertes
 
+- Côtés simples et vérins à gaz pour la version finale (D42) ?
 - Bandeau LED : un logo lumineux fixe, ou un affichage animé ?
 - 6 ou 8 boutons par joueur ?
 - Quel modèle exact d'écran de 32 pouces ?
