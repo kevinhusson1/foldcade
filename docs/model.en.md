@@ -57,6 +57,13 @@ the panel while the plate is in.
 
 The renders carry the French captions of the model; switch it to EN for English.
 
+## What the printable model changed (iteration 0008)
+
+The [printable 1:5 scale model](scale-model.md) draws the actual parts of the mechanism. It
+corrects three points of this page: a **lever** hidden in the side pushes the plate (the cable
+would need a 458 mm pulley), the plate moves out during the whole flip, and the double sides
+bring the width to **778 mm**. Details in [entry 0008](journal/0008-printed-scale-model.md).
+
 ## Iterations
 
 Every iteration stays viewable; a new iteration creates a new `docs/viewer/iter-NNNN/`
@@ -64,6 +71,7 @@ folder and a logbook entry.
 
 | Iteration | Date | Level | Content | Logbook |
 |---|---|---|---|---|
+| [0008](viewer/iter-0008/index.html) | 2026-12-23 | LOD1, 1:5 | Printable model: actual parts, complete mechanism, step-by-step assembly | [0008](journal/0008-printed-scale-model.md) |
 | [0007](viewer/iter-0007/index.html) | 2026-11-24 | LOD0 | Concept C2: forward flip, module half screen half panel, anti-tip plate | [0007](journal/0007-c2-3d-model.md) |
 | [0004](viewer/iter-0004/index.html) | 2026-11-24 | LOD0 | Concept C1, **set aside**: rising head (loses the arcade look while playing) | [0004](journal/0004-digital-model.md) |
 
@@ -76,7 +84,7 @@ The 2D schematics (iterations 0005 and 0006) are on the [kinematic schematic](sc
 - Collisions checked in side view (schematic); the width is handled by construction
   (module between the sides, 5 mm gap).
 - Approximate players (average proportions), to check against ISO 7250 or DINED.
-- Video (MP4/GIF) and glTF export required by FC8.5: not produced yet.
+- Video (GIF) and glTF export required by FC8.5: produced for the [printable model](scale-model.md), not for this one.
 
 The model is a single HTML file (three.js 0.160 loaded from jsDelivr). Model licence:
 CERN-OHL-P-2.0; code: MIT.

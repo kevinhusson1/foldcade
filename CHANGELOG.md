@@ -19,9 +19,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Schéma cinématique, itération 0006 (`docs/viewer/iter-0006/`) : module partagé moitié écran, moitié pupitre, tiroir sur toute la profondeur dont la partie arrière en bois plein sort de sous l'écran ; entrée de journal 0006.
 - Digital model iteration 0007 (`docs/viewer/iter-0007/`, `docs/model` rewritten for concept C2): 3D forward flip, full-depth drawer panel, floor-level anti-tip plate driven by the flip and kept under the panel, 21 live checks; logbook entry 0007.
 - Maquette numérique, itération 0007 (`docs/viewer/iter-0007/`, `docs/model` réécrite pour le concept C2) : retournement par l'avant en 3D, pupitre-tiroir pleine profondeur, plaque anti-basculement au sol sortie par le retournement et gardée sous le pupitre, 21 vérifications en direct ; entrée de journal 0007.
+- Printable 1:5 scale model, iteration 0008 (`hardware/cad/scale-model-1-5/`, `hardware/3d-prints/scale-model-1-5/`, `docs/viewer/iter-0008/`, `docs/scale-model`): 43 parametric parts, sliced Bambu Lab A1 project, STL/STEP/glTF, 3D view with assembly steps, 21 automatic checks; logbook entry 0008. Not printed yet.
+- Maquette imprimable au 1:5, itération 0008 (`hardware/cad/scale-model-1-5/`, `hardware/3d-prints/scale-model-1-5/`, `docs/viewer/iter-0008/`, `docs/scale-model`) : 43 pièces paramétriques, projet Bambu Lab A1 tranché, STL/STEP/glTF, vue 3D avec étapes de montage, 21 vérifications automatiques ; entrée de journal 0008. Pas encore imprimée.
 
 ### Changed / Modifié
 - Concept: Swap Arcade public specs, decisions D1–D8, requirements R1–R14 (floor-standing movable cabinet, powerful PC, motion controls, basic tools + 3D printing).
 - Concept : spécifications publiques de Swap Arcade, décisions D1–D8, exigences R1–R14 (meuble au sol déplaçable, PC puissant, commandes de mouvement, outils de base + impression 3D).
 - ADR 0003 verified against the video transcript; wall-mounted option ruled out as is. Study, safety and legal pages updated.
 - ADR 0003 recoupé avec la transcription de la vidéo ; option murale écartée telle quelle. Étude, sécurité et juridique mis à jour.
+- Anti-tip plate: driven by a hidden lever instead of a cable and pulley; cabinet width 760 → 778 mm (double sides).
+- Plaque anti-basculement : entraînée par un levier caché au lieu d'un câble et d'une poulie ; largeur du meuble 760 → 778 mm (flancs doubles).

@@ -35,6 +35,7 @@ plugins:
             Logbook: Journal de bord
             Specification: Cahier des charges
             Digital model: Maquette numérique
+            Printable scale model: Maquette imprimable
             Kinematic schematic: Schéma cinématique
 nav:
   - Home: index.md
@@ -42,6 +43,7 @@ nav:
   - Specification: specification.md
   - Kinematic schematic: schematic.md
   - Digital model: model.md
+  - Printable scale model: scale-model.md
   - Safety: safety.md
   - Roadmap: roadmap.md
   - Logbook:
@@ -53,6 +55,7 @@ nav:
       - journal/0005-flip-schematic.md
       - journal/0006-split-module.md
       - journal/0007-c2-3d-model.md
+      - journal/0008-printed-scale-model.md
   - Design study: study-hybrid-concept.md
   - Legal: legal.md
   - Build guide: build-guide/index.md

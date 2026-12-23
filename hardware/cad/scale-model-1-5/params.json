@@ -1,0 +1,17 @@
+{
+  "_comment": "Table unique de la maquette imprimee. 'concept' = copie exacte de DEFAULTS de docs/viewer/iter-0007 (mm reels) ; check.py verifie qu'elle n'a pas derive. 'model' = mm imprimes.",
+  "scale": 0.2,
+  "concept": {
+    "W": 760, "D": 500, "t": 18, "tb": 8, "td": 18, "gap": 3, "sideGap": 5,
+    "floorIn": 60, "pivotY": 905, "plateOff": -45, "modDepth": 450, "deckH": 90, "split": 50, "drawerTravel": 220,
+    "gapPS": 250, "screenDiag": 27, "tilt": 12, "monDepth": 45, "bezel": 12, "marqueeH": 150, "backChamfer": 120,
+    "pcU": 160, "pcV": 260, "joyH": 72, "buttons": 8, "stabX": 200, "casterInset": 60
+  },
+  "model": {
+    "core": 4.0, "skin": 1.4, "flank": 3.6, "fit": 0.15, "slide": 0.3,
+    "crank_r": 4.7, "lever_d": 28.6, "journal_r": 6.3,
+    "stop_u": 33.0, "stop_v": 4.8, "pin_r": 2.0,
+    "tongue_u0": 8.5, "tongue_t": 1.2, "bump_h": 3.0,
+    "filament": 1.75
+  }
+}

@@ -56,6 +56,14 @@ avec un verrou qui empêche de sortir le pupitre tant que la plaque est rentrée
 | ![E2 retournement](viewer/iter-0007/renders/e2-retournement.png) | ![E3 borne](viewer/iter-0007/renders/e3-borne.png) |
 | ![E4 pupitre sorti](viewer/iter-0007/renders/e4-pupitre-sorti.png) | ![Profil, joueurs au pupitre et plaque au sol](viewer/iter-0007/renders/profil-joueurs.png) |
 
+## Ce que la maquette imprimable a changé (itération 0008)
+
+La [maquette imprimable au 1:5](scale-model.md) dessine les vraies pièces du mécanisme. Trois
+points de cette page y sont corrigés : la plaque est poussée par un **levier** caché dans le
+flanc (le câble demanderait une poulie de 458 mm), elle avance pendant tout le retournement,
+et les flancs doubles portent la largeur à **778 mm**.
+Détails dans l'[entrée 0008](journal/0008-printed-scale-model.md).
+
 ## Itérations
 
 Chaque itération reste consultable ; une nouvelle itération crée un nouveau dossier
@@ -63,6 +71,7 @@ Chaque itération reste consultable ; une nouvelle itération crée un nouveau d
 
 | Itération | Date | Niveau | Contenu | Journal |
 |---|---|---|---|---|
+| [0008](viewer/iter-0008/index.html) | 2026-12-23 | LOD1, 1:5 | Maquette imprimable : pièces réelles, mécanisme complet, montage pas à pas | [0008](journal/0008-printed-scale-model.md) |
 | [0007](viewer/iter-0007/index.html) | 2026-11-24 | LOD0 | Concept C2 : retournement par l'avant, module moitié écran moitié pupitre, plaque anti-basculement | [0007](journal/0007-c2-3d-model.md) |
 | [0004](viewer/iter-0004/index.html) | 2026-11-24 | LOD0 | Concept C1, **écarté** : tête qui monte (perd l'aspect borne en jeu) | [0004](journal/0004-digital-model.md) |
 
@@ -76,7 +85,7 @@ Les schémas 2D (itérations 0005 et 0006) sont sur la page [schéma cinématiqu
 - Collisions vérifiées en vue de côté (schéma) ; la largeur est traitée par construction
   (module entre les flancs, 5 mm de jeu).
 - Joueurs approximatifs (proportions moyennes), à vérifier avec ISO 7250 ou DINED.
-- Vidéo (MP4/GIF) et export glTF prévus par FC8.5 : pas encore produits.
+- Vidéo (GIF) et export glTF prévus par FC8.5 : produits pour la [maquette imprimable](scale-model.md), pas pour celle-ci.
 
 La maquette est un fichier HTML unique (three.js 0.160 chargé depuis jsDelivr). Licence du
 modèle : CERN-OHL-P-2.0 ; code : MIT.

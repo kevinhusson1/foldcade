@@ -15,6 +15,7 @@ project's memory and the entry point for anyone who wants to join.
 | [0005](0005-flip-schematic.md) | 2026-11-24 | Forward flip: kinematic schematic | v0.0 | C1 set aside; concept C2 (flip around a central axis) checked in a 2D schematic; high lock mandatory |
 | [0006](0006-split-module.md) | 2026-11-24 | Module half screen, half control panel | v0.0 | Full-depth drawer, 445 mm of surface in front of the screen, axis on stub axles in the sides |
 | [0007](0007-c2-3d-model.md) | 2026-11-24 | 3D model of concept C2 and anti-tip plate | v0.0 | Arcade look back; floor plate under the panel, driven by the flip |
+| [0008](0008-printed-scale-model.md) | 2026-12-23 | Printable 1:5 working scale model | v0.0 | 43 parts for a Bambu Lab A1, 3D assembly view; lever instead of the cable, locked by the panel |
 
 ## Rules
 

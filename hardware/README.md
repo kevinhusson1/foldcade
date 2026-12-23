@@ -10,6 +10,9 @@ Licence: **CERN-OHL-P-2.0** — attribution required, see [../ATTRIBUTION.md](..
 | `electronics/` | Wiring diagrams, KiCad if needed | Schémas de câblage, KiCad si besoin |
 | `bom/` | Bill of materials (CSV) | Nomenclature (CSV) |
 
+Available / Disponible: `cad/scale-model-1-5/` + `3d-prints/scale-model-1-5/`, printable 1:5 working model /
+maquette fonctionnelle imprimable au 1:5 ([EN](../docs/scale-model.en.md) · [FR](../docs/scale-model.fr.md)).
+
 Rules / Règles: always export open formats (STEP, DXF, SVG, PDF, STL) next to
 native files; units in millimetres; add the title block with the attribution line.
 Large binaries use Git LFS (see `.gitattributes`).

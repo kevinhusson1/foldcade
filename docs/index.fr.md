@@ -10,6 +10,7 @@ un meuble.
 - [Cahier des charges](specification.md) — fonctions, niveaux attendus et essais
 - [Schéma cinématique](schematic.md) — le retournement par l'avant, vu de côté (concept suivi)
 - [Maquette numérique](model.md) — vue 3D animée du concept suivi (C2)
+- [Maquette imprimable](scale-model.md) — modèle réduit au 1:5 qui fonctionne, pour Bambu Lab A1
 - [Sécurité](safety.md) — à lire en premier
 - [Feuille de route](roadmap.md) — jalons
 - [Journal de bord](journal/index.md) — chaque étape et chaque itération
