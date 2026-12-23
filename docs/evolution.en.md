@@ -10,9 +10,12 @@ was set aside.
 |---|---|---|
 | 1. Idea and needs | 0001 to 0003 | Done |
 | 2. Designing the transformation | 0004 to 0007 | Done: the arcade flips forward |
-| 3. Printed 1:5 scale model | 0008 and 0009 | Files ready, printing to do |
-| 4. Wooden prototype, full size | 0010 | Drawings ready, construction to do |
-| 5. Final version | To come | Depends on the prototype tests |
+| 3. Printed 1:5 scale model | 0008 and 0009 | To redo for 32 inches, never printed for 27 |
+| 4. Wooden prototype, full size | 0010 | Drawings to redo for 32 inches |
+| 5. New 32-inch arcade | 0012 | Outline chosen from sketches |
+| 6. Final version | To come | Depends on the prototype tests |
+
+Who decided what, and what changed minds: the [decision register](decisions.en.md).
 
 ## The arcade, version by version
 
@@ -25,6 +28,7 @@ was set aside.
 | **0008** Printable scale model | ![0008, closed cabinet](viewer/iter-0008/renders/meuble.jpg) | ![0008, transformation](viewer/iter-0008/renders/retournement.jpg) | ![0008, in play](viewer/iter-0008/renders/borne.jpg) |
 | **0009** Full-height doors | ![0009, closed cabinet](viewer/iter-0009/renders/meuble.jpg) | ![0009, transformation](viewer/iter-0009/renders/retournement.jpg) | ![0009, in play](viewer/iter-0009/renders/borne.jpg) |
 | **0010** Wooden prototype | ![0010, closed cabinet](viewer/iter-0010/renders/meuble.jpg) | ![0010, transformation](viewer/iter-0010/renders/retournement.jpg) | ![0010, in play](viewer/iter-0010/renders/borne.jpg) |
+| **0012** 32-inch sketches, deep marquee | ![0012, closed cabinet](viewer/iter-0012/renders/c-ferme.jpg) | ![0012, transformation](viewer/iter-0012/renders/c-retournement.jpg) | ![0012, in play](viewer/iter-0012/renders/c-borne.jpg) |
 
 ## Step by step
 
@@ -44,6 +48,7 @@ documentation site; on GitHub, the link shows their code.
 | [0009](journal/0009-full-height-doors.en.md) | Full-height doors | One piece, opening to 270° | [Open](viewer/iter-0009/index.html) | [iter-0009](https://github.com/kevinhusson1/foldcade/tree/iter-0009) |
 | [0010](journal/0010-simple-wooden-prototype.en.md) | Wooden prototype with a simple mechanism | Straight boards, M12 screws, hand pins | [Open](viewer/iter-0010/index.html) | [iter-0010](https://github.com/kevinhusson1/foldcade/tree/iter-0010) |
 | [0011](journal/0011-project-evolution.en.md) | This page and the repository layout | One tag per step | | [iter-0011](https://github.com/kevinhusson1/foldcade/tree/iter-0011) |
+| [0012](journal/0012-32-inch-sketches.en.md) | Three sketches of the 32-inch arcade | Sound and LEDs above the screen, lower screen | [Open](viewer/iter-0012/index.html) | [iter-0012](https://github.com/kevinhusson1/foldcade/tree/iter-0012) |
 
 ## Ideas set aside, but kept
 
@@ -55,6 +60,9 @@ documentation site; on GitHub, the link shows their code.
 | Cable and pulley to move the plate out | It would need a 458 mm pulley | [Step 0007](journal/0007-c2-3d-model.en.md), corrected in [0008](journal/0008-printed-scale-model.en.md) |
 | Low doors, back of the module visible | The top of the closed cabinet looked ungainly | [Step 0008](journal/0008-printed-scale-model.en.md), [3D view](viewer/iter-0008/index.html) |
 | Doors plus a matching band | A line remained visible on the front | [Step 0009](journal/0009-full-height-doors.en.md), [3D view](viewer/iter-0009/facade-options/b-bandeau-assorti/index.html) |
+| Sketches A, Classic, and B, Family | More of the sound would have spread into the room | [Step 0012](journal/0012-32-inch-sketches.en.md), [sketches](viewer/iter-0012/index.html) |
+
+![The three sketches compared at step 0012](viewer/iter-0012/renders/comparaison.jpg)
 
 ![The two fronts compared at step 0009](viewer/iter-0009/facade-options/comparaison.jpg)
 
@@ -80,6 +88,7 @@ To film or photograph at the time, because it cannot be redone:
 | What | Where |
 |---|---|
 | The story: why, trials, decisions | `docs/journal/NNNN-title.en.md` |
+| Every decision and change of mind | `docs/decisions.en.md` |
 | 3D views, images and animations of a step | `docs/viewer/iter-NNNN/` |
 | Photos and short clips of a step | `docs/media/NNNN/`, created with the first photo |
 | Current fabrication files | `hardware/cad/`, `hardware/cutting-plans/`, `hardware/3d-prints/` |

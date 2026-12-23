@@ -3,6 +3,10 @@
 A full-size version with a deliberately simple mechanism, to check the flip before building the
 final version. Straight boards, screws, and three small printed parts.
 
+!!! danger "27-inch version, do not build"
+    The arcade is moving to a 32-inch screen ([step 0012](journal/0012-32-inch-sketches.md)). The prototype will be redone to these
+    dimensions; this page still describes the previous version.
+
 !!! warning "Checked by calculation, not built yet"
     The checks pass on the model, but no prototype exists yet. **Nothing holds the module during
     the flip**: try it empty first, with two people, and no child or pet nearby. Read the

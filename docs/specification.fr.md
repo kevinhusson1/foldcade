@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | Cahier des charges fonctionnel de FoldCade |
-| **Version** | 0.1 (brouillon) |
-| **Date** | 2026-11-24 |
+| **Version** | 0.2 (brouillon) |
+| **Date** | 2026-12-23 |
 | **Statut** | À valider par le porteur du projet |
 | **Sources** | [Concept](concept.md) · [Journal 0001](journal/0001-reference-analysis.md) · [Journal 0002](journal/0002-scoping.md) · [Sécurité](safety.md) · [Juridique](legal.md) |
 
@@ -19,6 +19,7 @@
 
 | Version | Date | Changement | Journal |
 |---|---|---|---|
+| 0.2 | 2026-12-23 | Écran de 32 pouces, plus bas ; casquette avec enceintes et bandeau LED ; commandes inclinées ; étagères ; aucune pièce en métal à fabriquer | [0012](journal/0012-32-inch-sketches.md) |
 | 0.1 | 2026-11-24 | Première version complète : analyse fonctionnelle, pupitre-tiroir, maquette 3D animée, maquette imprimée | [0003](journal/0003-specification.md) |
 
 ## 1. Présentation du projet
@@ -145,24 +146,26 @@ droits des jeux) · contributeurs et documentation.
 | FP1.1 | Joueurs simultanés au pupitre | 2 | F0 |
 | FP1.2 | Commandes par joueur | 1 joystick 8 directions, 6 à 8 boutons d'action (nombre fixé par l'étude), start, crédit/select | F1 |
 | FP1.3 | Boutons de fonction partagés | ≥ 2 (menu/raccourci, volume ou pause) | F2 |
-| FP1.4 | Écran | 16:9, diagonale 27" (plage 24–32"), entrée HDMI ou DisplayPort | F1 |
-| FP1.5 | Hauteur du dessus du pupitre (jeu debout) | 900–1 000 mm du sol | F1 |
-| FP1.6 | Hauteur du centre de l'écran | 1 350–1 500 mm du sol, à confirmer avec des mannequins 5e–95e centile (FC8.7) | F1 |
+| FP1.4 | Écran | 16:9, diagonale 32" (corps de 728 mm de large au plus), fixation VESA 100 × 100, entrée HDMI ou DisplayPort | F1 |
+| FP1.5 | Hauteur du dessus du pupitre (jeu debout) | 900–1 000 mm du sol à l'arrière ; partie des commandes inclinée de 5 à 7° vers le joueur | F1 |
+| FP1.6 | Hauteur du centre de l'écran | 1 200–1 300 mm du sol : lisible par un enfant de 1,28 m, haut de l'image visible par un adulte de 1,88 m | F1 |
 | FP1.7 | Inclinaison de l'écran | 5–15° vers l'arrière | F2 |
 | FP1.8 | Largeur utile du pupitre | ≥ 700 mm pour deux joueurs côte à côte | F1 |
 | FP1.9 | Profondeur utile du pupitre | 250–350 mm | F1 |
-| FP1.10 | Son | Stéréo, volume réglable depuis le pupitre, niveau suffisant pour un séjour | F2 |
+| FP1.10 | Son | Stéréo, enceintes sous la casquette, au-dessus de l'écran et tournées vers les joueurs ; molette de volume sous l'écran | F2 |
 | FP1.11 | Émulation | Consoles rétro à pleine vitesse ; PS3, Xbox 360 et Switch : liste de jeux de test (à établir) jouable en 1080p ; PS4 : au mieux | F1 |
 | FP1.12 | Latence des commandes du pupitre | Encodeur USB interrogé à 1 000 Hz (≤ 1 ms) | F2 |
 | FP1.13 | Démarrage et extinction | Menu affiché ≤ 60 s après appui ; extinction propre par bouton, sans clavier | F2 |
 | FP1.14 | Jeu assis | Écran lisible depuis un canapé à 2–3 m, pupitre rentré | F2 |
+| FP1.15 | Commandes de la borne | Marche, reset protégé d'un appui accidentel et volume, sous l'écran | F1 |
+| FP1.16 | Bandeau lumineux | À LED, au-dessus de l'écran, face aux joueurs | F2 |
 
 #### FP2 — Se transformer
 
 | ID | Critère | Niveau | Flex. |
 |---|---|---|---|
 | FP2.1 | Discrétion en mode meuble | Aucun écran, bouton, joystick, logo ou LED visible ; façades sans vis apparente | F0 |
-| FP2.2 | Enveloppe en mode meuble | H 900–1 100 mm · L ≤ 800 mm · P ≤ 500 mm (pour comparaison, Swap Arcade : 91 × 74 × 34 cm) | F1 |
+| FP2.2 | Enveloppe en mode meuble | H 900–1 100 mm · L ≤ 850 mm · P ≤ 500 mm (pour comparaison, Swap Arcade : 91 × 74 × 34 cm) | F1 |
 | FP2.3 | Hauteur en mode borne | ≤ 1 850 mm | F1 |
 | FP2.4 | Manœuvre | Par une personne seule, sans outil | F0 |
 | FP2.5 | Durée d'une transformation | ≤ 60 s (ouverture ou fermeture, tiroir compris) | F2 |
@@ -207,6 +210,7 @@ droits des jeux) · contributeurs et documentation.
 | FP5.1 | Capacité de rangement | 4 manettes, 4 Wiimotes avec nunchuks, 2 paires de Joy-Con, câbles | F2 |
 | FP5.2 | Recharge | Recharge USB intégrée, alimentée par l'alimentation générale | F2 |
 | FP5.3 | Accès au rangement | Accessible aussi en mode meuble (amélioration par rapport à Swap Arcade) | F2 |
+| FP5.4 | Étagères | Dans le bas du meuble, pour un mini-PC, une console et des manettes USB, sans rien à vider pour refermer | F1 |
 
 #### FP6 — Déplacer
 
@@ -252,6 +256,7 @@ droits des jeux) · contributeurs et documentation.
 | FC3.5 | Quincaillerie | Références standard, disponibles en grande surface ou en ligne, au moins une alternative chacune | F1 |
 | FC3.6 | Compétences | Bricoleur confirmé ; câblage secteur par une personne compétente | F1 |
 | FC3.7 | Temps de construction | ≤ 4 week-ends hors impression | F3 |
+| FC3.8 | Métal | Aucune pièce en métal à fabriquer : seulement de la quincaillerie du commerce, à visser | F0 |
 
 #### FC4 — Électronique et PC
 
@@ -386,7 +391,7 @@ droits des jeux) · contributeurs et documentation.
 | H1 | Liste des outils de base | À confirmer |
 | H2 | Volume d'impression 220 × 220 × 250 mm | À confirmer |
 | H3 | Une seule personne déplace et transforme la borne | À confirmer |
-| H4 | Écran 16:9 de 27" | À confirmer |
+| H4 | Écran 16:9 de 32" | Confirmé (D30) ; modèle exact à choisir |
 | Q1 | 6 ou 8 boutons par joueur ? | Ouvert |
 | Q2 | Posture principale : debout, assis, les deux ? | Ouvert |
 | Q3 | Roulettes visibles ou escamotables ? | Ouvert |

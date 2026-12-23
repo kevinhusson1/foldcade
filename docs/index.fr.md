@@ -8,6 +8,7 @@ un meuble.
 
 - [Concept](concept.md) — ce que nous construisons et pourquoi
 - [Évolution du projet](evolution.md) — toutes les versions en images, idées écartées comprises
+- [Registre des décisions](decisions.md) — qui a décidé quoi, pourquoi, et ce qui a changé
 - [Cahier des charges](specification.md) — fonctions, niveaux attendus et essais
 - [Schéma cinématique](schematic.md) — le retournement par l'avant, vu de côté (concept suivi)
 - [Maquette numérique](model.md) — vue 3D animée du concept suivi (C2)

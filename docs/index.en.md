@@ -8,6 +8,7 @@ piece of furniture.
 
 - [Concept](concept.md) — what we are building and why
 - [Project evolution](evolution.md) — every version in images, including the ideas set aside
+- [Decision register](decisions.md) — who decided what, why, and what changed
 - [Specification](specification.md) — functions, expected levels and tests
 - [Kinematic schematic](schematic.md) — the forward flip, side view (current concept)
 - [Digital model](model.md) — animated 3D view of the current concept (C2)

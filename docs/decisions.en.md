@@ -1,0 +1,92 @@
+# Decision register
+
+Every decision of the project, in order, with its reason and what became of it. A decision is never
+erased: when it is challenged, its line says so and points to the one that replaces it.
+
+- The **owner** is the person who designs and will build the arcade.
+- The **AI** is the assistant (Claude): it calculates, draws, models and suggests. The owner decides.
+
+The full story of each step is in the [logbook](journal/index.en.md), the images of each version in
+the [project evolution](evolution.en.md).
+
+## Decisions
+
+| No. | Decision | Reason | From | Step | Status |
+|---|---|---|---|---|---|
+| D1 | Floor-standing, movable cabinet, no wall fixing | No holes, the arcade can change rooms | Owner | [0002](journal/0002-scoping.en.md) | In force |
+| D2 | Mini PC or powerful compact PC, no Raspberry Pi | Emulate recent consoles | Owner | [0002](journal/0002-scoping.en.md) | In force |
+| D3 | Emulation up to PS3, Xbox 360, Switch, and PS4 if possible | A versatile arcade | Owner | [0002](journal/0002-scoping.en.md) | In force |
+| D4 | Real Wiimotes and a built-in motion sensor | A plus over the references | Owner | [0002](journal/0002-scoping.en.md) | In force |
+| D5 | Basic tools and 3D printing, no CNC | Buildable by as many people as possible | Owner | [0002](journal/0002-scoping.en.md) | Refined by D39 |
+| D6 | Open budget during the concept phase | Look for the best solution first | Owner | [0002](journal/0002-scoping.en.md) | In force |
+| D7 | Fully open plans | So that others can join the project | Owner | [0002](journal/0002-scoping.en.md) | In force |
+| D8 | Logbook, every iteration visible | Traceability | Owner | [0002](journal/0002-scoping.en.md) | Strengthened by D28, D29 and D37 |
+| D9 | The panel slides out like a drawer, very rigid | Bring the controls to the player | Owner | [0003](journal/0003-specification.en.md) | In force |
+| D10 | A 3D view with the closing animation | See it work before building | Owner | [0003](journal/0003-specification.en.md) | In force |
+| D11 | A printed scale model to handle | Validate the movement by hand | Owner | [0003](journal/0003-specification.en.md) | In force |
+| D12 | Model the opening and closing from the specification | See before choosing | Owner | [0004](journal/0004-digital-model.en.md) | Done |
+| D13 | 3D views in a web page, one folder per iteration | Viewable without software | AI | [0004](journal/0004-digital-model.en.md) | Applied since, never contested |
+| D14 | Concept C1 (the head rises) is set aside | It no longer looks like an arcade during play | Owner | [0005](journal/0005-flip-schematic.en.md) | In force |
+| D15 | The whole arcade flips forward around a central axis | The cabinet stays against the wall | Owner | [0005](journal/0005-flip-schematic.en.md) | In force |
+| D16 | Panel built into the module, on locking rails | Enlarge the play area | Owner | [0005](journal/0005-flip-schematic.en.md) | Extended by D19 |
+| D17 | Lock the upright position | Safety during play | Owner | [0005](journal/0005-flip-schematic.en.md) | In force |
+| D18 | Validate with schematics before any 3D | Decide quickly | Owner | [0005](journal/0005-flip-schematic.en.md) | In force, taken up by D35 |
+| D19 | Shared module: half screen, half panel, full-depth drawer | More deck, better guided drawer | Owner | [0006](journal/0006-split-module.en.md) | In force |
+| D20 | Redo the 3D from the validated schematic | See the result | Owner | [0007](journal/0007-c2-3d-model.en.md) | Done |
+| D21 | The anti-tip foot does not get in the players' way | Comfort and safety | Owner | [0007](journal/0007-c2-3d-model.en.md) | In force |
+| D22 | A model printable on a Bambu Lab A1 | A working scale model | Owner | [0008](journal/0008-printed-scale-model.en.md) | In force |
+| D23 | The AI freely suggests improvements | Move the concept forward | Owner | [0008](journal/0008-printed-scale-model.en.md) | In force |
+| D24 | The doors cover the full cabinet height | The top of the stowed arcade looked ungainly | Owner | [0009](journal/0009-full-height-doors.en.md) | In force |
+| D25 | One-piece doors | No line on the front | Owner | [0009](journal/0009-full-height-doors.en.md) | In force |
+| D26 | A wooden prototype with a simplified mechanism | The hidden mechanism is too complex to make in wood | Owner | [0010](journal/0010-simple-wooden-prototype.en.md) | In force, drawings to redo for 32 inches |
+| D27 | Keep the full mechanism for the final version | It remains the goal | Owner | [0010](journal/0010-simple-wooden-prototype.en.md) | Challenged by D39 |
+| D28 | Every step and every version is kept | Also show what was tried | Owner | [0011](journal/0011-project-evolution.en.md) | In force |
+| D29 | The repository is organised to retrace the evolution | Prepare videos | Owner | [0011](journal/0011-project-evolution.en.md) | In force |
+| D30 | The whole model is designed around a 32-inch screen | A larger picture | Owner | [0012](journal/0012-32-inch-sketches.en.md) | In force, replaces 27 inches |
+| D31 | Speakers and LED marquee above the screen, in a forward hood | Sound and light come from the top of the arcade | Owner | [0012](journal/0012-32-inch-sketches.en.md) | In force, replaces the speakers below the screen |
+| D32 | The screen moves down | Too high for children | Owner | [0012](journal/0012-32-inch-sketches.en.md) | In force |
+| D33 | Power, reset and volume knob below the screen | Within reach, off the panel | Owner | [0012](journal/0012-32-inch-sketches.en.md) | In force |
+| D34 | The control area slopes by 6° | More comfortable wrists | Owner, angle calculated by the AI | [0012](journal/0012-32-inch-sketches.en.md) | In force |
+| D35 | Validate sketches before designing the new version | Make sure of the type of arcade wanted | Owner | [0012](journal/0012-32-inch-sketches.en.md) | Done |
+| D36 | **Sketch C, "Deep marquee"** | The sound stays in the screen area instead of spreading into the room: more immersion | Owner | [0012](journal/0012-32-inch-sketches.en.md) | In force |
+| D37 | A register of all decisions and changes of mind; every 3D view in the repository | Traceability, and showing on video how an AI helped create this cabinet | Owner | [0012](journal/0012-32-inch-sketches.en.md) | In force: this page |
+| D38 | Shelves in the lower cabinet that do not get in the way of closing | Hold a mini PC, a console, USB gamepads | Owner | Next step | To design |
+| D39 | No metal part to make | The owner works with wood, not steel | Owner | Next step | In force |
+
+## Changes of mind
+
+What changed along the way, and why.
+
+| Step | What was planned | What challenged it | What changed |
+|---|---|---|---|
+| 0002 | A wall cabinet that tilts open, like Chappel's reference | The owner wants a movable cabinet on the floor | Wall option set aside (D1) |
+| 0005 | The head of the arcade rises out of the cabinet (C1) | It is no longer recognisable as an arcade | The whole arcade flips (D14, D15) |
+| 0005 | The axis level with the cabinet top | The calculation: the arcade does not fit upside down | Axis 45 mm lower |
+| 0006 | A short panel in front of the screen | Too little room to play | Full-depth drawer (D19) |
+| 0008 | A cable and pulley to move the floor plate out, **suggested by the AI** in 0007 | The calculation: it would need a 458 mm pulley. The idea was wrong | A lever hidden in the side |
+| 0009 | Doors below a 9 cm band | The top of the closed cabinet looked ungainly | Full-height doors (D24, D25) |
+| 0010 | Build the final mechanism straight away | Too complex to make in wood | A simplified prototype first (D26) |
+| 0011 | Replace the files at each version | Step 0008 was about to become impossible to find | One tag per step (D28) |
+| 0012 | 27-inch screen, centre at 138 cm, speakers below | Screen too high for children, sound badly placed | 32 inches, centre at 127 cm, hood (D30 to D32) |
+| 0012 | Width limited to 80 cm | A 32-inch screen is already 71 to 73 cm wide | Limit raised to 85 cm |
+| 0012 | Sketch B, **advised by the AI** for children | The owner prefers enveloping sound, held under the hood | Sketch C (D36) |
+| 0012 | Keep the final mechanism as it is (D27) | No steel part can be made | Final mechanism to rethink with wood, 3D printing and off-the-shelf hardware (D39) |
+
+## What the AI suggested
+
+| Step | Suggestion | Owner's answer |
+|---|---|---|
+| 0004 | Concept C1, the rising head | Set aside |
+| 0005 | Three families of mechanisms as schematics | Forward flip chosen |
+| 0007 | Floor plate hidden under the panel | Kept; the cable that pulled it was dropped |
+| 0008 | Hidden lever, lock driven by the panel, push-button latch, orange colour code | Kept: "overall perfect", except the doors |
+| 0009 | Front A, one piece, or B, with a matching band | A chosen |
+| 0010 | Single-board sides, M12 screw axle, blocks and pins | Drawings done, not built yet |
+| 0012 | Three outlines: A Classic, B Family, C Deep marquee | C chosen |
+| 0012 | Two USB ports below the screen, reset to be held for 3 seconds | Pending |
+
+## Open questions
+
+- LED marquee: a fixed light-up logo, or an animated display?
+- 6 or 8 buttons per player?
+- Which exact 32-inch screen model?

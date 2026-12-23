@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | **Document** | FoldCade functional specification |
-| **Version** | 0.1 (draft) |
-| **Date** | 2026-11-24 |
+| **Version** | 0.2 (draft) |
+| **Date** | 2026-12-23 |
 | **Status** | To be validated by the project owner |
 | **Sources** | [Concept](concept.md) · [Logbook 0001](journal/0001-reference-analysis.md) · [Logbook 0002](journal/0002-scoping.md) · [Safety](safety.md) · [Legal](legal.md) |
 
@@ -19,6 +19,7 @@
 
 | Version | Date | Change | Logbook |
 |---|---|---|---|
+| 0.2 | 2026-12-23 | 32-inch screen, lower; marquee hood with speakers and LED strip; sloped controls; shelves; no metal part to make | [0012](journal/0012-32-inch-sketches.md) |
 | 0.1 | 2026-11-24 | First complete version: functional analysis, drawer control panel, animated 3D model, printed scale model | [0003](journal/0003-specification.md) |
 
 ## 1. Project overview
@@ -146,24 +147,26 @@ FP = primary function (why the product exists); FC = constraint function (an imp
 | FP1.1 | Simultaneous players at the panel | 2 | F0 |
 | FP1.2 | Controls per player | 1 8-way joystick, 6 to 8 action buttons (count set by the study), start, coin/select | F1 |
 | FP1.3 | Shared function buttons | ≥ 2 (menu/hotkey, volume or pause) | F2 |
-| FP1.4 | Screen | 16:9, 27" diagonal (24–32" range), HDMI or DisplayPort input | F1 |
-| FP1.5 | Control panel top height (standing play) | 900–1,000 mm from the floor | F1 |
-| FP1.6 | Screen centre height | 1,350–1,500 mm from the floor, to be confirmed with 5th–95th percentile manikins (FC8.7) | F1 |
+| FP1.4 | Screen | 16:9, 32" diagonal (body no wider than 728 mm), 100 × 100 VESA mount, HDMI or DisplayPort input | F1 |
+| FP1.5 | Control panel top height (standing play) | 900–1,000 mm from the floor at the back; control area sloped 5 to 7° towards the player | F1 |
+| FP1.6 | Screen centre height | 1,200–1,300 mm from the floor: readable by a 1.28 m child, top of the picture visible to a 1.88 m adult | F1 |
 | FP1.7 | Screen tilt | 5–15° backwards | F2 |
 | FP1.8 | Usable panel width | ≥ 700 mm for two players side by side | F1 |
 | FP1.9 | Usable panel depth | 250–350 mm | F1 |
-| FP1.10 | Sound | Stereo, volume adjustable from the panel, loud enough for a living room | F2 |
+| FP1.10 | Sound | Stereo, speakers under the marquee, above the screen and facing the players; volume knob below the screen | F2 |
 | FP1.11 | Emulation | Retro consoles at full speed; PS3, Xbox 360 and Switch: test game list (to be drawn up) playable at 1080p; PS4: best effort | F1 |
 | FP1.12 | Panel input latency | USB encoder polled at 1,000 Hz (≤ 1 ms) | F2 |
 | FP1.13 | Start-up and shutdown | Menu shown ≤ 60 s after pressing; clean shutdown by button, no keyboard | F2 |
 | FP1.14 | Seated play | Screen readable from a sofa 2–3 m away, panel pushed in | F2 |
+| FP1.15 | Arcade controls | Power, reset protected against accidental presses, and volume, below the screen | F1 |
+| FP1.16 | Light-up marquee | LED, above the screen, facing the players | F2 |
 
 #### FP2 — Transform
 
 | ID | Criterion | Level | Flex. |
 |---|---|---|---|
 | FP2.1 | Concealment in cabinet mode | No screen, button, joystick, logo or LED visible; fronts with no visible screws | F0 |
-| FP2.2 | Envelope in cabinet mode | H 900–1,100 mm · W ≤ 800 mm · D ≤ 500 mm (for comparison, Swap Arcade: 91 × 74 × 34 cm) | F1 |
+| FP2.2 | Envelope in cabinet mode | H 900–1,100 mm · W ≤ 850 mm · D ≤ 500 mm (for comparison, Swap Arcade: 91 × 74 × 34 cm) | F1 |
 | FP2.3 | Height in arcade mode | ≤ 1,850 mm | F1 |
 | FP2.4 | Operation | By one person, without tools | F0 |
 | FP2.5 | Transformation time | ≤ 60 s (opening or closing, drawer included) | F2 |
@@ -208,6 +211,7 @@ FP = primary function (why the product exists); FC = constraint function (an imp
 | FP5.1 | Storage capacity | 4 gamepads, 4 Wiimotes with nunchuks, 2 pairs of Joy-Cons, cables | F2 |
 | FP5.2 | Charging | Built-in USB charging, fed by the main power supply | F2 |
 | FP5.3 | Storage access | Also accessible in cabinet mode (an improvement over Swap Arcade) | F2 |
+| FP5.4 | Shelves | In the lower cabinet, for a mini PC, a console and USB gamepads, with nothing to empty before closing | F1 |
 
 #### FP6 — Move
 
@@ -253,6 +257,7 @@ FP = primary function (why the product exists); FC = constraint function (an imp
 | FC3.5 | Hardware | Standard parts, available in DIY stores or online, at least one alternative each | F1 |
 | FC3.6 | Skills | Experienced DIYer; mains wiring by a competent person | F1 |
 | FC3.7 | Build time | ≤ 4 weekends excluding printing | F3 |
+| FC3.8 | Metal | No metal part to make: only off-the-shelf hardware, screwed on | F0 |
 
 #### FC4 — Electronics and PC
 
@@ -387,7 +392,7 @@ FP = primary function (why the product exists); FC = constraint function (an imp
 | H1 | List of basic tools | To confirm |
 | H2 | 220 × 220 × 250 mm print volume | To confirm |
 | H3 | One person moves and transforms the cabinet | To confirm |
-| H4 | 27" 16:9 screen | To confirm |
+| H4 | 32" 16:9 screen | Confirmed (D30); exact model to choose |
 | Q1 | 6 or 8 buttons per player? | Open |
 | Q2 | Main stance: standing, seated, both? | Open |
 | Q3 | Visible or retractable casters? | Open |

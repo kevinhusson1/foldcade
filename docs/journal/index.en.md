@@ -19,6 +19,7 @@ project's memory and the entry point for anyone who wants to join.
 | [0009](0009-full-height-doors.md) | 2026-12-23 | Full-height doors | v0.0 | One-piece doors folding 270° against the sides; matching band set aside |
 | [0010](0010-simple-wooden-prototype.md) | 2026-12-23 | Wooden prototype with a simplified mechanism | v0.0 | Single-board sides, M12 screw axle, blocks and pins; dimensioned drawings, 3 sheets; final version kept |
 | [0011](0011-project-evolution.md) | 2026-12-23 | Retracing the project's evolution | v0.0 | Evolution page in images, one tag per step, ideas set aside are kept |
+| [0012](0012-32-inch-sketches.md) | 2026-12-23 | Sketches of the 32-inch arcade | v0.0 | Three outlines compared; C chosen: deep marquee, sound and LEDs above the screen; decision register |
 
 ## Rules
 
@@ -41,6 +42,8 @@ project's memory and the entry point for anyone who wants to join.
    record; the logbook is its readable summary.
 8. **One Git tag per entry**, `iter-NNNN`, set on its commit and never moved. Each new
    entry also adds its line to the [Project evolution](../evolution.md) page.
+9. **Every decision has its line** in the [decision register](../decisions.md), with its number,
+   origin and status. A challenged decision keeps its line and points to the one that replaces it.
 
 ## Entry template
 

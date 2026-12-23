@@ -27,6 +27,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Prototype simplifié en bois à l'échelle 1, itération 0010 (`hardware/cad/wood-prototype/`, `hardware/cutting-plans/wood-prototype/`, `hardware/3d-prints/wood-prototype/`, `docs/viewer/iter-0010/`, `docs/wood-prototype`) : côtés en une planche, axe en vis M12, cales de butée, broches à la main, plaque tirée au pied ; plans PDF cotés, listes de débit et de quincaillerie, vue 3D avec montage, 20 vérifications ; entrée de journal 0010. Pas encore construit.
 - Project evolution page (`docs/evolution`): every version side by side, ideas set aside, what to film; one Git tag per step (`iter-0001` to `iter-0011`), logbook rules completed, animation on the front page; logbook entry 0011.
 - Page d'évolution du projet (`docs/evolution`) : toutes les versions côte à côte, idées écartées, ce qu'il faut filmer ; une étiquette Git par étape (`iter-0001` à `iter-0011`), règles du journal complétées, animation en page d'accueil ; entrée de journal 0011.
+- Sketches of the 32-inch arcade, iteration 0012 (`docs/viewer/iter-0012/`): three outlines compared, C chosen (deep marquee with speakers and LEDs above a lower screen); decision register (`docs/decisions`); specification v0.2; logbook entry 0012.
+- Croquis de la borne 32 pouces, itération 0012 (`docs/viewer/iter-0012/`) : trois silhouettes comparées, C retenue (grande casquette, enceintes et LED au-dessus d'un écran plus bas) ; registre des décisions (`docs/decisions`) ; cahier des charges v0.2 ; entrée de journal 0012.
 
 ### Changed / Modifié
 - Concept: Swap Arcade public specs, decisions D1–D8, requirements R1–R14 (floor-standing movable cabinet, powerful PC, motion controls, basic tools + 3D printing).

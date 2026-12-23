@@ -26,6 +26,7 @@ plugins:
           nav_translations:
             Home: Accueil
             Project evolution: Évolution du projet
+            Decision register: Registre des décisions
             Concept: Concept
             Safety: Sécurité
             Roadmap: Feuille de route
@@ -42,6 +43,7 @@ plugins:
 nav:
   - Home: index.md
   - Project evolution: evolution.md
+  - Decision register: decisions.md
   - Concept: concept.md
   - Specification: specification.md
   - Kinematic schematic: schematic.md
@@ -63,6 +65,7 @@ nav:
       - journal/0009-full-height-doors.md
       - journal/0010-simple-wooden-prototype.md
       - journal/0011-project-evolution.md
+      - journal/0012-32-inch-sketches.md
   - Design study: study-hybrid-concept.md
   - Legal: legal.md
   - Build guide: build-guide/index.md

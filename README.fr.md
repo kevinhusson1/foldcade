@@ -59,6 +59,7 @@ ouverts, nomenclature honnête et guide de montage accessible à tous.
 | Dossier | Contenu |
 |---|---|
 | [`docs/evolution.fr.md`](docs/evolution.fr.md) | **À lire en premier** : toutes les versions, côte à côte |
+| [`docs/decisions.fr.md`](docs/decisions.fr.md) | Toutes les décisions, qui les a prises, et les remises en question |
 | [`docs/journal/`](docs/journal/index.fr.md) | Journal de bord : le récit et les décisions, étape par étape |
 | [`docs/viewer/`](docs/viewer/) | Vues 3D, images et animations de chaque itération |
 | [`docs/`](docs/index.fr.md) | Site de documentation (MkDocs, FR + EN) |

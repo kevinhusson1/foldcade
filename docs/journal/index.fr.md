@@ -20,6 +20,7 @@ qui veut nous rejoindre.
 | [0009](0009-full-height-doors.md) | 2026-12-23 | Portes sur toute la hauteur | v0.0 | Portes d'une seule pièce, rabattues à 270° contre les côtés ; bandeau assorti écarté |
 | [0010](0010-simple-wooden-prototype.md) | 2026-12-23 | Prototype en bois à mécanisme simplifié | v0.0 | Côtés en une planche, axe en vis M12, cales et broches ; plans cotés, 3 panneaux ; version finale conservée |
 | [0011](0011-project-evolution.md) | 2026-12-23 | Retracer l'évolution du projet | v0.0 | Page d'évolution en images, une étiquette par étape, idées écartées conservées |
+| [0012](0012-32-inch-sketches.md) | 2026-12-23 | Croquis de la borne 32 pouces | v0.0 | Trois silhouettes comparées ; C retenue : grande casquette, son et LED au-dessus de l'écran ; registre des décisions |
 
 ## Règles
 
@@ -43,6 +44,9 @@ qui veut nous rejoindre.
    trace complète ; le journal en est le résumé lisible.
 8. **Une étiquette Git par entrée**, `iter-NNNN`, posée sur son commit et jamais déplacée.
    Chaque nouvelle entrée ajoute aussi sa ligne à la page [Évolution du projet](../evolution.md).
+9. **Chaque décision a sa ligne** dans le [registre des décisions](../decisions.md), avec son
+   numéro, son origine et son état. Une décision remise en question garde sa ligne et renvoie
+   vers celle qui la remplace.
 
 ## Modèle d'entrée
 

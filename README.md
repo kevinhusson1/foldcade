@@ -58,6 +58,7 @@ bill of materials and a build guide anyone can follow.
 | Path | Content |
 |---|---|
 | [`docs/evolution.en.md`](docs/evolution.en.md) | **Start here**: every version, side by side |
+| [`docs/decisions.en.md`](docs/decisions.en.md) | Every decision, who made it, and the changes of mind |
 | [`docs/journal/`](docs/journal/index.en.md) | Logbook: the story and decisions, step by step |
 | [`docs/viewer/`](docs/viewer/) | 3D views, images and animations of each iteration |
 | [`docs/`](docs/index.en.md) | Documentation site (MkDocs, EN + FR) |

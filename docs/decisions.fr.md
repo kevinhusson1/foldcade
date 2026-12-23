@@ -1,0 +1,93 @@
+# Registre des décisions
+
+Toutes les décisions du projet, dans l'ordre, avec leur raison et ce qu'elles sont devenues. Une
+décision n'est jamais effacée : quand elle est remise en question, sa ligne le dit et renvoie vers
+celle qui la remplace.
+
+- Le **porteur** est la personne qui conçoit et construira la borne.
+- L'**IA** est l'assistant (Claude) : il calcule, dessine, modélise et propose. Le porteur tranche.
+
+Le récit complet de chaque étape est dans le [journal de bord](journal/index.fr.md), les images de
+chaque version dans l'[évolution du projet](evolution.fr.md).
+
+## Décisions
+
+| N° | Décision | Raison | Origine | Étape | État |
+|---|---|---|---|---|---|
+| D1 | Meuble posé au sol et déplaçable, sans fixation murale | Pas de trous, la borne change de pièce | Porteur | [0002](journal/0002-scoping.fr.md) | En vigueur |
+| D2 | Mini-PC ou PC compact puissant, pas de Raspberry Pi | Émuler les consoles récentes | Porteur | [0002](journal/0002-scoping.fr.md) | En vigueur |
+| D3 | Émulation jusqu'à PS3, Xbox 360, Switch, et PS4 si possible | Une borne polyvalente | Porteur | [0002](journal/0002-scoping.fr.md) | En vigueur |
+| D4 | Vraies Wiimotes et capteur de mouvement intégré | Un plus par rapport aux références | Porteur | [0002](journal/0002-scoping.fr.md) | En vigueur |
+| D5 | Outils de base et impression 3D, pas de CNC | Constructible par le plus grand nombre | Porteur | [0002](journal/0002-scoping.fr.md) | Précisée par D39 |
+| D6 | Budget libre pendant la phase concept | Chercher d'abord la meilleure solution | Porteur | [0002](journal/0002-scoping.fr.md) | En vigueur |
+| D7 | Plans entièrement libres | Que d'autres puissent rejoindre le projet | Porteur | [0002](journal/0002-scoping.fr.md) | En vigueur |
+| D8 | Journal de bord, toutes les itérations visibles | Traçabilité | Porteur | [0002](journal/0002-scoping.fr.md) | Renforcée par D28, D29 et D37 |
+| D9 | Le pupitre sort comme un tiroir, très rigide | Amener les commandes au joueur | Porteur | [0003](journal/0003-specification.fr.md) | En vigueur |
+| D10 | Une vue 3D avec l'animation de fermeture | Voir le fonctionnement avant de construire | Porteur | [0003](journal/0003-specification.fr.md) | En vigueur |
+| D11 | Une maquette imprimée à manipuler | Valider le mouvement à la main | Porteur | [0003](journal/0003-specification.fr.md) | En vigueur |
+| D12 | Modéliser l'ouverture et la fermeture à partir du cahier des charges | Voir avant de choisir | Porteur | [0004](journal/0004-digital-model.fr.md) | Réalisée |
+| D13 | Vues 3D dans une page web, un dossier par itération | Consultables sans logiciel | IA | [0004](journal/0004-digital-model.fr.md) | Appliquée depuis, jamais contestée |
+| D14 | Le concept C1 (la tête monte) est écarté | On perd l'aspect borne pendant le jeu | Porteur | [0005](journal/0005-flip-schematic.fr.md) | En vigueur |
+| D15 | La borne entière se retourne par l'avant, autour d'un axe central | Le meuble reste contre le mur | Porteur | [0005](journal/0005-flip-schematic.fr.md) | En vigueur |
+| D16 | Pupitre intégré au module, sur rails avec blocage | Agrandir la zone de jeu | Porteur | [0005](journal/0005-flip-schematic.fr.md) | Agrandi par D19 |
+| D17 | Bloquer la position haute | Sécurité pendant la partie | Porteur | [0005](journal/0005-flip-schematic.fr.md) | En vigueur |
+| D18 | Valider par des schémas avant toute 3D | Trancher vite | Porteur | [0005](journal/0005-flip-schematic.fr.md) | En vigueur, reprise par D35 |
+| D19 | Module partagé : moitié écran, moitié pupitre, tiroir sur toute la profondeur | Plus de plateau, tiroir mieux guidé | Porteur | [0006](journal/0006-split-module.fr.md) | En vigueur |
+| D20 | Refaire la 3D à partir du schéma validé | Se rendre compte du résultat | Porteur | [0007](journal/0007-c2-3d-model.fr.md) | Réalisée |
+| D21 | Le pied anti-basculement ne gêne pas les joueurs | Confort et sécurité | Porteur | [0007](journal/0007-c2-3d-model.fr.md) | En vigueur |
+| D22 | Un modèle imprimable sur Bambu Lab A1 | Une maquette de fonctionnement | Porteur | [0008](journal/0008-printed-scale-model.fr.md) | En vigueur |
+| D23 | L'IA propose librement des améliorations | Faire avancer le concept | Porteur | [0008](journal/0008-printed-scale-model.fr.md) | En vigueur |
+| D24 | Les portes font toute la hauteur du meuble | Le haut de la borne rangée était disgracieux | Porteur | [0009](journal/0009-full-height-doors.fr.md) | En vigueur |
+| D25 | Portes d'une seule pièce | Aucun trait sur la façade | Porteur | [0009](journal/0009-full-height-doors.fr.md) | En vigueur |
+| D26 | Un prototype en bois au mécanisme simplifié | Le mécanisme caché est trop complexe en menuiserie | Porteur | [0010](journal/0010-simple-wooden-prototype.fr.md) | En vigueur, plans à refaire en 32 pouces |
+| D27 | Conserver le mécanisme complet pour la version finale | Il reste l'objectif | Porteur | [0010](journal/0010-simple-wooden-prototype.fr.md) | Remise en question par D39 |
+| D28 | Chaque étape et chaque version est conservée | Montrer aussi ce qui a été essayé | Porteur | [0011](journal/0011-project-evolution.fr.md) | En vigueur |
+| D29 | Le dépôt est organisé pour retracer l'évolution | Préparer des vidéos | Porteur | [0011](journal/0011-project-evolution.fr.md) | En vigueur |
+| D30 | Tout le modèle est calculé pour un écran de 32 pouces | Une image plus grande | Porteur | [0012](journal/0012-32-inch-sketches.fr.md) | En vigueur, remplace le 27 pouces |
+| D31 | Enceintes et bandeau LED au-dessus de l'écran, dans une casquette avancée | Le son et la lumière viennent du haut de la borne | Porteur | [0012](journal/0012-32-inch-sketches.fr.md) | En vigueur, remplace les enceintes sous l'écran |
+| D32 | L'écran descend | Trop haut pour les enfants | Porteur | [0012](journal/0012-32-inch-sketches.fr.md) | En vigueur |
+| D33 | Marche, reset et molette de volume sous l'écran | À portée de main, hors du pupitre | Porteur | [0012](journal/0012-32-inch-sketches.fr.md) | En vigueur |
+| D34 | La partie des commandes est inclinée de 6° | Poignets plus confortables | Porteur, angle calculé par l'IA | [0012](journal/0012-32-inch-sketches.fr.md) | En vigueur |
+| D35 | Valider des croquis avant de concevoir la nouvelle version | S'assurer du type de borne voulu | Porteur | [0012](journal/0012-32-inch-sketches.fr.md) | Réalisée |
+| D36 | **Croquis C, « Grande casquette »** | Le son reste dans la zone de l'écran au lieu de partir dans la pièce : plus d'immersion | Porteur | [0012](journal/0012-32-inch-sketches.fr.md) | En vigueur |
+| D37 | Un registre de toutes les décisions et remises en question ; toutes les vues 3D dans le dépôt | Traçabilité, et montrer en vidéo comment une IA a aidé à créer ce meuble | Porteur | [0012](journal/0012-32-inch-sketches.fr.md) | En vigueur : cette page |
+| D38 | Des étagères dans le bas du meuble, qui ne gênent pas la fermeture | Y mettre un mini-PC, une console, des manettes USB | Porteur | Étape suivante | À concevoir |
+| D39 | Aucune pièce en métal à fabriquer | Le porteur travaille le bois, pas l'acier | Porteur | Étape suivante | En vigueur |
+
+## Remises en question
+
+Ce qui a changé en route, et ce qui a fait changer d'avis.
+
+| Étape | Ce qui était prévu | Ce qui l'a remis en cause | Ce qui a changé |
+|---|---|---|---|
+| 0002 | Un meuble mural qui s'ouvre en basculant, comme la référence de Chappel | Le porteur veut un meuble au sol, déplaçable | Option murale écartée (D1) |
+| 0005 | La tête de la borne monte hors du meuble (C1) | On ne reconnaît plus une borne d'arcade | La borne entière se retourne (D14, D15) |
+| 0005 | L'axe au ras du dessus du meuble | Le calcul : la borne ne tient pas tête en bas | Axe 45 mm plus bas |
+| 0006 | Un pupitre court devant l'écran | Trop peu de place pour jouer | Tiroir sur toute la profondeur (D19) |
+| 0008 | Un câble et une poulie pour sortir la plaque au sol, **proposés par l'IA** en 0007 | Le calcul : il faudrait une poulie de 458 mm. L'idée était fausse | Un levier caché dans le côté |
+| 0009 | Des portes sous une bande de 9 cm | Le haut du meuble fermé était disgracieux | Portes toute hauteur (D24, D25) |
+| 0010 | Construire directement le mécanisme final | Trop complexe en menuiserie | Un prototype simplifié d'abord (D26) |
+| 0011 | Remplacer les fichiers à chaque version | L'étape 0008 allait devenir introuvable | Une étiquette par étape (D28) |
+| 0012 | Écran de 27 pouces, centre à 138 cm, enceintes dessous | Écran trop haut pour les enfants, son mal placé | 32 pouces, centre à 127 cm, casquette (D30 à D32) |
+| 0012 | Largeur limitée à 80 cm | Un écran de 32 pouces mesure déjà 71 à 73 cm | Limite portée à 85 cm |
+| 0012 | Croquis B, **conseillé par l'IA** pour les enfants | Le porteur préfère un son enveloppant, tenu sous la casquette | Croquis C (D36) |
+| 0012 | Garder le mécanisme final tel quel (D27) | Aucune pièce en acier ne peut être fabriquée | Mécanisme final à repenser en bois, impression 3D et quincaillerie du commerce (D39) |
+
+## Ce que l'IA a proposé
+
+| Étape | Proposition | Réponse du porteur |
+|---|---|---|
+| 0004 | Concept C1, la tête qui monte | Écartée |
+| 0005 | Trois familles de mécanismes en schéma | Retournement par l'avant retenu |
+| 0007 | Plaque au sol cachée sous le pupitre | Retenue ; le câble qui la tirait a été abandonné |
+| 0008 | Levier caché, verrou par le pupitre, loquet à bouton, code couleur orange | Retenus : « globalement parfait », sauf les portes |
+| 0009 | Façade A, d'une pièce, ou B, à bandeau assorti | A retenue |
+| 0010 | Côtés en une planche, axe en vis M12, cales et broches | Plans faits, pas encore construits |
+| 0012 | Trois silhouettes : A Classique, B Famille, C Grande casquette | C retenue |
+| 0012 | Deux prises USB sous l'écran, reset à tenir 3 secondes | En attente |
+
+## Questions ouvertes
+
+- Bandeau LED : un logo lumineux fixe, ou un affichage animé ?
+- 6 ou 8 boutons par joueur ?
+- Quel modèle exact d'écran de 32 pouces ?

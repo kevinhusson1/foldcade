@@ -6,6 +6,10 @@ panel. It prints in PLA on a Bambu Lab A1, with no supports and no AMS.
 This is the intended **final** version, with its complete mechanism. For a first wooden build that
 is easier to make, see the [simplified prototype](wood-prototype.md).
 
+!!! danger "27-inch version, do not build"
+    The arcade is moving to a 32-inch screen ([step 0012](journal/0012-32-inch-sketches.md)). The model will be redone to these
+    dimensions; this page still describes the previous version.
+
 !!! warning "Checked by calculation, not printed yet"
     All 23 checks pass and Bambu Studio slices every plate without a warning, but no model
     has been made yet. Print **plate 0** first (50 min, 21 g): it lets you tune the fits on

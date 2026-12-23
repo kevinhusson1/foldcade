@@ -4,6 +4,10 @@ Une version à l'échelle 1, avec un mécanisme volontairement simple, pour vér
 retournement avant de construire la version finale. Des planches droites, des vis, et trois
 petites pièces imprimées.
 
+!!! danger "Version 27 pouces, à ne pas construire"
+    La borne passe à un écran de 32 pouces ([étape 0012](journal/0012-32-inch-sketches.md)). Le prototype sera refait à ces
+    cotes ; cette page décrit encore la version précédente.
+
 !!! warning "Vérifié par calcul, pas encore construit"
     Les vérifications passent sur le modèle, mais aucun exemplaire n'existe encore.
     **Rien ne retient le module pendant le retournement** : essayez d'abord à vide, à deux, sans

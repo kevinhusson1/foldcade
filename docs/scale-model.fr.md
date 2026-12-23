@@ -6,6 +6,10 @@ sol et son pupitre. Elle s'imprime en PLA sur une Bambu Lab A1, sans support et 
 C'est la version **finale** visée, avec tout son mécanisme. Pour un premier exemplaire en bois
 plus facile à fabriquer, voir le [prototype simplifié](wood-prototype.md).
 
+!!! danger "Version 27 pouces, à ne pas construire"
+    La borne passe à un écran de 32 pouces ([étape 0012](journal/0012-32-inch-sketches.md)). La maquette sera refaite à ces
+    cotes ; cette page décrit encore la version précédente.
+
 !!! warning "Vérifiée par calcul, pas encore imprimée"
     Les 23 vérifications passent et Bambu Studio tranche tous les plateaux sans alerte, mais
     aucune maquette n'a encore été fabriquée. Imprimez d'abord le **plateau 0** (50 min,
