@@ -4,23 +4,24 @@ Une maquette qui fonctionne vraiment : elle se retourne, se verrouille, sort sa 
 sol et son pupitre. Elle s'imprime en PLA sur une Bambu Lab A1, sans support et sans AMS.
 
 !!! warning "Vérifiée par calcul, pas encore imprimée"
-    Les 21 vérifications passent et Bambu Studio tranche tous les plateaux sans alerte, mais
-    aucune maquette n'a encore été fabriquée. Imprimez d'abord le **plateau 0** (49 min,
-    21 g) : il sert à régler les jeux sur votre machine avant les 18 heures suivantes.
+    Les 23 vérifications passent et Bambu Studio tranche tous les plateaux sans alerte, mais
+    aucune maquette n'a encore été fabriquée. Imprimez d'abord le **plateau 0** (50 min,
+    21 g) : il sert à régler les jeux sur votre machine avant les 19 heures suivantes.
 
-![La maquette se retourne, puis sort son pupitre](viewer/iter-0008/renders/sequence.gif)
+![La maquette se retourne, puis sort son pupitre](viewer/iter-0009/renders/sequence.gif)
 
-<iframe src="../../viewer/iter-0008/index.html?lang=fr" title="Maquette imprimable FoldCade, itération 0008" loading="lazy" style="width:100%; height:780px; border:1px solid rgba(0,0,0,.15); border-radius:6px"></iframe>
+<iframe src="../../viewer/iter-0009/index.html?lang=fr" title="Maquette imprimable FoldCade, itération 0009" loading="lazy" style="width:100%; height:780px; border:1px solid rgba(0,0,0,.15); border-radius:6px"></iframe>
 
-[Ouvrir la vue 3D en plein écran](viewer/iter-0008/index.html){ target="_blank" } : le mode
+[Ouvrir la vue 3D en plein écran](viewer/iter-0009/index.html){ target="_blank" } : le mode
 **Fonctionnement** joue la séquence, le mode **Montage** montre les 12 étapes ci-dessous.
 
 | | |
 |---|---|
 | Taille fermée | 190 × 155,6 × 100 mm (réel : 950 × 778 × 500 mm) |
 | Hauteur en borne | 343 mm (réel : 1 717 mm) |
-| Impression | 9 plateaux, 18,5 h, 704 g de PLA, plus l'éprouvette |
-| Pièces | 43 pièces imprimées, 4 axes en filament |
+| Portes | Toute la hauteur, ouverture à 270° contre les côtés |
+| Impression | 9 plateaux, 18,7 h, 713 g de PLA, plus l'éprouvette |
+| Pièces | 47 pièces imprimées, 4 axes en filament |
 
 ## Fichiers
 
@@ -35,9 +36,9 @@ Dans le dépôt, dossier `hardware/3d-prints/scale-model-1-5/` :
 
 ## Ce qu'il faut
 
-- Trois PLA : **bois** (beige ou brun clair, mat) 432 g, **anthracite** 248 g, **orange** 23 g.
+- Trois PLA : **bois** (beige ou brun clair, mat) 442 g, **anthracite** 248 g, **orange** 23 g.
   Évitez le PLA chargé en bois avec une buse de 0,4 mm : il la bouche facilement.
-- 3 cm de filament de 1,75 mm pour les quatre axes de porte.
+- 4 cm de filament de 1,75 mm pour les quatre axes de porte.
 - De la colle cyanoacrylate en gel, une pince coupante, une lime fine.
 - Du lest : par exemple trois pièces de 5 centimes par case du socle, soit 12 g par case.
 
@@ -48,11 +49,11 @@ support. Chaque plateau n'utilise qu'un filament. Les pièces du mécanisme ont 
 
 | Plateau | Filament | Durée | Masse |
 |---|---|---|---|
-| **0 Éprouvette, à imprimer d'abord** | au choix | 0 h 49 | 21 g |
+| **0 Éprouvette, à imprimer d'abord** | au choix | 0 h 50 | 21 g |
 | 1 Flancs et paumelles | bois | 2 h 20 | 91 g |
 | 2 Parements | bois | 1 h 12 | 63 g |
 | 3 Dos et commandes du joueur 2 | bois | 1 h 29 | 62 g |
-| 4 Portes et partie bois du pupitre | bois | 1 h 43 | 77 g |
+| 4 Portes et partie bois du pupitre | bois | 1 h 54 | 86 g |
 | 5 Plateau et dos du module | bois | 1 h 44 | 80 g |
 | 6 Socle et couvercle | bois | 1 h 22 | 59 g |
 | 7 Corps de la borne | anthracite | 4 h 58 | 164 g |
@@ -78,7 +79,7 @@ changez `fit` (serré) ou `slide` (glissant) dans `params.json` et relancez `bui
 Tout ce qui est orange fait partie du mécanisme. Les parements, le dos du module et les
 dessus du pupitre se clipsent sans colle, pour pouvoir tout rouvrir.
 
-![Le mécanisme, parement retiré](viewer/iter-0008/renders/mecanisme.jpg)
+![Le mécanisme, parement retiré](viewer/iter-0009/renders/mecanisme.jpg)
 
 1. **Socle.** Collez les quatre patins. Lestez les deux rangées arrière. Laissez **vide la
    case centrale avant** : les crans de porte doivent pouvoir y fléchir. Collez le couvercle.
@@ -96,18 +97,21 @@ dessus du pupitre se clipsent sans colle, pour pouvoir tout rouvrir.
 8. **Loquet et crans.** À droite, le loquet et le cran arrière ; à gauche, le cran avant. Le
    pied de chaque lame entre en forçant un peu : c'est ce qui la met en tension.
 9. **Paumelles et parements.** Glissez les paumelles, clipsez les parements.
-10. **Portes.** Coupez quatre axes de 7 mm dans le filament et enfilez-les.
+10. **Portes.** Collez au dos de chaque porte son taquet, en bas, et son couvre-joint, en haut.
+    Coupez quatre axes dans le filament, deux de 10 mm pour le haut et deux de 6 mm pour le
+    bas, puis enfilez-les par le haut, portes en place.
 11. **Pupitre.** Collez le liseré. Glissez les deux peignes de boutons sous le dessus, puis
     clipsez les deux dessus sur le caisson.
 12. **Pupitre dans la borne.** Borne droite, poussez le pupitre par l'avant jusqu'au clic.
 
 ## Utiliser
 
-**Ouvrir** : ouvrez les portes, tirez le fronton vers vous puis vers le haut jusqu'au clic,
-refermez les portes, tirez le pupitre.
+**Ouvrir** : ouvrez les portes et rabattez-les contre les côtés, tirez le fronton vers vous
+puis vers le haut jusqu'au clic, tirez le pupitre. Les portes restent ouvertes pendant le jeu :
+le pupitre passe là où elles se ferment.
 
-**Ranger** : rentrez le pupitre, ouvrez les portes, poussez le bouton orange derrière la
-porte droite et tirez le fronton en même temps. Accompagnez le module jusqu'en bas.
+**Ranger** : rentrez le pupitre, poussez le bouton orange sur le bord du côté droit et tirez
+le fronton en même temps. Accompagnez le module jusqu'en bas, puis refermez les portes.
 
 Essayez de tirer le fronton avec le pupitre sorti : rien ne bouge. Essayez de sortir le
 pupitre pendant le retournement : il est bloqué. En tirant fort sur le pupitre borne droite,

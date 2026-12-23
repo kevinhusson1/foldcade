@@ -17,6 +17,7 @@ qui veut nous rejoindre.
 | [0006](0006-split-module.md) | 2026-11-24 | Module moitié écran, moitié pupitre | v0.0 | Tiroir sur toute la profondeur, 445 mm de plateau devant l'écran, axe sur tourillons dans les flancs |
 | [0007](0007-c2-3d-model.md) | 2026-11-24 | Maquette 3D du concept C2 et plaque anti-basculement | v0.0 | Aspect borne retrouvé ; plaque au sol sous le pupitre, sortie par le retournement |
 | [0008](0008-printed-scale-model.md) | 2026-12-23 | Maquette fonctionnelle imprimable au 1:5 | v0.0 | 43 pièces pour Bambu Lab A1, vue 3D du montage ; levier au lieu du câble, verrou par le pupitre |
+| [0009](0009-full-height-doors.md) | 2026-12-23 | Portes sur toute la hauteur | v0.0 | Portes d'une seule pièce, rabattues à 270° contre les côtés ; bandeau assorti écarté |
 
 ## Règles
 

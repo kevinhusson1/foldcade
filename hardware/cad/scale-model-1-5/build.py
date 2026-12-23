@@ -22,7 +22,7 @@ from meshes import load, tess
 
 ROOT = F.HERE.parents[2]
 OUT = ROOT / "hardware" / "3d-prints" / "scale-model-1-5"
-VIEW = ROOT / "docs" / "viewer" / "iter-0008"
+VIEW = ROOT / "docs" / "viewer" / "iter-0009"
 COL = {F.WOOD: "#C99F6F", F.DARK: "#2A2E34", F.ORANGE: "#E0601F"}
 FIL = {F.WOOD: 1, F.DARK: 2, F.ORANGE: 3}
 
@@ -36,8 +36,8 @@ def coupons():
     """Trois echantillons decoupes dans les vraies pieces, pour regler les jeux avant les grands plateaux."""
     c = F.core("R") & F.box(F.WI - 1, F.WC + 1, -84, 10, -13, 60)
     f = F.flank_right() & F.box(F.BUMP_TIP - 1, F.WM + 1, -10, F.VP + 5, -14, 50)
-    d = F.door("R") & F.box(60, 90, F.DOOR_Y1 - 26, F.DOOR_Y1 + 1, -10, 1)
-    return {"test-flanc": (c, F.XP, F.WOOD), "test-module": (f, F.XN, F.WOOD), "test-porte": (d, F.ZN, F.WOOD)}
+    d = F.door("R") & F.box(60, 90, F.HINGE_Y[1][0] - 12, F.DOOR_Y1 + 1, -10, 3)
+    return {"test-flanc": (c, F.XP, F.WOOD), "test-module": (f, F.XN, F.WOOD), "test-porte": (d, F.ZP, F.WOOD)}
 
 
 # plateaux 256 x 256 : (nom, couleur, [(piece, x, y, rotation 90)]) ; x, y = coin bas gauche
@@ -48,7 +48,8 @@ PLATES = [
                                  ("paumelle", 205, 20, 0), ("paumelle", 213, 20, 0), ("paumelle", 221, 20, 0), ("paumelle", 229, 20, 0)]),
     ("2 Bois : parements", F.WOOD, [("parement-D", 10, 8, 0), ("parement-G", 10, 110, 0)]),
     ("3 Bois : dos et commandes joueur 2", F.WOOD, [("dos-meuble", 10, 20, 0), ("commandes-J2", 170, 30, 0)]),
-    ("4 Bois : portes et pupitre", F.WOOD, [("porte-D", 10, 10, 0), ("porte-G", 95, 10, 0), ("dessus-bois", 10, 180, 0)]),
+    ("4 Bois : portes et pupitre", F.WOOD, [("porte-D", 10, 10, 0), ("porte-G", 92, 10, 0), ("dessus-bois", 178, 10, 1),
+                                         ("taquet-D", 178, 160, 0), ("taquet-G", 195, 160, 0), ("couvre-joint-D", 10, 210, 0), ("couvre-joint-G", 92, 210, 0)]),
     ("5 Bois : plateau et dos du module", F.WOOD, [("plateau", 10, 6, 0), ("dos-module", 10, 101, 0)]),
     ("6 Bois : socle", F.WOOD, [("socle", 10, 20, 0), ("fond-couvercle", 10, 122, 0)]),
     ("7 Anthracite : corps de la borne", F.DARK, [("corps", 8, 8, 0), ("flanc-module-D", 8, 102, 0), ("pc", 184, 70, 0),
@@ -174,8 +175,8 @@ def do_glb():
     ez = lambda x: (lambda t: t * t * (3 - 2 * t))(min(1.0, max(0.0, x)))
 
     def state(q):
-        door = ez(q / 0.8) if q < 1 else 1 - ez((q - 2.85) / 0.15)
-        return dict(doors=108 * door, theta=180 * (1 - ez((q - 1) / 1.8)), s=F.TRAVEL * ez((q - 3.2) / 0.8))
+        door = ez(q / 0.9)
+        return dict(doors=270 * door, theta=180 * (1 - ez((q - 1) / 1.8)), s=F.TRAVEL * ez((q - 3.2) / 0.8))
 
     q_of = lambda t: 4 - 4 * ez(t / 6) if t < 6 else 0.0 if t < 7 else 4 * ez((t - 7) / 6) if t < 13 else 4.0
     times = np.arange(0, 14.01, 0.1)

@@ -64,6 +64,9 @@ corrects three points of this page: a **lever** hidden in the side pushes the pl
 would need a 458 mm pulley), the plate moves out during the whole flip, and the double sides
 bring the width to **778 mm**. Details in [entry 0008](journal/0008-printed-scale-model.md).
 
+Since iteration 0009 the doors cover the **full height** and open 270° against the sides; they
+stay open during play. Details in [entry 0009](journal/0009-full-height-doors.md).
+
 ## Iterations
 
 Every iteration stays viewable; a new iteration creates a new `docs/viewer/iter-NNNN/`
@@ -71,6 +74,7 @@ folder and a logbook entry.
 
 | Iteration | Date | Level | Content | Logbook |
 |---|---|---|---|---|
+| [0009](viewer/iter-0009/index.html) | 2026-12-23 | LOD1, 1:5 | Printable model: full-height doors, opening 270° | [0009](journal/0009-full-height-doors.md) |
 | [0008](viewer/iter-0008/index.html) | 2026-12-23 | LOD1, 1:5 | Printable model: actual parts, complete mechanism, step-by-step assembly | [0008](journal/0008-printed-scale-model.md) |
 | [0007](viewer/iter-0007/index.html) | 2026-11-24 | LOD0 | Concept C2: forward flip, module half screen half panel, anti-tip plate | [0007](journal/0007-c2-3d-model.md) |
 | [0004](viewer/iter-0004/index.html) | 2026-11-24 | LOD0 | Concept C1, **set aside**: rising head (loses the arcade look while playing) | [0004](journal/0004-digital-model.md) |

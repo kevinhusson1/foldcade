@@ -1,0 +1,1 @@
+window.FC_REPORT={checks:[],print:[]};

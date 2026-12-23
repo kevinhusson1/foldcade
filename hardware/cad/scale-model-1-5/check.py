@@ -1,7 +1,7 @@
 """Verifications de la maquette imprimable (echoue avec un code non nul si un critere n'est pas tenu).
 
   python check.py            verifications geometriques (~1 min)
-Sorties : docs/viewer/iter-0008/checks.json
+Sorties : docs/viewer/iter-0009/checks.json
 """
 import json
 import re
@@ -124,14 +124,14 @@ def main():
 
     # 4. sequence complete
     def seq():
-        for d in (0, 1, 2, 3, 4, 5, 7, 10, 20, 35, 50, 65, 80, 95, 110):
+        for d in (0, 1, 2, 3, 4, 5, 7, 10, 20, 35, 50, 70, 90, 110, 135, 160, 180, 200, 220, 240, 255, 265, 270):
             yield dict(theta=180, doors=d)
         for t in list(range(180, 0, -4)) + [6, 4, 3, 2, 1, 0]:
-            yield dict(theta=t, doors=110)
-        for d in (110, 80, 50, 20, 10, 5, 3, 2, 1, 0):
-            yield dict(theta=0, doors=d)
+            yield dict(theta=t, doors=270)
         for s in np.linspace(0, F.TRAVEL, 23):
-            yield dict(theta=0, s=s)
+            yield dict(theta=0, s=s, doors=270)
+        for d in (270, 230, 180, 130, 90, 50, 20, 10, 5, 3, 2, 1, 0):          # borne droite, pupitre rentre : on peut aussi refermer
+            yield dict(theta=0, doors=d)
 
     # couples a traiter a part : dents elastiques <-> pions, came <-> bosse
     flex = {("loquet", "pion-D"), ("cran-range", "pion-D"), ("cran-borne", "pion-G"), ("tiroir", "flanc-module-D"), ("tiroir", "corps"),
@@ -142,7 +142,7 @@ def main():
         P = pose(**k)
         for o in overlaps(P, skip=flex):
             pair = {o[0], o[1]}
-            if pair in ({"porte-D", "fond-couvercle"}, {"porte-G", "fond-couvercle"}):
+            if pair in ({"taquet-D", "fond-couvercle"}, {"taquet-G", "fond-couvercle"}):
                 cat_hits.append((round(k.get("doors", 0)), o[2]))        # cran de porte : clic voulu
                 continue
             hits.append(({a: round(float(b), 1) for a, b in k.items()}, o))
@@ -169,9 +169,9 @@ def main():
 
     mins = {}
     for t in range(180, -1, -6):
-        P = pose(theta=t, doors=110)
+        P = pose(theta=t, doors=270)
         for a, b in (("plateau", "dos-meuble"), ("corps", "fond-couvercle"), ("flanc-module-D", "flanc-coeur-D"), ("corps", "flanc-coeur-G"),
-                     ("flanc-module-D", "porte-D"), ("commandes-J1", "dos-meuble"), ("plaque", "socle")):
+                     ("commandes-J1", "dos-meuble"), ("plaque", "socle")):
             g = gap(a, b, P)
             if g < mins.get((a, b), (99, 0))[0]:
                 mins[(a, b)] = (round(g, 2), t)
@@ -197,11 +197,18 @@ def main():
         P = pose(theta=t)
         stop.append((nm, (P["pion-D"] ^ P["flanc-coeur-D"]).volume(), (P["pion-G"] ^ P["flanc-coeur-G"]).volume()))
     add(("Butées aux deux bouts, dans la rainure", "End stops at both ends, in the groove"), all(min(s[1:]) > 0.05 for s in stop), ("0° et 180°", "0° and 180°"), "FC9.4")
-    P = pose(theta=172, doors=0)
-    v = sum((P[a] ^ P[b]).volume() for a in ("corps", "flanc-module-D") for b in ("porte-D", "porte-G"))
     first = next((180 - t for t in range(179, 100, -1) for Q in [pose(theta=t, doors=0)]
-                  if sum((Q[a] ^ Q[b]).volume() for a in ("corps", "flanc-module-D", "fronton-masque") for b in ("porte-D", "porte-G")) > 0.05), None)
+                  if sum((Q[a] ^ Q[b]).volume() for a in M if grp[a] == "module" for b in M if grp[b] in ("porteD", "porteG")) > 0.05), None)
     add(("Portes fermées : le module rangé ne sort pas", "Doors closed: the stowed module stays in"), first is not None and first < 15, (f"bloqué après {first}°", f"blocked after {first}°"), "FP2.8")
+
+    # 6 bis. portes : façade complete, et rabattues le long des flancs en jeu
+    P, H9 = pose(theta=180), pose(theta=0, doors=270)
+    bb = lambda q, *n: np.array([q[i].bounding_box() for i in n])
+    dr, sd = bb(P, "porte-D", "porte-G"), bb(P, "parement-D", "parement-G", "plateau")
+    add(("Portes : toute la hauteur et toute la largeur", "Doors: full height and full width"), abs(dr[:, 4].max() - sd[:, 4].max()) < 0.05 and dr[:, 3].max() >= sd[:, 3].max() - 0.5,
+        (f"haut de porte au niveau du dessus ({dr[:, 4].max():.0f} mm)", f"door top level with the cabinet top ({dr[:, 4].max():.0f} mm)"), "FP2.1")
+    g = min(gap("porte-D", "parement-D", H9), gap("porte-G", "parement-G", H9))
+    add(("Portes ouvertes : à plat contre les côtés", "Doors open: flat against the sides"), 0.2 <= g <= 0.6, (f"270°, à {g:.1f} mm des côtés ; largeur en jeu {2 * bb(H9, 'porte-D')[0, 3]:.0f} mm", f"270°, {g:.1f} mm from the sides; width in play {2 * bb(H9, 'porte-D')[0, 3]:.0f} mm"), "FP2.4")
 
     # 7. lois de mouvement
     xs = [F.plate_pos(t) for t in range(180, -1, -2)]
@@ -283,12 +290,13 @@ def main():
     def margin(**k):
         mt = {g: group_matrix(g, **k) for g in set(grp.values())}
         return front - sum(mass[n] * (mt[grp[n]] @ pts[n])[2] for n in ms) / sum(mass.values())
-    lo = min((margin(theta=t, doors=108), t) for t in range(180, -1, -5))
-    add(("Maquette posée : elle ne bascule pas seule", "Standing model: does not tip by itself"), lo[0] > 5 and margin(theta=0, s=F.TRAVEL) > 5,
+    lo = min((margin(theta=t, doors=270), t) for t in range(180, -1, -5))
+    add(("Maquette posée : elle ne bascule pas seule", "Standing model: does not tip by itself"), lo[0] > 5 and margin(theta=0, s=F.TRAVEL, doors=270) > 5,
         (f"≈ {sum(mass.values()):.0f} g ; au pire {lo[0]:.0f} mm de marge devant, à {lo[1]}°, sans lest", f"≈ {sum(mass.values()):.0f} g; worst case {lo[0]:.0f} mm of front margin, at {lo[1]}°, no ballast"), "FC9.9")
 
     # 11. ordre de montage : chaque piece entre par un trajet droit, sans traverser celles deja posees
-    miss = assembly_paths({n: manifold(ms[n]["asm"]).transform(group_matrix(grp[n], theta=0)[:3, :4]) for n in ms}, COLLE)
+    shut, wide = ({n: manifold(ms[n]["asm"]).transform(group_matrix(grp[n], theta=0, doors=d)[:3, :4]) for n in ms} for d in (0, 270))
+    miss = assembly_paths(shut, wide, COLLE)
     add(("Montage : chaque pièce entre par un trajet droit", "Assembly: every part goes in along a straight path"), not miss,
         ("12 étapes, dans l'ordre de la notice", "12 steps, in the order of the guide") if not miss else str(miss[:6]), "FC9.7")
 
@@ -296,19 +304,20 @@ def main():
     add(("Maquette : fermée / ouverte", "Scale model: closed / open"), True, f"{F.HC:.0f} × {2 * F.WO:.1f} × {F.C['D']:.0f} mm / {H:.0f} mm", "FP2.2", "info")
     add(("Équivalent réel", "Real-size equivalent"), F.HC / F.S <= 1100 and 2 * F.WO / F.S <= 800 and H / F.S <= 1850,
         f"{F.HC / F.S:.0f} × {2 * F.WO / F.S:.0f} × {F.C['D'] / F.S:.0f} mm / {H / F.S:.0f} mm", "FP2.3")
-    (ROOT / "docs/viewer/iter-0008").mkdir(parents=True, exist_ok=True)
-    (ROOT / "docs/viewer/iter-0008/checks.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "docs/viewer/iter-0009").mkdir(parents=True, exist_ok=True)
+    (ROOT / "docs/viewer/iter-0009/checks.json").write_text(json.dumps(R, ensure_ascii=False, indent=1), encoding="utf-8")
     nb = sum(r["st"] == "bad" for r in R)
     print(f"{len(R)} vérifications, {nb} en échec, {time.time() - t0:.0f} s")
     return 1 if nb else 0
 
 
-def assembly_paths(M, tol):
-    """Rejoue le montage (repere meuble, borne droite) ; renvoie les contacts non voulus."""
+def assembly_paths(M, wide, tol):
+    """Rejoue le montage (repere meuble, borne droite) ; portes fermees a la pose, puis ouvertes. Renvoie les contacts non voulus."""
     scr, mar = (tuple(-c for c in n) for n in (F._sn, F._mn))         # normales de l'ecran et du fronton
     X, x, Y, y, Z, z = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)
     module = ("corps", "flanc-module-D", "plateau", "ecran-fond", "fronton-fond", "ecran-masque", "fronton-masque", "pc", "dos-module")
     panel = ("tiroir", "lisere", "commandes-J1", "commandes-J2", "dessus-commandes", "dessus-bois")
+    doors = ("porte-D", "porte-G", "taquet-D", "taquet-G", "couvre-joint-D", "couvre-joint-G")
     pat, pau = tuple(f"patin-{i}" for i in range(1, 5)), tuple(f"paumelle-{i}" for i in range(1, 5))
     # (atelier, pieces qui bougent, direction d'arrivee, distance)
     steps = [("m", ("socle",), Y, 0), ("m", pat, y, 12), ("m", ("fond-couvercle",), Y, 20), ("m", ("flanc-coeur-D",), X, 20), ("m", ("flanc-coeur-G",), x, 20),
@@ -316,14 +325,16 @@ def assembly_paths(M, tol):
              ("b", ("ecran-masque",), scr, 10), ("b", ("fronton-fond",), mar, 10), ("b", ("fronton-masque",), mar, 10), ("b", ("pc",), z, 80), ("b", ("dos-module",), z, 12),
              ("m", module, Y, 75), ("m", ("tourillon-D",), X, 20), ("m", ("tourillon-G",), x, 20), ("m", ("pion-D",), X, 20), ("m", ("pion-G",), x, 20),
              ("m", ("plaque", "plaque-nez"), y, 10), ("m", ("levier-D",), X, 12), ("m", ("levier-G",), x, 12), ("m", ("loquet", "cran-range"), X, 12), ("m", ("cran-borne",), x, 12),
-             ("m", pau, Z, 14), ("m", ("parement-D",), X, 12), ("m", ("parement-G",), x, 12), ("m", ("porte-D", "porte-G"), Z, 20),
+             ("m", pau, Z, 14), ("m", ("parement-D",), X, 12), ("m", ("parement-G",), x, 12), ("d", ("porte-D", "porte-G"), Z, 0), ("d", ("taquet-D", "taquet-G", "couvre-joint-D", "couvre-joint-G"), z, 10), ("m", doors, Z, 20),
              ("p", ("dessus-commandes",), Y, 0), ("p", ("commandes-J1", "commandes-J2"), y, 14), ("q", ("tiroir",), Y, 0), ("q", ("lisere",), Z, 12),
              ("q", panel[2:], Y, 14), ("m", panel, Z, 150)]
     # contacts elastiques voulus : lames, bossages du dos, cran de porte, languettes du pupitre
-    want = {("dos-module", "corps"), ("loquet", "flanc-coeur-D"), ("cran-range", "flanc-coeur-D"), ("cran-borne", "flanc-coeur-G"), ("porte-D", "fond-couvercle"),
-            ("porte-G", "fond-couvercle"), ("tiroir", "corps"), ("tiroir", "flanc-module-D")}
-    done, bad = {"m": [], "b": [], "p": [], "q": []}, []
+    want = {("dos-module", "corps"), ("loquet", "flanc-coeur-D"), ("cran-range", "flanc-coeur-D"), ("cran-borne", "flanc-coeur-G"), ("taquet-D", "fond-couvercle"),
+            ("taquet-G", "fond-couvercle"), ("tiroir", "corps"), ("tiroir", "flanc-module-D")}
+    done, bad = {"m": [], "b": [], "p": [], "q": [], "d": []}, []
     for shop, new, d, dist in steps:
+        if new == panel:                                  # le pupitre entre portes ouvertes
+            M = wide
         for t in np.linspace(0, dist, 16 if dist > 30 else 9) if dist else ():
             for a in new:
                 A = M[a].translate(tuple(float(c * t) for c in d))

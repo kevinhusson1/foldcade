@@ -64,6 +64,9 @@ flanc (le câble demanderait une poulie de 458 mm), elle avance pendant tout le 
 et les flancs doubles portent la largeur à **778 mm**.
 Détails dans l'[entrée 0008](journal/0008-printed-scale-model.md).
 
+Depuis l'itération 0009, les portes couvrent **toute la hauteur** et s'ouvrent à 270° contre les
+côtés ; elles restent ouvertes en jeu. Détails dans l'[entrée 0009](journal/0009-full-height-doors.md).
+
 ## Itérations
 
 Chaque itération reste consultable ; une nouvelle itération crée un nouveau dossier
@@ -71,6 +74,7 @@ Chaque itération reste consultable ; une nouvelle itération crée un nouveau d
 
 | Itération | Date | Niveau | Contenu | Journal |
 |---|---|---|---|---|
+| [0009](viewer/iter-0009/index.html) | 2026-12-23 | LOD1, 1:5 | Maquette imprimable : portes sur toute la hauteur, ouvertes à 270° | [0009](journal/0009-full-height-doors.md) |
 | [0008](viewer/iter-0008/index.html) | 2026-12-23 | LOD1, 1:5 | Maquette imprimable : pièces réelles, mécanisme complet, montage pas à pas | [0008](journal/0008-printed-scale-model.md) |
 | [0007](viewer/iter-0007/index.html) | 2026-11-24 | LOD0 | Concept C2 : retournement par l'avant, module moitié écran moitié pupitre, plaque anti-basculement | [0007](journal/0007-c2-3d-model.md) |
 | [0004](viewer/iter-0004/index.html) | 2026-11-24 | LOD0 | Concept C1, **écarté** : tête qui monte (perd l'aspect borne en jeu) | [0004](journal/0004-digital-model.md) |

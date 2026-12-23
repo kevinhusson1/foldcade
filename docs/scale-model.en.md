@@ -4,23 +4,24 @@ A model that really works: it flips, locks, and slides out its floor plate and c
 panel. It prints in PLA on a Bambu Lab A1, with no supports and no AMS.
 
 !!! warning "Checked by calculation, not printed yet"
-    All 21 checks pass and Bambu Studio slices every plate without a warning, but no model
-    has been made yet. Print **plate 0** first (49 min, 21 g): it lets you tune the fits on
-    your machine before the next 18 hours.
+    All 23 checks pass and Bambu Studio slices every plate without a warning, but no model
+    has been made yet. Print **plate 0** first (50 min, 21 g): it lets you tune the fits on
+    your machine before the next 19 hours.
 
-![The model flips, then slides its panel out](viewer/iter-0008/renders/sequence.gif)
+![The model flips, then slides its panel out](viewer/iter-0009/renders/sequence.gif)
 
-<iframe src="../viewer/iter-0008/index.html?lang=en" title="FoldCade printable model, iteration 0008" loading="lazy" style="width:100%; height:780px; border:1px solid rgba(0,0,0,.15); border-radius:6px"></iframe>
+<iframe src="../viewer/iter-0009/index.html?lang=en" title="FoldCade printable model, iteration 0009" loading="lazy" style="width:100%; height:780px; border:1px solid rgba(0,0,0,.15); border-radius:6px"></iframe>
 
-[Open the 3D view full screen](viewer/iter-0008/index.html){ target="_blank" }: **How it
+[Open the 3D view full screen](viewer/iter-0009/index.html){ target="_blank" }: **How it
 works** plays the sequence, **Assembly** shows the 12 steps below.
 
 | | |
 |---|---|
 | Closed size | 190 × 155.6 × 100 mm (real: 950 × 778 × 500 mm) |
 | Height as an arcade | 343 mm (real: 1,717 mm) |
-| Printing | 9 plates, 18.5 h, 704 g of PLA, plus the test plate |
-| Parts | 43 printed parts, 4 filament pins |
+| Doors | Full height, opening 270° against the sides |
+| Printing | 9 plates, 18.7 h, 713 g of PLA, plus the test plate |
+| Parts | 47 printed parts, 4 filament pins |
 
 ## Files
 
@@ -37,9 +38,9 @@ Part names are in French in the files; `bois` is wood, `anthracite` is charcoal.
 
 ## What you need
 
-- Three PLA filaments: **wood** (matte beige or light brown) 432 g, **charcoal** 248 g,
+- Three PLA filaments: **wood** (matte beige or light brown) 442 g, **charcoal** 248 g,
   **orange** 23 g. Avoid wood-filled PLA with a 0.4 mm nozzle: it clogs easily.
-- 3 cm of 1.75 mm filament for the four door pins.
+- 4 cm of 1.75 mm filament for the four door pins.
 - Gel superglue, flush cutters, a fine file.
 - Ballast: for example three 5-cent euro coins per base cell, 12 g per cell.
 
@@ -50,11 +51,11 @@ Each plate uses a single filament. Mechanism parts get 4 walls.
 
 | Plate | Filament | Time | Weight |
 |---|---|---|---|
-| **0 Test pieces, print first** | any | 0 h 49 | 21 g |
+| **0 Test pieces, print first** | any | 0 h 50 | 21 g |
 | 1 Sides and hinge brackets | wood | 2 h 20 | 91 g |
 | 2 Outer skins | wood | 1 h 12 | 63 g |
 | 3 Back and player 2 controls | wood | 1 h 29 | 62 g |
-| 4 Doors and wooden part of the panel | wood | 1 h 43 | 77 g |
+| 4 Doors and wooden part of the panel | wood | 1 h 54 | 86 g |
 | 5 Deck and module back | wood | 1 h 44 | 80 g |
 | 6 Base and lid | wood | 1 h 22 | 59 g |
 | 7 Arcade body | charcoal | 4 h 58 | 164 g |
@@ -80,7 +81,7 @@ fit only, edit `fit` (tight) or `slide` (sliding) in `params.json` and run `buil
 Everything orange is part of the mechanism. The outer skins, the module back and the panel
 tops clip on without glue, so everything can be opened again.
 
-![The mechanism with the outer skin removed](viewer/iter-0008/renders/mecanisme.jpg)
+![The mechanism with the outer skin removed](viewer/iter-0009/renders/mecanisme.jpg)
 
 1. **Base.** Glue the four feet. Ballast the two rear rows. Leave the **front middle cell
    empty**: the door catches must be able to bend into it. Glue the lid.
@@ -98,7 +99,9 @@ tops clip on without glue, so everything can be opened again.
 8. **Latch and detents.** On the right, the latch and the rear detent; on the left, the front
    detent. The foot of each blade is a slightly forced fit: that is what tensions it.
 9. **Hinges and skins.** Slide the brackets in, clip the skins on.
-10. **Doors.** Cut four 7 mm pins from the filament and push them through.
+10. **Doors.** Glue the catch, at the bottom, and the top strip, at the top, to the back of each
+    door. Cut four pins from the filament, two 10 mm long for the top and two 6 mm long for the
+    bottom, then push them in from above with the doors in place.
 11. **Panel.** Glue the trim. Slide both button combs under the top, then clip both tops onto
     the drawer box.
 12. **Panel into the arcade.** With the arcade upright, push the panel in from the front until
@@ -106,11 +109,12 @@ tops clip on without glue, so everything can be opened again.
 
 ## Use
 
-**Open**: open the doors, pull the marquee towards you then up until it clicks, close the
-doors, pull the panel out.
+**Open**: open the doors and fold them against the sides, pull the marquee towards you then up
+until it clicks, pull the panel out. The doors stay open during play: the panel comes out where
+they close.
 
-**Stow**: push the panel in, open the doors, push the orange button behind the right door and
-pull the marquee at the same time. Guide the module all the way down.
+**Stow**: push the panel in, push the orange button on the edge of the right side and pull the
+marquee at the same time. Guide the module all the way down, then close the doors.
 
 Try pulling the marquee with the panel out: nothing moves. Try pulling the panel during the
 flip: it is locked. With the arcade upright, a strong pull takes the panel right out, as

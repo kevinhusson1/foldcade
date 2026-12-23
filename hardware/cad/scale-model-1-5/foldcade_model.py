@@ -51,8 +51,8 @@ Y0C = 2.4                                                # bas des flancs du meu
 V0C = Y0C - AX_Y
 UC0, UC1 = -C["D"] - AX_Z, -C["td"] - 0.2 - AX_Z          # flancs du meuble en u (0,2 mm de jeu derriere les portes)
 BASE_Y0, BASE_Y1, LID_T = 3.0, C["floorIn"], 1.2
-DOOR_Y0, DOOR_Y1, DOOR_T = C["floorIn"] - 3.6, AX_Y + A - 0.6, C["td"]
-HINGE_X, HINGE_Z = WC - 0.3, -DOOR_T / 2
+DOOR_Y0, DOOR_Y1, DOOR_T = C["floorIn"] - 3.6, HC, C["td"]          # portes toute hauteur
+HINGE_X, HINGE_Z, KNUCKLE = WO + 0.3, 0.0, 1.85          # axe a l'angle avant exterieur : ouverture a 270 deg
 # mecanisme
 CR, LD = M["crank_r"], M["lever_d"]
 PLATE_STROKE = C["stabX"] + 40 * S
@@ -238,7 +238,7 @@ def _cavity_latch(kind):
 BACK_TABS = [(20, 34), (70, 84), (120, 134), (165, 179)]
 BASE_TABS = [(-93, -80), (-21.5, -14)]
 PEGS = [(-16.5, 2.5), (15.4, 2.5), (-42, -95), (42, -95), (-43, -150), (43, -150)]
-HINGE_Y = [(5.5, 8.1), (DOOR_Y1 + 0.3, DOOR_Y1 + 2.9)]
+HINGE_Y = [(5.5, 8.1), (171.7, 174.3)]
 
 
 def lever_sweep(extra):
@@ -298,11 +298,10 @@ def skin():
 
 
 def bracket():
-    """Paumelle : axe en filament 1,75 mm. Quatre pieces identiques."""
+    """Paumelle a 270 deg : axe en filament 1,75 mm a l'angle avant exterieur du meuble. Quatre pieces identiques."""
     y0, y1 = HINGE_Y[1]
-    x0 = WI + 1.95
-    p = box(x0, WC - 0.1, y0, y1, AX_Z + 37.7, -DOOR_T + 0.1) + box(x0, WO, y0, y1, -DOOR_T + 0.05, 0)
-    p = chamfer(p.edges().filter_by(Axis.Y).group_by(Axis.Z)[-1], 0.8)
+    p = box(WI + 1.95, WC - 0.1, y0, y1, AX_Z + 37.7, -DOOR_T + 0.1) + box(HINGE_X - 3.5, HINGE_X, y0, y1, -DOOR_T + 0.02, 0)
+    p += cyl(HINGE_X, y0, HINGE_Z, KNUCKLE, y1 - y0)
     return p - cyl(HINGE_X, y0 - 1, HINGE_Z, 0.95, 5)
 
 
@@ -356,22 +355,51 @@ def cabinet_back():
     return p
 
 
+DOOR_LUGS = [(DOOR_Y0, DOOR_Y0 + 3.5), (HINGE_Y[1][0] - 3.8, HINGE_Y[1][0] - 0.25), (HINGE_Y[1][1] + 0.25, HINGE_Y[1][1] + 3.8)]
+CATCH_Y = BASE_Y1 + 0.35
+
+
 def door(side="R"):
-    """Porte ; la porte droite a un degagement pour le bouton du loquet."""
+    """Porte toute hauteur, d'une seule piece ; charnons a l'angle : elle se rabat a 270 deg contre le flanc."""
     x0, x1 = 0.3, WO - 0.3
     p = box(x0, x1, DOOR_Y0, DOOR_Y1, -DOOR_T, 0)
-    p = chamfer(p.edges().filter_by(Axis.Y).sort_by(Axis.X)[-2:], 1.45)
-    p -= cyl(HINGE_X, DOOR_Y0 - 0.1, HINGE_Z, 1.1, 8) + cyl(HINGE_X, DOOR_Y1 - 5, HINGE_Z, 1.1, 6)
-    cat = box(CATCH[0] + 1, CATCH[1] - 1, BASE_Y1 + 0.35, BASE_Y1 + 3.4, -DOOR_T - 7.4, -DOOR_T + 0.1)
-    y = BASE_Y1 + 0.35
-    cat -= ext(poly((-9.7, y - 0.1), (-8.7, y + 0.8), (-7.7, y - 0.1)), 4, 14)
-    cat = chamfer(cat.edges().filter_by(Axis.X).group_by(Axis.Z)[0].sort_by(Axis.Y)[0], 0.8)
-    p += cat
+    p = chamfer(p.edges().filter_by(Axis.Y).group_by(Axis.X)[-1].sort_by(Axis.Z)[0], 0.4)
+    h = KNUCKLE * sin(radians(45))
+    for y0, y1 in DOOR_LUGS:                              # charnon + gousset a 45 deg (imprime sans support, dos sur le plateau)
+        p += cyl(HINGE_X, y0, HINGE_Z, KNUCKLE, y1 - y0)
+        p += ext_y([(x1 - 1, -DOOR_T), (HINGE_X + 2 * h - DOOR_T, -DOOR_T), (HINGE_X + h, -h), (HINGE_X, 0), (x1 - 1, 0)], y0, y1)
+    p -= cyl(HINGE_X, HINGE_Y[1][0] - 0.25, HINGE_Z, 5.3, HINGE_Y[1][1] - HINGE_Y[1][0] + 0.5)
+    for y0, y1 in DOOR_LUGS:
+        p -= cyl(HINGE_X, y0 - 1, HINGE_Z, 1.05, y1 - y0 + 2)
+    # mortaises du taquet et du couvre-joint (pieces collees au dos)
+    p -= box(6 - FIT, 10.4 + FIT, CATCH_Y + 0.5 - FIT, CATCH_Y + 2.5 + FIT, -DOOR_T - 1, -1.1)
+    for a in LIP_X:
+        p -= box(a - FIT, a + 6 + FIT, HC - 1.9 - FIT, HC - 0.7 + FIT, -DOOR_T - 1, -DOOR_T + 1.5)
     if side == "R":
         hv0, hv1 = LATCH["head"]
         p -= box(WI + 0.4, WO, AX_Y + hv0 - 0.7, AX_Y + hv1 + 0.7, -DOOR_T - 1, -DOOR_T + 2.4)
         return p
     return mir(p)
+
+
+def door_catch():
+    """Taquet : clipse la porte fermee sur la languette du fond ; colle au dos de la porte."""
+    y = CATCH_Y
+    cat = box(CATCH[0] + 1, CATCH[1] - 1, y, y + 3.05, -DOOR_T - 7.4, -DOOR_T)
+    cat -= ext(poly((-9.7, y - 0.1), (-8.7, y + 0.8), (-7.7, y - 0.1)), 4, 14)
+    cat = chamfer(cat.edges().filter_by(Axis.X).group_by(Axis.Z)[0].sort_by(Axis.Y)[0], 0.8)
+    return cat + box(6, 10.4, y + 0.5, y + 2.5, -DOOR_T - 0.1, -1.25)
+
+
+LIP_X = (10.0, 54.0)
+
+
+def door_lip():
+    """Couvre-joint : ferme la fente entre le haut de la porte et le dessus du meuble ; colle au dos de la porte."""
+    p = box(0.8, WI - 0.9, HC - 2.4, HC - 0.2, AX_Z + UF + 0.4, -DOOR_T)
+    for a in LIP_X:
+        p += box(a, a + 6, HC - 1.9, HC - 0.7, -DOOR_T - 0.1, -DOOR_T + 1.35)
+    return p
 
 
 # plaque anti-basculement : dessinee rangee (theta = 180)
@@ -762,8 +790,12 @@ CATALOG = {
     "dos-meuble": (cabinet_back, "meuble", WOOD, ZP, "Dos du meuble", "Cabinet back"),
     "socle": (base, "meuble", WOOD, YP, "Socle à lest", "Ballast base"),
     "fond-couvercle": (lid, "meuble", WOOD, YP, "Fond et couvercle du lest", "Floor and ballast lid"),
-    "porte-D": (lambda: door("R"), "porteD", WOOD, ZN, "Porte droite", "Right door"),
-    "porte-G": (lambda: door("L"), "porteG", WOOD, ZN, "Porte gauche", "Left door"),
+    "porte-D": (lambda: door("R"), "porteD", WOOD, ZP, "Porte droite", "Right door"),
+    "porte-G": (lambda: door("L"), "porteG", WOOD, ZP, "Porte gauche", "Left door"),
+    "taquet-D": (door_catch, "porteD", WOOD, XP, "Taquet de porte", "Door catch"),
+    "taquet-G": (lambda: mir(door_catch()), "porteG", WOOD, XN, "Taquet de porte", "Door catch"),
+    "couvre-joint-D": (door_lip, "porteD", WOOD, ZP, "Couvre-joint de porte", "Door top strip"),
+    "couvre-joint-G": (lambda: mir(door_lip()), "porteG", WOOD, ZP, "Couvre-joint de porte", "Door top strip"),
     "plateau": (deck, "module", WOOD, YP, "Plateau (dessus du meuble)", "Deck (cabinet top)"),
     "dos-module": (module_back, "module", WOOD, ZP, "Dos du module, amovible", "Module back, removable"),
     "dessus-bois": (wood_top, "tiroir", WOOD, YN, "Pupitre, partie bois", "Panel, wood part"),
