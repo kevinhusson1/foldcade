@@ -74,6 +74,7 @@ Chaque itération reste consultable ; une nouvelle itération crée un nouveau d
 
 | Itération | Date | Niveau | Contenu | Journal |
 |---|---|---|---|---|
+| [0010](viewer/iter-0010/index.html) | 2026-12-23 | Plans, 1:1 | [Prototype en bois](wood-prototype.md) : mécanisme simplifié, plans cotés, montage pas à pas | [0010](journal/0010-simple-wooden-prototype.md) |
 | [0009](viewer/iter-0009/index.html) | 2026-12-23 | LOD1, 1:5 | Maquette imprimable : portes sur toute la hauteur, ouvertes à 270° | [0009](journal/0009-full-height-doors.md) |
 | [0008](viewer/iter-0008/index.html) | 2026-12-23 | LOD1, 1:5 | Maquette imprimable : pièces réelles, mécanisme complet, montage pas à pas | [0008](journal/0008-printed-scale-model.md) |
 | [0007](viewer/iter-0007/index.html) | 2026-11-24 | LOD0 | Concept C2 : retournement par l'avant, module moitié écran moitié pupitre, plaque anti-basculement | [0007](journal/0007-c2-3d-model.md) |

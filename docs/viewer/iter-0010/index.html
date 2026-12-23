@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FoldCade Prototype en bois</title>
+<meta name="claude:search" content="Interactive 3D view of the FoldCade simplified wooden prototype at full size: an arcade cabinet that folds into a wooden cabinet, with single-board sides, two M12 screws as the axle, wooden stop blocks, hand-inserted pins and a floor plate pulled by foot. Play the sequence or follow the 11 assembly steps. Lists the cut boards, the hardware and the automatic checks. French and English.">
+<!--
+  FoldCade — prototype simplifié en bois, échelle 1, itération 0010 (concept C2).
+  model.js et report.js sont générés par hardware/cad/wood-prototype/build.py et check.py.
+  Licence : CERN-OHL-P-2.0 (modèle) · MIT (code). Attribution : FoldCade contributors.
+  Unités de la scène : 1 = 5 mm réels. Repère : x largeur, y hauteur (sol = 0), z profondeur (façade = 0, mur = -100).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eceeea; --surface: #f8f9f6; --ink: #1c2226; --muted: #59646b; --line: #d3d8d2;
+  --accent: #d2561a; --accent-ink: #ffffff; --ok: #2c7a4b; --warn: #9a6210; --bad: #b8322a; --info: #45598a;
+  --scene: #e3e7e2; --grid: #b3bbb2; --wood: #c99f6f; --dark: #2a2e34; --orange: #e0601f;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-cond: "IBM Plex Sans Condensed", "Arial Narrow", "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111518; --surface: #191e22; --ink: #e3e8ea; --muted: #97a3aa; --line: #2b3338;
+    --accent: #ee7337; --accent-ink: #15110e; --ok: #5cc48a; --warn: #e2ac4a; --bad: #f0715f; --info: #8fa6d6;
+    --scene: #1b2125; --grid: #39434a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111518; --surface: #191e22; --ink: #e3e8ea; --muted: #97a3aa; --line: #2b3338;
+  --accent: #ee7337; --accent-ink: #15110e; --ok: #5cc48a; --warn: #e2ac4a; --bad: #f0715f; --info: #8fa6d6;
+  --scene: #1b2125; --grid: #39434a; color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--font-sans); }
+[hidden] { display: none !important; }
+.app { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 376px; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "head head" "stage side" "time side"; }
+.bar { grid-area: head; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; min-width: 0; }
+.brand h1 { margin: 0; font: 600 21px/1.1 var(--font-cond); text-wrap: balance; }
+.brand .meta { font: 12px/1.3 var(--font-mono); color: var(--muted); }
+.bar-tools, .group { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; } .group { gap: 4px; }
+button, select { font: 500 13px/1 var(--font-sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--muted); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button[aria-pressed="true"], button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.stage { grid-area: stage; position: relative; min-height: 0; overflow: hidden; background: var(--scene); }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.tag3d { font: 500 11px/1.25 var(--font-sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 3px 7px; white-space: nowrap; }
+.caption { position: absolute; top: 12px; left: 12px; width: min(330px, calc(100% - 24px)); box-sizing: border-box; background: color-mix(in srgb, var(--surface) 93%, transparent); border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px; pointer-events: none; }
+.caption .code { font: 600 12px/1 var(--font-mono); color: var(--accent); }
+.caption h2 { margin: 3px 0 4px; font: 600 18px/1.15 var(--font-cond); text-wrap: balance; }
+.caption p { margin: 0; font-size: 13px; color: var(--muted); }
+.locks { margin: 9px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; font-size: 12.5px; }
+.locks dt { margin: 0; } .locks dd { margin: 0; font: 500 12px/1.5 var(--font-mono); color: var(--muted); text-align: right; }
+.locks dd.on { color: var(--ok); } .locks dd.off { color: var(--warn); }
+.readout { position: absolute; right: 12px; bottom: 10px; font: 11px/1 var(--font-mono); color: var(--muted); pointer-events: none; font-variant-numeric: tabular-nums; }
+.err { position: absolute; left: 12px; right: 12px; bottom: 34px; background: var(--bad); color: var(--surface); border-radius: 6px; padding: 10px 12px; font-size: 13px; }
+.time { grid-area: time; background: var(--surface); border-top: 1px solid var(--line); padding-block: 10px 12px; display: grid; gap: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.time-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.transport { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.states { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.states button { padding: 6px 9px; font-size: 12px; }
+.states .code { font: 600 11px/1 var(--font-mono); color: var(--accent); margin-right: 5px; }
+.states button.is-active { background: var(--ink); border-color: var(--ink); color: var(--surface); } .states button.is-active .code { color: inherit; }
+#seq { width: 100%; accent-color: var(--accent); margin: 0; }
+.side { grid-area: side; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--line); padding: 12px 16px 28px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px; }
+.tabs button { padding: 7px 9px; }
+.side h2 { margin: 16px 0 6px; font: 600 15px/1.2 var(--font-cond); } .side section > h2:first-child { margin-top: 0; }
+.side p { margin: 0 0 9px; font-size: 13px; color: var(--muted); max-width: 65ch; } .side p b { color: var(--ink); font-weight: 600; }
+.checks { list-style: none; margin: 0; padding: 0; }
+.chk { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 3px 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.chk .pill { align-self: start; min-width: 34px; text-align: center; font: 600 10px/1 var(--font-mono); padding: 4px 5px; border-radius: 3px; color: var(--surface); background: var(--ok); }
+.chk.is-warn .pill { background: var(--warn); } .chk.is-bad .pill { background: var(--bad); } .chk.is-info .pill { background: var(--info); }
+.chk .lbl { font-weight: 500; min-width: 0; } .chk .ref { font: 500 11px/1 var(--font-mono); color: var(--muted); }
+.chk .val { grid-column: 2 / 4; font: 12.5px/1.35 var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
+.toggles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin-bottom: 6px; }
+.toggles label { display: flex; gap: 7px; align-items: center; cursor: pointer; } .toggles input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.plist { list-style: none; margin: 0 0 10px; padding: 0; }
+.plist button { width: 100%; display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 9px; align-items: center; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 7px 4px; font-weight: 400; }
+.plist button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.plist .g { font: 12px/1 var(--font-mono); color: var(--muted); } .plist button[aria-pressed="true"] .g { color: inherit; }
+.dot { width: 12px; height: 12px; border-radius: 3px; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); box-sizing: border-box; }
+.plist button.cut { grid-template-columns: 24px minmax(0, 1fr) auto; } .plist .k { font: 600 13px/1 var(--font-mono); color: var(--accent); } .plist button[aria-pressed="true"] .k { color: inherit; }
+.hw { list-style: none; margin: 0 0 10px; padding: 0; } .hw li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 8px; border-bottom: 1px solid var(--line); padding: 8px 4px; } .hw b { font: 600 13px/1.4 var(--font-mono); } .hw small { grid-column: 2; font-size: 12.5px; color: var(--muted); }
+.cmp { list-style: none; margin: 0 0 6px; padding: 0; } .cmp li { border-bottom: 1px solid var(--line); padding: 9px 2px; } .cmp b { display: block; font-weight: 600; } .cmp s { display: block; color: var(--muted); font-size: 13px; }
+.dot.bois { background: var(--wood); } .dot.anthracite { background: var(--dark); } .dot.orange { background: var(--orange); }
+.plates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.plates img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+.plates b { display: block; margin-top: 5px; font-weight: 500; font-size: 13px; line-height: 1.3; } .plates span { font: 12px/1.4 var(--font-mono); color: var(--muted); }
+.sum { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2px 22px; margin: 0 0 12px; } .sum dt { font-size: 12px; color: var(--muted); grid-row: 1; } .sum dd { margin: 0; font: 600 18px/1.2 var(--font-cond); grid-row: 2; }
+@media (max-width: 880px) {
+  .app { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "head" "stage" "time" "side"; }
+  .stage { height: 64vh; min-height: 360px; }
+  .side { border-left: 0; border-top: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .caption { padding: 8px 10px; } .caption p { font-size: 12px; } .locks { display: none; }
+}
+.bare .bar, .bare .side, .bare .time, .bare .readout { display: none; }
+.bare .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "stage"; height: 100%; } .bare .stage { height: 100%; }
+.nocap .caption { display: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script src="model.js"></script>
+<script src="report.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="brand"><h1 data-i18n="h1"></h1><span class="meta" data-i18n="meta"></span></div>
+    <div class="bar-tools">
+      <div class="group" role="group" data-aria="views">
+        <button type="button" data-view="iso" data-i18n="vIso"></button>
+        <button type="button" data-view="front" data-i18n="vFront"></button>
+        <button type="button" data-view="side" data-i18n="vSide"></button>
+        <button type="button" data-view="mech" data-i18n="vMech"></button>
+      </div>
+      <div class="group" role="group" aria-label="Langue / Language">
+        <button type="button" id="langFr" aria-pressed="true">FR</button>
+        <button type="button" id="langEn" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main class="stage" id="stage">
+    <div class="caption" aria-live="polite"><div class="code" id="capCode"></div><h2 id="capTitle"></h2><p id="capText"></p></div>
+    <div class="readout" id="readout"></div>
+    <div class="err" id="err" hidden></div>
+  </main>
+  <footer class="time">
+    <div class="time-row">
+      <div class="group" role="group" data-aria="mode">
+        <button type="button" id="modeUse" aria-pressed="true" data-i18n="modeUse"></button>
+        <button type="button" id="modeBuild" aria-pressed="false" data-i18n="modeBuild"></button>
+      </div>
+      <div class="transport">
+        <button type="button" id="btnClose" data-i18n="close"></button>
+        <button type="button" id="btnOpen" class="primary" data-i18n="open"></button>
+        
+      </div>
+      <ol class="states" id="states"></ol>
+    </div>
+    <input type="range" id="seq" min="0" max="5" step="0.001" value="5" data-aria="seq">
+  </footer>
+  <aside class="side">
+    <div class="tabs" role="tablist" id="tabs">
+      <button type="button" role="tab" data-tab="mech" aria-selected="true" data-i18n="tabMech"></button>
+      <button type="button" role="tab" data-tab="parts" aria-selected="false" data-i18n="tabParts"></button>
+      <button type="button" role="tab" data-tab="print" aria-selected="false" data-i18n="tabHw"></button>
+      <button type="button" role="tab" data-tab="checks" aria-selected="false" data-i18n="tabChecks"></button>
+    </div>
+    <section data-panel="mech">
+      <div class="toggles">
+        <label for="tgEquip"><input type="checkbox" id="tgEquip" checked><span data-i18n="tgEquip"></span></label>
+        <label for="tgXray"><input type="checkbox" id="tgXray"><span data-i18n="tgXray"></span></label>
+        <label for="tgSection"><input type="checkbox" id="tgSection"><span data-i18n="tgSection"></span></label>
+        <label for="tgLabels"><input type="checkbox" id="tgLabels"><span data-i18n="tgLabels"></span></label>
+      </div>
+      <div id="mechText"></div>
+    </section>
+    <section data-panel="parts" hidden><p data-i18n="partsNote"></p><ul class="plist" id="plist"></ul></section>
+    <section data-panel="print" hidden><p data-i18n="hwNote"></p><ul class="hw" id="hw"></ul></section>
+    <section data-panel="checks" hidden><p data-i18n="checksNote"></p><ul class="checks" id="checks"></ul></section>
+  </aside>
+</div>
+<pre id="diag" hidden></pre>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const $ = (id) => document.getElementById(id);
+const DIAG = { errors: [] };
+function showError(msg) { DIAG.errors.push(String(msg)); const e = $('err'); e.textContent = String(msg); e.hidden = false; $('diag').textContent = JSON.stringify(DIAG); }
+window.addEventListener('error', (e) => showError(e.message));
+window.addEventListener('unhandledrejection', (e) => showError(e.reason && e.reason.message || e.reason));
+const { k: K, parts: PARTS } = window.FC_MODEL, REPORT = window.FC_REPORT || { checks: [], print: [] };
+const qs = new URLSearchParams(location.search);
+
+const T = {
+  fr: {
+    docTitle: 'FoldCade Prototype en bois', h1: 'FoldCade : prototype simplifié en bois', meta: 'itération 0010 · échelle 1 · 3 panneaux, 2 vis d\'axe',
+    vIso: '3/4', vFront: 'Face', vSide: 'Profil', vMech: 'Mécanisme', views: 'Vues', mode: 'Mode', seq: 'Position',
+    modeUse: 'Fonctionnement', modeBuild: 'Montage', close: 'Ranger', open: 'Ouvrir', prev: 'Précédent', next: 'Suivant',
+    tabMech: 'Principe', tabParts: 'Débit', tabHw: 'Quincaillerie', tabChecks: 'Vérifications',
+    tgEquip: 'Écran, PC, boutons', tgXray: 'Transparence', tgSection: 'Coupe médiane', tgLabels: 'Étiquettes',
+    partsNote: 'Choisissez une planche pour la repérer dans la vue. La lettre est celle des plans. Cotes en mm : longueur × largeur × épaisseur.',
+    hwNote: 'Rien de spécial : tout se trouve en magasin de bricolage ou en ligne. Les bagues, les poignées et le gabarit de perçage s\'impriment sur la Bambu Lab A1.',
+    checksNote: 'Calculées sur le modèle, position par position. Rien n\'a encore été construit : les efforts et les poids sont des estimations.',
+    states: ['Meuble fermé', 'Portes ouvertes', 'Plaque tirée', 'Retournement', 'Borne bloquée', 'Pupitre sorti'],
+    cap: ['Le module est rangé tête en bas. Les portes d\'une seule pièce couvrent toute la façade.',
+      'Ouvrez les portes et faites-les tourner de 270° : elles se plaquent contre les côtés.',
+      'Tirez la plaque du bout du pied, jusqu\'à ce qu\'elle bute. Elle empêche le meuble de basculer vers vous.',
+      'Retirez les deux broches. Tirez le fronton vers vous puis vers le haut, à deux pour les premiers essais : rien ne retient le module en chemin.',
+      'Le module repose seul sur ses cales. Enfilez une broche de chaque côté : il ne bouge plus.',
+      'Levez la targette, tirez le pupitre, relâchez la targette dans le deuxième trou. Rentrez toujours le pupitre avant de ranger.'],
+    mech: [
+      ['Axe', 'Deux vis M12 qui tournent dans une bague imprimée', 'Tourillons à maneton et roulements cachés'],
+      ['Côtés du meuble', 'Une planche de 18 mm', 'Double paroi évidée, qui cache les leviers'],
+      ['Butées', 'Des cales en chute de bois, collées et vissées', 'Pions dans une rainure en demi-cercle'],
+      ['Blocage', 'Une broche à enfiler de chaque côté', 'Loquet et crans automatiques'],
+      ['Plaque au sol', 'Tirée au pied', 'Poussée par un levier pendant le retournement'],
+      ['Aide au levage', 'Aucune : 4 kg d\'effort à vide, 8 kg équipé', 'Équilibrage par vérins ou contrepoids'],
+      ['Pupitre', 'Coulisses à billes du commerce et targette', 'Verrou lié à la position de la borne']],
+    mechIntro: 'Même hauteur, même axe et même mouvement que la version finale, qui est conservée. Seul le mécanisme caché est remplacé.', final: 'Version finale : ',
+    tags: { axe: 'Vis d\'axe', cale: 'Cales de butée', pin: 'Broche', bolt: 'Targette', plate: 'Plaque au sol' },
+    steps: [
+      ['Flancs du module', 'Collez et vissez les tasseaux 20 × 20 à l\'intérieur, la cale mobile à l\'extérieur. Serrez la vis d\'axe M12 sur chaque flanc avec son écrou bas.'],
+      ['Caisse du module', 'Vissez le plateau et la tablette entre les flancs, puis les panneaux de 10 sur les tasseaux. Toutes les traverses font 664 mm.'],
+      ['Plaque au sol', 'Collez et vissez les deux barres et le nez, puis posez la plaque à terre. Elle doit être en place avant le socle : ses barres ne passent pas sous la traverse avant.'],
+      ['Socle', 'Collez et vissez les deux traverses sous le fond, puis les quatre patins sous les coins. Posez le socle par-dessus la plaque.'],
+      ['Côté gauche', 'Collez les deux cales fixes et enfoncez la bague d\'axe. Vissez le côté sur le chant du fond.'],
+      ['Module en place', 'À deux : posez le module tête en bas sur des cales de 33 mm, et engagez sa vis dans la bague. Il se trouve à la bonne hauteur tout seul.'],
+      ['Côté droit', 'Présentez le côté droit, bague sur la vis d\'axe, puis vissez-le sur le fond.'],
+      ['Dos du meuble', 'Mettez d\'équerre et vissez le dos tous les 10 cm. Percez les trous de broche à travers le côté et le flanc, en une seule fois.'],
+      ['Portes', 'Collez le couvre-joint au dos de chaque porte. Vissez trois charnières par porte, axe à l\'angle du meuble.'],
+      ['Pupitre', 'Redressez le module et bloquez-le. Vissez les coulisses, posez le caisson, puis la targette au milieu du panneau bas.'],
+      ['Équipement et dos', 'Essayez d\'abord le mouvement à vide. Ensuite seulement : écran, PC, commandes. Le dos se visse en dernier.']]
+  },
+  en: {
+    docTitle: 'FoldCade Wooden prototype', h1: 'FoldCade: simplified wooden prototype', meta: 'iteration 0010 · full size · 3 sheets, 2 axle screws',
+    vIso: '3/4', vFront: 'Front', vSide: 'Side', vMech: 'Mechanism', views: 'Views', mode: 'Mode', seq: 'Position',
+    modeUse: 'How it works', modeBuild: 'Assembly', close: 'Stow', open: 'Open', prev: 'Previous', next: 'Next',
+    tabMech: 'Principle', tabParts: 'Cut list', tabHw: 'Hardware', tabChecks: 'Checks',
+    tgEquip: 'Monitor, PC, buttons', tgXray: 'See-through', tgSection: 'Mid section', tgLabels: 'Labels',
+    partsNote: 'Pick a board to find it in the view. The letter matches the drawings. Sizes in mm: length × width × thickness.',
+    hwNote: 'Nothing special: everything comes from a hardware store or online. The bushings, pin handles and drilling jig are printed on the Bambu Lab A1.',
+    checksNote: 'Computed on the model, position by position. Nothing has been built yet: forces and weights are estimates.',
+    states: ['Closed cabinet', 'Doors open', 'Plate out', 'Flipping', 'Arcade locked', 'Panel out'],
+    cap: ['The module is stowed upside down. The one-piece doors cover the whole front.',
+      'Open the doors and swing them 270°: they end up flat against the sides.',
+      'Pull the plate out with your foot until it stops. It keeps the cabinet from tipping towards you.',
+      'Remove both pins. Pull the marquee towards you, then up, with two people for the first tries: nothing holds the module on the way.',
+      'The module rests on its blocks by itself. Push one pin in on each side: it no longer moves.',
+      'Lift the barrel bolt, pull the panel, release the bolt into the second hole. Always push the panel back in before stowing.'],
+    mech: [
+      ['Axle', 'Two M12 screws turning in a printed bushing', 'Crank journals and hidden bearings'],
+      ['Cabinet sides', 'One 18 mm board', 'Hollow double skin hiding the levers'],
+      ['Stops', 'Blocks cut from offcuts, glued and screwed', 'Pins in a half-circle groove'],
+      ['Locking', 'One pin to push in on each side', 'Automatic latch and detents'],
+      ['Floor plate', 'Pulled out by foot', 'Pushed by a lever during the flip'],
+      ['Lift assist', 'None: 4 kgf empty, 8 kgf fitted out', 'Balanced by gas springs or counterweight'],
+      ['Panel', 'Off-the-shelf ball-bearing slides and a barrel bolt', 'Lock tied to the arcade position']],
+    mechIntro: 'Same height, same axle and same motion as the final version, which is kept. Only the hidden mechanism is replaced.', final: 'Final version: ',
+    tags: { axe: 'Axle screw', cale: 'Stop blocks', pin: 'Pin', bolt: 'Barrel bolt', plate: 'Floor plate' },
+    steps: [
+      ['Module flanks', 'Glue and screw the 20 × 20 battens inside, the moving block outside. Clamp the M12 axle screw to each flank with its thin nut.'],
+      ['Module box', 'Screw the deck and the shelf between the flanks, then the 10 mm panels onto the battens. Every cross panel is 664 mm wide.'],
+      ['Floor plate', 'Glue and screw both bars and the nose, then lay the plate on the ground. It must be there before the base: its bars do not fit under the front rail.'],
+      ['Base', 'Glue and screw both rails under the floor board, then the four feet under the corners. Lower the base over the plate.'],
+      ['Left side', 'Glue the two fixed blocks and press the axle bushing in. Screw the side to the edge of the floor board.'],
+      ['Module in place', 'With two people: stand the module upside down on 33 mm shims and slide its screw into the bushing. It ends up at the right height by itself.'],
+      ['Right side', 'Bring the right side in, bushing over the axle screw, then screw it to the floor board.'],
+      ['Cabinet back', 'Square it up and screw the back every 10 cm. Drill the pin holes through side and flank in one go.'],
+      ['Doors', 'Glue the top strip to the back of each door. Screw three hinges per door, pivot at the cabinet corner.'],
+      ['Panel', 'Turn the module upright and lock it. Screw the slides, fit the panel box, then the barrel bolt in the middle of the lower panel.'],
+      ['Equipment and back', 'Try the motion empty first. Only then: monitor, PC, controls. The back is screwed on last.']]
+  }
+};
+let lang = qs.get('lang') || ((navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+if (lang !== 'fr' && lang !== 'en') lang = 'fr';
+const tr = () => T[lang];
+const fmt = (v, d = 0) => new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', { maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+const ease = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const RAD = Math.PI / 180;
+if (qs.get('bare') === '1') document.documentElement.classList.add('bare');
+if (qs.get('cap') === '0') document.documentElement.classList.add('nocap');
+
+/* ---------------- scène ---------------- */
+const stage = $('stage');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: qs.has('rec') }); }
+catch (e) { showError(lang === 'fr' ? 'WebGL n\'est pas disponible : la vue 3D ne peut pas s\'afficher.' : 'WebGL is not available: the 3D view cannot be shown.'); throw e; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.localClippingEnabled = true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+stage.prepend(renderer.domElement);
+const labelRenderer = new CSS2DRenderer(); labelRenderer.domElement.className = 'labels'; stage.insertBefore(labelRenderer.domElement, stage.querySelector('.caption'));
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(30, 1, 5, 6000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.minDistance = 120; controls.maxDistance = 2200; controls.maxPolarAngle = Math.PI * 0.52;
+const sun = new THREE.DirectionalLight(0xffffff, 1.7); sun.position.set(330, 620, 480); sun.target.position.set(60, 90, -30); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -420, right: 420, top: 420, bottom: -320, near: 100, far: 1800 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.35; scene.add(sun, sun.target);
+const fill = new THREE.DirectionalLight(0xfff4e6, 1.15); fill.position.set(620, 260, 40); scene.add(fill);
+const rear = new THREE.DirectionalLight(0xeaf2ff, 1.3); rear.position.set(-380, 420, -620); scene.add(rear, new THREE.HemisphereLight(0xffffff, 0xb9b2a4, 0.35));
+const floorMat = new THREE.ShadowMaterial({ opacity: 0.22 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), floorMat); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.05; floor.receiveShadow = true; scene.add(floor);
+let grid = null;
+const clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.01);
+
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function woodTexture() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d'), rand = rng(7);
+  g.fillStyle = '#cda273'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 150; i++) {
+    g.strokeStyle = `rgba(${rand() > 0.35 ? '110,68,32' : '236,200,152'},${0.04 + rand() * 0.09})`; g.lineWidth = 0.8 + rand() * 3.2; g.beginPath();
+    const y0 = rand() * 512, a = 2 + rand() * 5, f = 1 + Math.floor(rand() * 2), ph = rand() * 6.28;
+    for (let x = 0; x <= 512; x += 8) { const y = y0 + Math.sin(x / 512 * 6.2832 * f + ph) * a; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+const wood = woodTexture();
+const mkMat = (c) => c === 'bois' ? new THREE.MeshStandardMaterial({ map: wood, roughness: 0.72, envMapIntensity: 0.55 })
+  : c === 'orange' ? new THREE.MeshStandardMaterial({ color: 0xe0601f, roughness: 0.5, envMapIntensity: 0.6 })
+  : c === 'acier' ? new THREE.MeshStandardMaterial({ color: 0xaeb4b8, metalness: 0.75, roughness: 0.36 })
+  : c === 'ecran' ? new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: 0.4 })
+  : new THREE.MeshStandardMaterial({ color: 0x30353c, roughness: 0.62, envMapIntensity: 0.75 });
+const edgeMat = new THREE.LineBasicMaterial({ color: 0x101214, transparent: true, opacity: 0.28 });
+
+/* ---------------- pièces ---------------- */
+const SC = 1 / 5;                                             /* mm réels -> scène */
+const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)).buffer;
+const P = {}; const root = new THREE.Group(); scene.add(root);
+function addPart(d, geo) {
+  const mat = mkMat(d.c), m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true;
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 35), edgeMat.clone()); m.add(e);
+  const o = new THREE.Group(); o.add(m); o.matrixAutoUpdate = false; root.add(o);
+  P[d.n] = { d, o, m, mat, e };
+}
+function woodUV(geo) {
+  const p = geo.attributes.position, n = geo.attributes.normal, uv = new Float32Array(p.count * 2), s = 1 / 130;
+  for (let i = 0; i < p.count; i++) {
+    const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
+    const [a, b] = ay > ax && ay > az ? [p.getX(i), p.getZ(i)] : ax > az ? [p.getY(i), p.getZ(i)] : [p.getY(i), p.getX(i)];
+    uv[2 * i] = a * s; uv[2 * i + 1] = b * s;
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+for (const d of PARTS) {
+  const v = new Int16Array(bytes(d.v)), pos = new Float32Array(v.length); for (let i = 0; i < v.length; i++) pos[i] = v[i] / 18 * SC;
+  let g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(d.i)), 1));
+  g = toCreasedNormals(g, 0.55); if (d.c === 'bois') woodUV(g);
+  addPart(d, g);
+}
+/* image affichée par l'écran */
+{
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 576; const g = c.getContext('2d'); g.fillStyle = '#14181d'; g.fillRect(0, 0, 1024, 576); g.strokeStyle = g.fillStyle = '#e0601f'; g.textAlign = 'center';
+  g.font = '700 150px "IBM Plex Mono", Consolas, monospace'; g.fillText('FOLDCADE', 512, 230); g.lineWidth = 6; for (let i = 0; i < 6; i++) { g.globalAlpha = 1 - i * 0.13; g.beginPath(); g.moveTo(90, 340 + i * i * 7); g.lineTo(934, 340 + i * i * 7); g.stroke(); }
+  g.globalAlpha = 0.6; for (let i = -6; i <= 6; i++) { g.beginPath(); g.moveTo(512 + i * 36, 340); g.lineTo(512 + i * 130, 515); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(598 * SC, 336 * SC), new THREE.MeshBasicMaterial({ map: t, toneMapped: false }));
+  const [u, v, du, dv] = K.scr; m.position.set(0, (K.axY + v) * SC, (K.axZ + u) * SC); m.rotation.x = Math.atan2(du, dv); P.ecran.o.add(m); P.ecran.img = m;
+}
+
+/* ---------------- cinématique (mêmes lois que proto_model.py) ---------------- */
+const M4 = THREE.Matrix4, tm = (x, y, z) => new M4().makeTranslation(x * SC, y * SC, z * SC);
+function groupMatrix(g, st, n) {
+  const mod = () => tm(0, K.axY, K.axZ).multiply(new M4().makeRotationX(st.th)).multiply(tm(0, -K.axY, -K.axZ));
+  if (g === 'module') return mod();
+  if (g === 'tiroir') return mod().multiply(tm(0, 0, st.s));
+  if (g === 'rail') return mod().multiply(tm(0, 0, st.s / 2));
+  if (g === 'verrou') return mod().multiply(tm(0, st.bolt, 0));
+  if (g === 'plaque') return tm(0, 0, st.plate);
+  if (g === 'broche') return tm(n.endsWith('-D') ? st.pin : -st.pin, 0, 0);
+  if (g === 'porteD' || g === 'porteG') { const s = g === 'porteD' ? 1 : -1; return tm(s * K.hx, 0, K.hz).multiply(new M4().makeRotationY(s * st.doors)).multiply(tm(-s * K.hx, 0, -K.hz)); }
+  return new M4();
+}
+const DOOR = 270 * RAD, QMAX = 5;
+const stateAt = (q) => ({
+  doors: DOOR * ease(q / 0.9), plate: K.plate * ease((q - 1.1) / 0.8), pin: 80 * ease((q - 2.05) / 0.17) * (1 - ease((q - 3.74) / 0.2)),
+  th: Math.PI * (1 - ease((q - 2.26) / 1.44)), bolt: 18 * ease((q - 4.08) / 0.12) * (1 - ease((q - 4.86) / 0.1)), s: K.travel * ease((q - 4.2) / 0.64)
+});
+function pose(st, off) {
+  const cache = {};
+  for (const n in P) { const g = P[n].d.g, k = g === 'broche' ? n.slice(-2) : g; const m = (cache[k] || (cache[k] = groupMatrix(g, st, n))).clone(); const o = off && off(n); if (o) m.premultiply(tm(...o)); P[n].o.matrix.copy(m); }
+}
+
+/* ---------------- montage (décalages en mm réels) ---------------- */
+const isMod = (n) => ['module', 'tiroir', 'rail', 'verrou'].includes(P[n].d.g), side = (n) => n.endsWith('-G') ? -1 : 1;
+const STEP = [
+  { t: /^(flanc|tasseau|cale-mobile|vis-axe|ecrou-axe)/, o: (n) => /^flanc/.test(n) ? [side(n) * 250, 0, 0] : /^tasseau/.test(n) ? [side(n) * 90, 0, 0] : [side(n) * 420, 0, 0], cam: [470, 300, 560, 240, 90, -30] },
+  { t: /^(plateau|tablette|bandeau-bas|panneau-ecran|sous-fronton|fronton|dessus-fronton|pan-coupe)$/, o: (n) => n === 'pan-coupe' ? [0, 220, -260] : n === 'dessus-fronton' ? [0, 300, 0] : n === 'tablette' ? [0, 0, -300] : [0, 0, 420], cam: [540, 320, 560, 240, 90, -20] },
+  { t: /^(plaque|nez-plaque|barre-plaque)/, o: (n) => n === 'plaque' ? [0, 0, 0] : [0, 130, 0], cam: [300, 240, 420, 0, 10, -45] },
+  { t: /^(fond|traverse-avant|traverse-arriere|patin)/, o: (n) => n === 'fond' ? [0, 330, 0] : /^patin/.test(n) ? [0, 130, 0] : [0, 220, 0], cam: [330, 260, 460, 0, 20, -50] },
+  { t: /^(cote|cale-fixe-\d|bague|collerette)-G$/, o: (n) => /^cote/.test(n) ? [-420, 0, 0] : [-300, 0, 0], cam: [430, 300, 560, -20, 80, -50] },
+  { t: null, move: 'module', cam: [640, 420, 860, 95, 100, -40] },
+  { t: /^(cote|cale-fixe-\d|bague|collerette)-D$/, o: (n) => /^cote/.test(n) ? [420, 0, 0] : [300, 0, 0], cam: [520, 330, 620, 20, 90, -50] },
+  { t: /^(dos-meuble|broche-.|bouton-[DG])$/, o: (n) => n === 'dos-meuble' ? [0, 0, -420] : [side(n) * 260, 0, 0], cam: [430, 330, -560, 0, 95, -50] },
+  { t: /^(porte|couvre-joint|noeud|aile)-/, o: (n) => /^couvre/.test(n) ? [0, 0, 260] : /^porte/.test(n) ? [0, 0, 420] : [side(n) * 160, 0, 200], cam: [410, 320, 640, 0, 95, 0] },
+  { t: /^(coulisse|dessus-pupitre|cote-pupitre|traverse-pupitre|facade-pupitre|targette)/, o: (n) => /^coulisse-fixe/.test(n) ? [0, 0, 380] : /^targette/.test(n) ? [0, 120, 260] : n === 'dessus-pupitre' ? [0, 160, 620] : [0, 0, 620], cam: [420, 360, 700, 0, 190, 20] },
+  { t: /./, o: (n) => n === 'dos-module' ? [0, 0, -420] : /^(ecran|pc)$/.test(n) ? [0, 60, -300] : [0, 240, 0], cam: [-430, 380, -560, 0, 200, -30] }
+];
+const NSTEP = STEP.length, stepOf = {}; for (const n in P) stepOf[n] = STEP.findIndex((s) => s.t && s.t.test(n));
+const BENCH = [1200, -860, 100];
+function buildPose(q) {
+  const i = Math.min(NSTEP - 1, Math.floor(q)), f = clamp01((q - i) * 1.25), e = ease(f), a = i === 5 ? ease(f / 0.5) : i < 5 ? 0 : 1, b = i === 5 ? ease((f - 0.5) / 0.5) : i < 5 ? 0 : 1;
+  for (const n in P) P[n].o.visible = stepOf[n] <= i && !(isMod(n) && i >= 2 && i <= 4);
+  const up = i < 9 ? Math.PI * a : 0;
+  pose({ th: up, s: 0, plate: 0, pin: 0, bolt: 0, doors: i >= 9 ? DOOR : 0 }, (n) => {
+    const o = stepOf[n] === i ? STEP[i].o(n).map((v) => v * (1 - e)) : [0, 0, 0];
+    if (isMod(n) && i <= 5) { o[0] += BENCH[0] * (1 - b); o[1] += BENCH[1] * (1 - a); o[2] += BENCH[2] * (1 - b); }
+    return o;
+  });
+}
+
+/* ---------------- affichage ---------------- */
+const disp = { equip: true, xray: false, section: false, labels: false }; let pick = null, mode = 'use', view = 'iso';
+const GHOST = /^(cote|flanc|porte|couvre-joint|dos-|plateau|bandeau|panneau|aile|noeud|fronton|dessus-fronton|sous-fronton|pan-coupe|dessus-pupitre|cote-pupitre|facade-pupitre|traverse-pupitre)/;
+function applyDisplay() {
+  for (const n in P) {
+    const { m, mat, e, d } = P[n], sel = pick === null ? null : d.r === pick, ghost = sel === false || (disp.xray && GHOST.test(n) && sel !== true);
+    mat.transparent = ghost; mat.opacity = ghost ? (sel === false ? 0.1 : 0.14) : 1; mat.depthWrite = !ghost; m.castShadow = !ghost; e.material.opacity = ghost ? 0.18 : 0.32;
+    mat.emissive = new THREE.Color(sel ? 0xd2561a : 0); mat.emissiveIntensity = sel ? 0.25 : 0; mat.clippingPlanes = disp.section ? [clipPlane] : []; mat.side = disp.section ? THREE.DoubleSide : THREE.FrontSide; e.material.clippingPlanes = mat.clippingPlanes; mat.needsUpdate = true;
+  }
+  P.ecran.img.visible = pick === null && !disp.section;
+}
+const TAGS = [['axe', 'vis-axe-D', [382, 905, -255]], ['cale', 'cale-fixe-1-D', [362, 850, -450]], ['pin', 'broche-D', [402, 905, -405]], ['bolt', 'targette', [0, 1040, 6]], ['plate', 'plaque', [200, 10, -10]]];
+for (const [k, n, p] of TAGS) { const div = document.createElement('div'); div.className = 'tag3d'; const o = new CSS2DObject(div); o.position.set(...p.map((v) => v * SC)); o.center.set(0, 0.5); P[n].o.add(o); P[n].tag = [{ o, div, k }]; }
+const tags = Object.values(P).flatMap((p) => p.tag || []);
+const VIEWS = { iso: [430, 330, 640, 0, 160, -20], front: [0, 180, 900, 0, 172, -40], side: [900, 170, -30, 0, 168, -10], mech: [470, 260, 250, 10, 165, -45], back: [-420, 330, -620, 0, 160, -40] };
+let camAnim = null;
+function goCam(c, instant) {
+  const w = stage.clientWidth || 1, h = stage.clientHeight || 1, k = Math.max(1, 1.18 / (w / h)), t = new THREE.Vector3(c[3], c[4], c[5]), p = new THREE.Vector3(c[0], c[1], c[2]).sub(t).multiplyScalar(k).add(t);
+  if (instant) { camera.position.copy(p); controls.target.copy(t); controls.update(); camAnim = null; } else camAnim = { p0: camera.position.clone(), t0: controls.target.clone(), p, t, a: 0 };
+}
+function setView(v, instant) {
+  view = v; disp.xray = v === 'mech'; disp.labels = v === 'mech'; $('tgXray').checked = disp.xray; $('tgLabels').checked = disp.labels; applyDisplay(); goCam(VIEWS[v] || VIEWS.iso, instant); refresh();
+}
+function theme() {
+  const cs = getComputedStyle(document.documentElement), c = (v) => new THREE.Color(cs.getPropertyValue(v).trim());
+  scene.background = c('--scene'); if (grid) scene.remove(grid);
+  grid = new THREE.GridHelper(1200, 120, c('--grid'), c('--grid')); grid.material.transparent = true; grid.material.opacity = 0.28; grid.position.y = -0.1; scene.add(grid);
+}
+
+/* ---------------- interface ---------------- */
+let q = QMAX, qb = 0, target = null;
+const stateIndex = (x) => x <= 0.02 ? 0 : x <= 1.05 ? 1 : x <= 2.04 ? 2 : x < 3.93 ? 3 : x <= 4.06 ? 4 : 5;
+function refresh() {
+  const L = tr();
+  if (mode === 'use') {
+    const st = stateAt(q), i = stateIndex(q); for (const n in P) P[n].o.visible = (disp.equip || !P[n].d.q) && !(P[n].d.g === 'broche' && st.pin > 78);
+    pose(st);
+    $('capCode').textContent = 'E' + i; $('capTitle').textContent = L.states[i]; $('capText').textContent = L.cap[i];
+    $('readout').textContent = `θ ${fmt(st.th / RAD)}° · ${lang === 'fr' ? 'plaque' : 'plate'} ${fmt(st.plate)} mm · ${lang === 'fr' ? 'pupitre' : 'panel'} ${fmt(st.s)} mm`;
+    [...$('states').querySelectorAll('button')].forEach((b, k) => b.classList.toggle('is-active', k === i));
+  } else {
+    buildPose(qb); const i = Math.min(NSTEP - 1, Math.floor(qb));
+    $('capCode').textContent = `${i + 1} / ${NSTEP}`; $('capTitle').textContent = L.steps[i][0]; $('capText').textContent = L.steps[i][1]; $('readout').textContent = '';
+  }
+  for (const t of tags) t.o.visible = disp.labels && mode === 'use' && !(t.k === 'pin' && stateAt(q).pin > 78);
+}
+function setMode(m, instant) {
+  mode = m; $('modeUse').setAttribute('aria-pressed', m === 'use'); $('modeBuild').setAttribute('aria-pressed', m === 'build');
+  $('seq').max = m === 'use' ? QMAX : NSTEP; $('seq').value = m === 'use' ? q : qb; $('states').hidden = m !== 'use'; target = null; labelsUI();
+  if (m === 'use') setView('iso', instant); else goCam(STEP[Math.min(NSTEP - 1, Math.floor(qb))].cam, instant);
+  refresh();
+}
+function labelsUI() { const L = tr(); $('btnClose').textContent = mode === 'use' ? L.close : L.prev; $('btnOpen').textContent = mode === 'use' ? L.open : L.next; }
+function gotoStep(i) { i = Math.max(0, Math.min(NSTEP - 1, i)); qb = i; target = i + 0.9; goCam(STEP[i].cam); }
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+function i18n() {
+  const L = tr(); document.documentElement.lang = lang; document.title = L.docTitle;
+  document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = L[e.dataset.i18n]; }); document.querySelectorAll('[data-aria]').forEach((e) => e.setAttribute('aria-label', L[e.dataset.aria]));
+  $('langFr').setAttribute('aria-pressed', lang === 'fr'); $('langEn').setAttribute('aria-pressed', lang === 'en');
+  $('states').replaceChildren(...L.states.map((s, i) => { const li = el('li'), b = el('button'); b.type = 'button'; b.append(el('span', 'code', 'E' + i), s); b.onclick = () => { target = i; }; li.append(b); return li; }));
+  const ul = el('ul', 'cmp'); ul.append(...L.mech.map(([a, b, c]) => { const li = el('li'); const s = el('s', '', L.final + c); s.style.textDecoration = 'none'; li.append(el('b', '', a), el('span', '', b), s); return li; })); $('mechText').replaceChildren(el('p', '', L.mechIntro), ul);
+  for (const t of tags) t.div.textContent = L.tags[t.k];
+  $('plist').replaceChildren(...REPORT.cut.map((r) => {
+    const li = el('li'), b = el('button', 'cut'); b.type = 'button'; b.setAttribute('aria-pressed', pick === r.r);
+    b.append(el('span', 'k', r.k), el('span', '', r[lang] + (r.q > 1 ? ` × ${r.q}` : '')), el('span', 'g', `${fmt(r.a)} × ${fmt(r.b)} × ${fmt(r.t)}`));
+    b.onclick = () => { pick = pick === r.r ? null : r.r; [...$('plist').querySelectorAll('button')].forEach((x, i) => x.setAttribute('aria-pressed', pick !== null && REPORT.cut[i].r === pick)); applyDisplay(); }; li.append(b); return li;
+  }));
+  $('hw').replaceChildren(...REPORT.hw.map((r) => { const li = el('li'); li.append(el('b', '', r.q + ' ×'), el('span', '', r[lang])); const v = lang === 'fr' ? r.af : r.ae; if (v) li.append(el('small', '', (lang === 'fr' ? 'ou : ' : 'or: ') + v)); return li; }));
+  $('checks').replaceChildren(...REPORT.checks.map((r) => { const li = el('li', 'chk is-' + r.st); li.append(el('span', 'pill', { ok: 'OK', info: 'Info', bad: lang === 'fr' ? 'NON' : 'NO' }[r.st]), el('span', 'lbl', r[lang]), el('span', 'ref', r.ref), el('span', 'val', lang === 'fr' ? r.vfr : r.ven)); return li; }));
+  labelsUI(); refresh();
+}
+document.querySelectorAll('[data-view]').forEach((b) => { b.onclick = () => { if (mode !== 'use') setMode('use'); setView(b.dataset.view); }; });
+$('langFr').onclick = () => { lang = 'fr'; i18n(); }; $('langEn').onclick = () => { lang = 'en'; i18n(); };
+$('modeUse').onclick = () => setMode('use'); $('modeBuild').onclick = () => { setMode('build'); gotoStep(0); };
+$('btnOpen').onclick = () => { if (mode === 'use') target = QMAX; else gotoStep(Math.floor(qb) + 1); };
+$('btnClose').onclick = () => { if (mode === 'use') target = 0; else gotoStep(Math.floor(qb) - 1); };
+$('seq').oninput = (e) => { target = null; const v = Number(e.target.value); if (mode === 'use') q = v; else { const a = Math.floor(qb); qb = Math.min(NSTEP - 0.05, v); if (Math.floor(qb) !== a) goCam(STEP[Math.floor(qb)].cam); } refresh(); };
+[['tgEquip', 'equip'], ['tgXray', 'xray'], ['tgSection', 'section'], ['tgLabels', 'labels']].forEach(([id, k]) => { $(id).onchange = (e) => { disp[k] = e.target.checked; applyDisplay(); refresh(); }; });
+$('tabs').onclick = (e) => { const t = e.target.dataset.tab; if (!t) return; document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t)); document.querySelectorAll('[data-panel]').forEach((s) => { s.hidden = s.dataset.panel !== t; }); if (t !== 'parts' && pick !== null) { pick = null; applyDisplay(); i18n(); } };
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); labelRenderer.setSize(w, h); camera.aspect = w / h;
+  const cap = !document.documentElement.classList.contains('nocap'), dx = cap && w > 520 ? Math.max(110, Math.min(150, w * 0.09)) : 0, dy = cap && w <= 520 ? h * 0.1 : 0; /* dégage la légende */
+  camera.setViewOffset(w, h, -dx, -dy, w, h); camera.updateProjectionMatrix(); }
+new ResizeObserver(() => { resize(); }).observe(stage);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme); new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; let last = performance.now();
+function draw() { renderer.render(scene, camera); labelRenderer.render(scene, camera); }
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (target !== null) {
+    const cur = mode === 'use' ? q : qb, sp = mode === 'use' ? 0.5 : 0.55, d = target - cur, n = reduce || Math.abs(d) < sp * dt ? target : cur + Math.sign(d) * sp * dt;
+    if (mode === 'use') q = n; else qb = n; if (n === target) target = null; $('seq').value = n; refresh();
+  }
+  if (camAnim) { camAnim.a = Math.min(1, camAnim.a + dt / 0.8); const e = ease(camAnim.a); camera.position.lerpVectors(camAnim.p0, camAnim.p, e); controls.target.lerpVectors(camAnim.t0, camAnim.t, e); if (camAnim.a >= 1) camAnim = null; }
+  controls.update(); draw(); requestAnimationFrame(tick);
+}
+if (qs.has('rec')) Object.assign(stage.style, { width: '640px', height: '520px' }); /* taille fixe : images identiques d'un lot à l'autre */
+theme(); resize();
+if (qs.has('q')) q = Number(qs.get('q')); if (qs.has('step')) qb = Number(qs.get('step'));
+$('seq').value = q; if (qs.get('equip') === '0') { disp.equip = false; $('tgEquip').checked = false; }
+i18n(); applyDisplay();
+if (qs.has('step')) setMode('build', true); else setView(qs.get('view') || 'iso', true);
+if (qs.get('xray') === '1') { disp.xray = true; $('tgXray').checked = true; } if (qs.get('section') === '1') { disp.section = true; $('tgSection').checked = true; } applyDisplay();
+if (qs.has('cam')) goCam(qs.get('cam').split(',').map(Number), true);
+if (qs.get('labels') === '1') { disp.labels = true; refresh(); } if (qs.get('labels') === '0') { disp.labels = false; refresh(); }
+if (qs.has('pick')) { pick = qs.get('pick'); applyDisplay(); }
+draw();
+if (qs.has('rec')) {
+  /* enregistrement image par image pour la vidéo (outil de documentation) */
+  const n = Number(qs.get('rec')), a = Number(qs.get('from') || 0), b = Number(qs.get('to') || n), out = [];
+  for (let i = a; i < b; i++) { const t = i / n, x = t < 0.06 ? 0 : t < 0.5 ? ease((t - 0.06) / 0.44) * 0.35 + (t - 0.06) / 0.44 * 0.65 : t < 0.58 ? 1 : t < 0.96 ? 1 - ((t - 0.58) / 0.38 * 0.65 + ease((t - 0.58) / 0.38) * 0.35) : 0; q = QMAX * x; refresh(); draw(); out.push(renderer.domElement.toDataURL('image/jpeg', 0.9)); }
+  const p = document.createElement('pre'); p.id = 'rec'; p.hidden = true; p.textContent = out.join('\n'); document.body.append(p);
+} else requestAnimationFrame(tick);
+DIAG.parts = Object.keys(P).length; DIAG.unassigned = Object.keys(P).filter((n) => stepOf[n] === undefined); DIAG.viewport = [innerWidth, document.documentElement.scrollWidth]; DIAG.tris = renderer.info.render.triangles;
+$('diag').textContent = JSON.stringify(DIAG);
+</script>
+</body>
+</html>

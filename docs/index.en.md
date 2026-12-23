@@ -11,6 +11,7 @@ piece of furniture.
 - [Kinematic schematic](schematic.md) — the forward flip, side view (current concept)
 - [Digital model](model.md) — animated 3D view of the current concept (C2)
 - [Printable scale model](scale-model.md) — a working 1:5 model for the Bambu Lab A1
+- [Wooden prototype](wood-prototype.md) — simplified full-size version, dimensioned drawings, to check the motion
 - [Safety](safety.md) — read this first
 - [Roadmap](roadmap.md) — milestones
 - [Logbook](journal/index.md) — every step and iteration

@@ -36,6 +36,7 @@ plugins:
             Specification: Cahier des charges
             Digital model: Maquette numérique
             Printable scale model: Maquette imprimable
+            Wooden prototype: Prototype en bois
             Kinematic schematic: Schéma cinématique
 nav:
   - Home: index.md
@@ -44,6 +45,7 @@ nav:
   - Kinematic schematic: schematic.md
   - Digital model: model.md
   - Printable scale model: scale-model.md
+  - Wooden prototype: wood-prototype.md
   - Safety: safety.md
   - Roadmap: roadmap.md
   - Logbook:
@@ -57,6 +59,7 @@ nav:
       - journal/0007-c2-3d-model.md
       - journal/0008-printed-scale-model.md
       - journal/0009-full-height-doors.md
+      - journal/0010-simple-wooden-prototype.md
   - Design study: study-hybrid-concept.md
   - Legal: legal.md
   - Build guide: build-guide/index.md

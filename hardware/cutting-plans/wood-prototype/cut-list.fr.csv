@@ -1,0 +1,33 @@
+repère,pièce,épaisseur_mm,longueur_mm,largeur_mm,quantité
+A,Côté du meuble,18,937,472,2
+B,Flanc du module,18,857,440,2
+C,Porte,18,922,378.5,2
+D,Fond,18,724,472,1
+E,Plateau (dessus du meuble),18,664,440,1
+F,Façade du pupitre,18,656,70,1
+G,Traverse du pupitre,18,602,59,2
+H,Côté du pupitre,18,402,59,2
+I,Traverse sous le fond,18,724,29,2
+J,Barre de plaque,18,600,30,2
+K,Dos du meuble,10,937,760,1
+L,"Dos du module, vissé",10,713.8,664,1
+M,Plaque au sol,10,600,462,1
+N,Dessus du pupitre,10,638,402,1
+O,Panneau d'écran,10,664,358.3,1
+P,Panneau bas (haut-parleurs),10,664,244,1
+Q,Tablette,10,664,205,1
+R,Pan coupé,10,664,161.3,1
+S,Fronton,10,664,149.7,1
+T,Dessus du fronton,10,664,74.6,1
+U,Dessous du fronton,10,664,36.4,1
+V,Nez de plaque,10,600,12,1
+W,Patin (chute de 10 + feutre),10,60,60,4
+X,Couvre-joint de porte,10,335,10,2
+Y,"Cale de butée, côté",10,50,40,4
+Z,"Cale de butée, module",10,50,30,2
+AA,Tasseau 20 × 20,20,582,20,2
+AA,Tasseau 20 × 20,20,324.9,20,2
+AA,Tasseau 20 × 20,20,195,20,2
+AA,Tasseau 20 × 20,20,160,20,2
+AA,Tasseau 20 × 20,20,119.7,20,2
+AA,Tasseau 20 × 20,20,80.7,20,2

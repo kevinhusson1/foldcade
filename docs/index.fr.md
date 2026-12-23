@@ -11,6 +11,7 @@ un meuble.
 - [Schéma cinématique](schematic.md) — le retournement par l'avant, vu de côté (concept suivi)
 - [Maquette numérique](model.md) — vue 3D animée du concept suivi (C2)
 - [Maquette imprimable](scale-model.md) — modèle réduit au 1:5 qui fonctionne, pour Bambu Lab A1
+- [Prototype en bois](wood-prototype.md) — version simplifiée à l'échelle 1, plans cotés, pour vérifier le mouvement
 - [Sécurité](safety.md) — à lire en premier
 - [Feuille de route](roadmap.md) — jalons
 - [Journal de bord](journal/index.md) — chaque étape et chaque itération

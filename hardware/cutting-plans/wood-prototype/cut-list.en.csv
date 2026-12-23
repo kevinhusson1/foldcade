@@ -1,0 +1,33 @@
+mark,part,thickness_mm,length_mm,width_mm,qty
+A,Cabinet side,18,937,472,2
+B,Module flank,18,857,440,2
+C,Door,18,922,378.5,2
+D,Floor,18,724,472,1
+E,Deck (cabinet top),18,664,440,1
+F,Panel front,18,656,70,1
+G,Panel box rail,18,602,59,2
+H,Panel box side,18,402,59,2
+I,Rail under the floor,18,724,29,2
+J,Plate bar,18,600,30,2
+K,Cabinet back,10,937,760,1
+L,"Module back, screwed on",10,713.8,664,1
+M,Floor plate,10,600,462,1
+N,Control panel top,10,638,402,1
+O,Screen panel,10,664,358.3,1
+P,Lower panel (speakers),10,664,244,1
+Q,Shelf,10,664,205,1
+R,Chamfer panel,10,664,161.3,1
+S,Marquee,10,664,149.7,1
+T,Marquee top,10,664,74.6,1
+U,Marquee underside,10,664,36.4,1
+V,Plate nose,10,600,12,1
+W,Foot (10 offcut + felt),10,60,60,4
+X,Door top strip,10,335,10,2
+Y,"Stop block, side",10,50,40,4
+Z,"Stop block, module",10,50,30,2
+AA,20 × 20 batten,20,582,20,2
+AA,20 × 20 batten,20,324.9,20,2
+AA,20 × 20 batten,20,195,20,2
+AA,20 × 20 batten,20,160,20,2
+AA,20 × 20 batten,20,119.7,20,2
+AA,20 × 20 batten,20,80.7,20,2

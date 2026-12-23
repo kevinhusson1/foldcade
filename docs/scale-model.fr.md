@@ -3,6 +3,9 @@
 Une maquette qui fonctionne vraiment : elle se retourne, se verrouille, sort sa plaque au
 sol et son pupitre. Elle s'imprime en PLA sur une Bambu Lab A1, sans support et sans AMS.
 
+C'est la version **finale** visée, avec tout son mécanisme. Pour un premier exemplaire en bois
+plus facile à fabriquer, voir le [prototype simplifié](wood-prototype.md).
+
 !!! warning "Vérifiée par calcul, pas encore imprimée"
     Les 23 vérifications passent et Bambu Studio tranche tous les plateaux sans alerte, mais
     aucune maquette n'a encore été fabriquée. Imprimez d'abord le **plateau 0** (50 min,
