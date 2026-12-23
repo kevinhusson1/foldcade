@@ -16,6 +16,10 @@ maquette fonctionnelle imprimable au 1:5 ([EN](../docs/scale-model.en.md) · [FR
 `cad/wood-prototype/` + `cutting-plans/wood-prototype/` + `3d-prints/wood-prototype/`, simplified full-size wooden
 prototype / prototype simplifié en bois, échelle 1 ([EN](../docs/wood-prototype.en.md) · [FR](../docs/wood-prototype.fr.md)).
 
+Earlier versions / Versions précédentes: these folders hold the current files; pick a tag `iter-NNNN` to get the files of
+an earlier step / ces dossiers contiennent les fichiers à jour ; choisissez une étiquette `iter-NNNN` pour ceux d'une
+étape passée ([EN](../docs/evolution.en.md) · [FR](../docs/evolution.fr.md)).
+
 Rules / Règles: always export open formats (STEP, DXF, SVG, PDF, STL) next to
 native files; units in millimetres; add the title block with the attribution line.
 Large binaries use Git LFS (see `.gitattributes`).

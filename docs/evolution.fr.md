@@ -1,0 +1,98 @@
+# Évolution du projet
+
+Toutes les versions de FoldCade, de la première analyse à la borne finale. Rien n'est effacé :
+chaque étape garde ses images, sa vue 3D, ses fichiers et la raison de ses choix, y compris
+quand l'idée a été écartée.
+
+## Où en est le projet
+
+| Phase | Étapes | État |
+|---|---|---|
+| 1. Idée et besoin | 0001 à 0003 | Terminée |
+| 2. Conception de la transformation | 0004 à 0007 | Terminée : la borne se retourne par l'avant |
+| 3. Maquette imprimée au 1:5 | 0008 et 0009 | Fichiers prêts, impression à faire |
+| 4. Prototype en bois, échelle 1 | 0010 | Plans prêts, construction à faire |
+| 5. Version finale | À venir | Dépend des essais du prototype |
+
+## La borne, version après version
+
+| Étape | Meuble fermé | Transformation | En jeu |
+|---|---|---|---|
+| **0004** La tête monte (écarté) | ![0004, meuble fermé](viewer/iter-0004/renders/e0-meuble-ferme.png) | ![0004, transformation](viewer/iter-0004/renders/e2-transformation.png) | ![0004, en jeu](viewer/iter-0004/renders/e4-pupitre-sorti.png) |
+| **0005** Le module se retourne | ![0005, meuble fermé](viewer/iter-0005/renders/e0-meuble-ferme.png) | ![0005, transformation](viewer/iter-0005/renders/e2-retournement.png) | ![0005, en jeu](viewer/iter-0005/renders/e4-pupitre-sorti.png) |
+| **0006** Moitié écran, moitié pupitre | ![0006, meuble fermé](viewer/iter-0006/renders/e0-meuble-ferme.png) | ![0006, transformation](viewer/iter-0006/renders/e2-retournement.png) | ![0006, en jeu](viewer/iter-0006/renders/e4-pupitre-sorti.png) |
+| **0007** Retour à la 3D, plaque au sol | ![0007, meuble fermé](viewer/iter-0007/renders/e0-meuble-ferme.png) | ![0007, transformation](viewer/iter-0007/renders/e2-retournement.png) | ![0007, en jeu](viewer/iter-0007/renders/e4-pupitre-sorti.png) |
+| **0008** Maquette imprimable | ![0008, meuble fermé](viewer/iter-0008/renders/meuble.jpg) | ![0008, transformation](viewer/iter-0008/renders/retournement.jpg) | ![0008, en jeu](viewer/iter-0008/renders/borne.jpg) |
+| **0009** Portes toute hauteur | ![0009, meuble fermé](viewer/iter-0009/renders/meuble.jpg) | ![0009, transformation](viewer/iter-0009/renders/retournement.jpg) | ![0009, en jeu](viewer/iter-0009/renders/borne.jpg) |
+| **0010** Prototype en bois | ![0010, meuble fermé](viewer/iter-0010/renders/meuble.jpg) | ![0010, transformation](viewer/iter-0010/renders/retournement.jpg) | ![0010, en jeu](viewer/iter-0010/renders/borne.jpg) |
+
+## Étape par étape
+
+La colonne « Fichiers » ouvre le dépôt **tel qu'il était à cette étape**. Les vues 3D s'ouvrent
+depuis le site de documentation ; sur GitHub, le lien montre leur code.
+
+| Étape | Ce qui a été fait | Ce qu'on en a retenu | Vue 3D | Fichiers |
+|---|---|---|---|---|
+| [0001](journal/0001-reference-analysis.fr.md) | Analyse des deux bornes de référence | Leurs dimensions et leurs mécanismes | | [iter-0001](https://github.com/kevinhusson1/foldcade/tree/iter-0001) |
+| [0002](journal/0002-scoping.fr.md) | Cadrage du besoin | Meuble posé au sol, PC puissant, outils de base | | [iter-0002](https://github.com/kevinhusson1/foldcade/tree/iter-0002) |
+| [0003](journal/0003-specification.fr.md) | Cahier des charges | Pupitre-tiroir rigide, maquettes 3D et imprimée | | [iter-0003](https://github.com/kevinhusson1/foldcade/tree/iter-0003) |
+| [0004](journal/0004-digital-model.fr.md) | Concept C1 : la tête monte | Un appui au sol est indispensable | [Ouvrir](viewer/iter-0004/index.html) | [iter-0004](https://github.com/kevinhusson1/foldcade/tree/iter-0004) |
+| [0005](journal/0005-flip-schematic.fr.md) | Concept C2 : le module se retourne, en schéma 2D | L'aspect borne revient ; il faut un verrou en haut | [Ouvrir](viewer/iter-0005/index.html) | [iter-0005](https://github.com/kevinhusson1/foldcade/tree/iter-0005) |
+| [0006](journal/0006-split-module.fr.md) | Module partagé entre écran et pupitre | Tiroir sur toute la profondeur | [Ouvrir](viewer/iter-0006/index.html) | [iter-0006](https://github.com/kevinhusson1/foldcade/tree/iter-0006) |
+| [0007](journal/0007-c2-3d-model.fr.md) | Concept C2 en 3D | Plaque au sol, sortie par le retournement | [Ouvrir](viewer/iter-0007/index.html) | [iter-0007](https://github.com/kevinhusson1/foldcade/tree/iter-0007) |
+| [0008](journal/0008-printed-scale-model.fr.md) | Maquette fonctionnelle, 43 pièces | Un levier pousse la plaque, le pupitre verrouille | [Ouvrir](viewer/iter-0008/index.html) | [iter-0008](https://github.com/kevinhusson1/foldcade/tree/iter-0008) |
+| [0009](journal/0009-full-height-doors.fr.md) | Portes sur toute la hauteur | Une seule pièce, ouverte à 270° | [Ouvrir](viewer/iter-0009/index.html) | [iter-0009](https://github.com/kevinhusson1/foldcade/tree/iter-0009) |
+| [0010](journal/0010-simple-wooden-prototype.fr.md) | Prototype en bois à mécanisme simple | Planches droites, vis M12, broches à la main | [Ouvrir](viewer/iter-0010/index.html) | [iter-0010](https://github.com/kevinhusson1/foldcade/tree/iter-0010) |
+| [0011](journal/0011-project-evolution.fr.md) | Cette page et le classement du dépôt | Une étiquette par étape | | [iter-0011](https://github.com/kevinhusson1/foldcade/tree/iter-0011) |
+
+## Idées écartées, mais conservées
+
+| Idée | Pourquoi elle n'a pas été gardée | Où la retrouver |
+|---|---|---|
+| Meuble fixé au mur | Le meuble doit rester posé au sol et déplaçable | [Étape 0002](journal/0002-scoping.fr.md) |
+| C1 : la tête monte hors du meuble | On perd l'aspect borne pendant le jeu | [Étape 0004](journal/0004-digital-model.fr.md), [vue 3D](viewer/iter-0004/index.html) |
+| Pupitre court, sans partie sous l'écran | Trop peu de plateau devant l'écran | [Étape 0005](journal/0005-flip-schematic.fr.md), [schéma](viewer/iter-0005/index.html) |
+| Câble et poulie pour sortir la plaque | Il faudrait une poulie de 458 mm | [Étape 0007](journal/0007-c2-3d-model.fr.md), corrigée en [0008](journal/0008-printed-scale-model.fr.md) |
+| Portes basses, dos du module visible | Le haut du meuble fermé était disgracieux | [Étape 0008](journal/0008-printed-scale-model.fr.md), [vue 3D](viewer/iter-0008/index.html) |
+| Portes et bandeau assorti | Un trait restait visible sur la façade | [Étape 0009](journal/0009-full-height-doors.fr.md), [vue 3D](viewer/iter-0009/facade-options/b-bandeau-assorti/index.html) |
+
+![Les deux façades comparées à l'étape 0009](viewer/iter-0009/facade-options/comparaison.jpg)
+
+## Pour les vidéos
+
+Déjà prêts à monter :
+
+- les images de chaque étape, dans `docs/viewer/iter-NNNN/renders/` ;
+- les animations des étapes [0008](viewer/iter-0008/renders/sequence.gif),
+  [0009](viewer/iter-0009/renders/sequence.gif) et [0010](viewer/iter-0010/renders/sequence.gif) ;
+- les vues 3D, à filmer à l'écran : elles jouent l'ouverture, la fermeture et le montage.
+
+À filmer ou à photographier sur le moment, car cela ne se refait pas :
+
+- [ ] le premier plateau d'impression et les pièces qui s'ajustent mal ;
+- [ ] le montage de la maquette, puis son premier retournement ;
+- [ ] les planches brutes, la découpe, et chaque étape du montage du prototype ;
+- [ ] le premier retournement en vrai, même raté, avec la mesure de l'effort ;
+- [ ] la maquette, le prototype et la borne finale côte à côte.
+
+## Où tout est rangé
+
+| Quoi | Où |
+|---|---|
+| Le récit : pourquoi, essais, décisions | `docs/journal/NNNN-titre.fr.md` |
+| Vues 3D, images et animations d'une étape | `docs/viewer/iter-NNNN/` |
+| Photos et courts extraits d'une étape | `docs/media/NNNN/`, créé avec la première photo |
+| Fichiers de fabrication à jour | `hardware/cad/`, `hardware/cutting-plans/`, `hardware/3d-prints/` |
+| Fichiers de fabrication d'une ancienne étape | Le dépôt à l'étiquette `iter-NNNN` |
+| Vidéos entières | Hors du dépôt (GitHub refuse plus de 100 Mo par fichier), avec leur lien ici |
+
+Pour récupérer une ancienne version complète, gros fichiers compris :
+
+```
+git clone https://github.com/kevinhusson1/foldcade.git
+cd foldcade
+git checkout iter-0008
+```
+
+Le bouton ZIP de GitHub ne suffit pas : les fichiers STL, STEP et 3MF peuvent y être remplacés
+par de simples repères de quelques lignes. Un par un, depuis leur page, ils se téléchargent bien.

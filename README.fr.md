@@ -12,7 +12,9 @@
 ![logiciel](https://img.shields.io/badge/logiciel-MIT-green)
 ![docs](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)
 
-<!-- TODO : image principale (rendu ou photo) : assets/renders/hero.webp -->
+![Le meuble s'ouvre, se retourne et devient une borne d'arcade](docs/viewer/iter-0009/renders/sequence.gif)
+
+**[Voir toute l'évolution du projet, version par version →](docs/evolution.fr.md)**
 
 </div>
 
@@ -56,11 +58,17 @@ ouverts, nomenclature honnête et guide de montage accessible à tous.
 
 | Dossier | Contenu |
 |---|---|
+| [`docs/evolution.fr.md`](docs/evolution.fr.md) | **À lire en premier** : toutes les versions, côte à côte |
+| [`docs/journal/`](docs/journal/index.fr.md) | Journal de bord : le récit et les décisions, étape par étape |
+| [`docs/viewer/`](docs/viewer/) | Vues 3D, images et animations de chaque itération |
 | [`docs/`](docs/index.fr.md) | Site de documentation (MkDocs, FR + EN) |
-| [`hardware/`](hardware/) | CAO, plans de découpe, impressions 3D, électronique, nomenclature |
+| [`hardware/`](hardware/) | CAO, plans de découpe, impressions 3D, électronique, nomenclature, à jour |
 | [`software/`](software/) | Notes sur l'image système, configuration, scripts |
 | [`assets/`](assets/) | Rendus et photos |
 | [`.github/`](.github/) | Modèles d'issues, CI |
+
+Chaque étape a son étiquette, à partir de `iter-0001` : choisissez-la dans le menu des
+branches pour voir le dépôt tel qu'il était.
 
 ## Pour commencer
 

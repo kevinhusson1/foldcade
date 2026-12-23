@@ -19,6 +19,7 @@ qui veut nous rejoindre.
 | [0008](0008-printed-scale-model.md) | 2026-12-23 | Maquette fonctionnelle imprimable au 1:5 | v0.0 | 43 pièces pour Bambu Lab A1, vue 3D du montage ; levier au lieu du câble, verrou par le pupitre |
 | [0009](0009-full-height-doors.md) | 2026-12-23 | Portes sur toute la hauteur | v0.0 | Portes d'une seule pièce, rabattues à 270° contre les côtés ; bandeau assorti écarté |
 | [0010](0010-simple-wooden-prototype.md) | 2026-12-23 | Prototype en bois à mécanisme simplifié | v0.0 | Côtés en une planche, axe en vis M12, cales et broches ; plans cotés, 3 panneaux ; version finale conservée |
+| [0011](0011-project-evolution.md) | 2026-12-23 | Retracer l'évolution du projet | v0.0 | Page d'évolution en images, une étiquette par étape, idées écartées conservées |
 
 ## Règles
 
@@ -30,15 +31,18 @@ qui veut nous rejoindre.
 3. **Chaque entrée** donne l'objectif, ce qui a été fait, les constats, les décisions,
    les fichiers produits ou modifiés et l'étape suivante.
 4. **Les itérations de conception ne s'écrasent pas** : croquis, rendus, maquettes et
-   fichiers CAO sont rangés par itération (par ex. `assets/renders/iter-0003/`).
-   Les maquettes numériques et leurs rendus vont dans `docs/viewer/iter-NNNN/` pour
-   être publiés sur le site. Les variantes rejetées sont conservées avec la raison du rejet.
+   fichiers CAO restent accessibles par itération. Les maquettes numériques, leurs rendus
+   et les variantes rejetées vont dans `docs/viewer/iter-NNNN/`, les photos dans
+   `docs/media/NNNN/`, avec la raison du rejet dans l'entrée. `hardware/` contient la
+   version à jour ; les précédentes se retrouvent par leur étiquette (règle 8).
 5. **Les décisions structurantes deviennent des ADR** (`docs/design-decisions/`). Un
    ADR remplacé prend le statut « Remplacé par ADR XXXX » ; il n'est jamais supprimé.
 6. **Bilingue** FR/EN, comme le reste de la documentation.
 7. **Git** : un commit (ou une pull request) par entrée, par exemple
    `docs(journal): 0003 décomposition fonctionnelle`. L'historique Git reste la
    trace complète ; le journal en est le résumé lisible.
+8. **Une étiquette Git par entrée**, `iter-NNNN`, posée sur son commit et jamais déplacée.
+   Chaque nouvelle entrée ajoute aussi sa ligne à la page [Évolution du projet](../evolution.md).
 
 ## Modèle d'entrée
 

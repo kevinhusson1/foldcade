@@ -18,6 +18,7 @@ project's memory and the entry point for anyone who wants to join.
 | [0008](0008-printed-scale-model.md) | 2026-12-23 | Printable 1:5 working scale model | v0.0 | 43 parts for a Bambu Lab A1, 3D assembly view; lever instead of the cable, locked by the panel |
 | [0009](0009-full-height-doors.md) | 2026-12-23 | Full-height doors | v0.0 | One-piece doors folding 270° against the sides; matching band set aside |
 | [0010](0010-simple-wooden-prototype.md) | 2026-12-23 | Wooden prototype with a simplified mechanism | v0.0 | Single-board sides, M12 screw axle, blocks and pins; dimensioned drawings, 3 sheets; final version kept |
+| [0011](0011-project-evolution.md) | 2026-12-23 | Retracing the project's evolution | v0.0 | Evolution page in images, one tag per step, ideas set aside are kept |
 
 ## Rules
 
@@ -28,15 +29,18 @@ project's memory and the entry point for anyone who wants to join.
 3. **Each entry** gives the goal, what was done, findings, decisions, files produced
    or changed, and the next step.
 4. **Design iterations are never overwritten**: sketches, renders, mock-ups and CAD
-   files are stored per iteration (e.g. `assets/renders/iter-0003/`). Digital models
-   and their renders go into `docs/viewer/iter-NNNN/` so the site publishes them.
-   Rejected variants are kept with the reason they were rejected.
+   files stay available per iteration. Digital models, their renders and rejected variants
+   go into `docs/viewer/iter-NNNN/`, photos into `docs/media/NNNN/`, with the reason for
+   the rejection in the entry. `hardware/` holds the current version; earlier ones are
+   found through their tag (rule 8).
 5. **Structural decisions become ADRs** (`docs/design-decisions/`). A superseded ADR
    gets the status "Superseded by ADR XXXX"; it is never deleted.
 6. **Bilingual** EN/FR, like the rest of the documentation.
 7. **Git**: one commit (or pull request) per entry, e.g.
    `docs(journal): 0003 functional breakdown`. Git history remains the complete
    record; the logbook is its readable summary.
+8. **One Git tag per entry**, `iter-NNNN`, set on its commit and never moved. Each new
+   entry also adds its line to the [Project evolution](../evolution.md) page.
 
 ## Entry template
 

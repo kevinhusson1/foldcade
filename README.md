@@ -12,7 +12,9 @@
 ![software](https://img.shields.io/badge/software-MIT-green)
 ![docs](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)
 
-<!-- TODO: hero render or photo: assets/renders/hero.webp -->
+![The cabinet opens, flips and becomes an arcade](docs/viewer/iter-0009/renders/sequence.gif)
+
+**[See the whole project evolve, version by version →](docs/evolution.en.md)**
 
 </div>
 
@@ -55,11 +57,17 @@ bill of materials and a build guide anyone can follow.
 
 | Path | Content |
 |---|---|
+| [`docs/evolution.en.md`](docs/evolution.en.md) | **Start here**: every version, side by side |
+| [`docs/journal/`](docs/journal/index.en.md) | Logbook: the story and decisions, step by step |
+| [`docs/viewer/`](docs/viewer/) | 3D views, images and animations of each iteration |
 | [`docs/`](docs/index.en.md) | Documentation site (MkDocs, EN + FR) |
-| [`hardware/`](hardware/) | CAD, cutting plans, 3D prints, electronics, BOM |
+| [`hardware/`](hardware/) | Current CAD, cutting plans, 3D prints, electronics, BOM |
 | [`software/`](software/) | System image notes, configuration, scripts |
 | [`assets/`](assets/) | Renders and photos |
 | [`.github/`](.github/) | Issue templates, CI |
+
+Each step has its own tag, from `iter-0001` on: pick one in the branch menu to see the
+repository as it was.
 
 ## Get started
 
