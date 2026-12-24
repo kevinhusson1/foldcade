@@ -26,6 +26,7 @@ project's memory and the entry point for anyone who wants to join.
 | [0016](0016-samsung-monitor.md) | 2026-12-24 | Monitor chosen: Samsung S32FG506EU | v0.0 | Crossbar, frame and strut adapted; six cables, PC and console; 17 pages of drawings |
 | [0017](0017-hidden-lock.md) | 2026-12-24 | Locks, slides and latches hidden | v0.0 | The panel locks the arcade; cheeks over the slides; magnetic key for the doors; 18 pages of drawings |
 | [0018](0018-no-flap.md) | 2026-12-24 | The flap removed | v0.0 | The strut is screwed to a disc; no slot, no flap, no hatch; 17 pages of drawings |
+| [0019](0019-scale-model-update.md) | 2026-12-24 | The scale model, up to date | v0.0 | 1:5 scale model redrawn from prototype 0018: 51 parts, 11 plates, hidden mechanism |
 
 ## Rules
 

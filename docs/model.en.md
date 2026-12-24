@@ -68,7 +68,7 @@ Since iteration 0009 the doors cover the **full height** and open 270° against 
 stay open during play. Details in [entry 0009](journal/0009-full-height-doors.md).
 
 **The current arcade has changed**: 32-inch screen, marquee hood, shelves. See the
-[printable model](scale-model.md), iteration 0013. This page keeps the original 27-inch concept.
+[printable model](scale-model.md), iteration 0019. This page keeps the original 27-inch concept.
 
 ## Iterations
 
@@ -77,6 +77,7 @@ folder and a logbook entry.
 
 | Iteration | Date | Level | Content | Logbook |
 |---|---|---|---|---|
+| [0019](viewer/iter-0019/index.html) | 2026-12-24 | Parts, 1:5 | [Printable model](scale-model.md) up to date: hidden mechanism, same dimensions as prototype 0018 | [0019](journal/0019-scale-model-update.md) |
 | [0018](viewer/iter-0018/index.html) | 2026-12-24 | Drawings, 1:1 | 32-inch [wooden prototype](wood-prototype.md): flap removed, strut on a disc | [0018](journal/0018-no-flap.md) |
 | [0017](viewer/iter-0017/index.html) | 2026-12-24 | Drawings, 1:1 | 32-inch [wooden prototype](wood-prototype.md): locks, slides and latches hidden | [0017](journal/0017-hidden-lock.md) |
 | [0016](viewer/iter-0016/index.html) | 2026-12-24 | Drawings, 1:1 | 32-inch [wooden prototype](wood-prototype.md), drawn around the Samsung S32FG506EU | [0016](journal/0016-samsung-monitor.md) |

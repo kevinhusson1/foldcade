@@ -68,7 +68,7 @@ Depuis l'itération 0009, les portes couvrent **toute la hauteur** et s'ouvrent 
 côtés ; elles restent ouvertes en jeu. Détails dans l'[entrée 0009](journal/0009-full-height-doors.md).
 
 **La borne actuelle a changé** : écran de 32 pouces, casquette, étagères. Voir la
-[maquette imprimable](scale-model.md), itération 0013. Cette page garde le concept d'origine en 27 pouces.
+[maquette imprimable](scale-model.md), itération 0019. Cette page garde le concept d'origine en 27 pouces.
 
 ## Itérations
 
@@ -77,6 +77,7 @@ Chaque itération reste consultable ; une nouvelle itération crée un nouveau d
 
 | Itération | Date | Niveau | Contenu | Journal |
 |---|---|---|---|---|
+| [0019](viewer/iter-0019/index.html) | 2026-12-24 | Pièces, 1:5 | [Maquette imprimable](scale-model.md) à jour : mécanisme caché, mêmes cotes que le prototype 0018 | [0019](journal/0019-scale-model-update.md) |
 | [0018](viewer/iter-0018/index.html) | 2026-12-24 | Plans, 1:1 | [Prototype en bois](wood-prototype.md) 32 pouces : volet supprimé, vérin sur un disque | [0018](journal/0018-no-flap.md) |
 | [0017](viewer/iter-0017/index.html) | 2026-12-24 | Plans, 1:1 | [Prototype en bois](wood-prototype.md) 32 pouces : verrous, glissières et loquets cachés | [0017](journal/0017-hidden-lock.md) |
 | [0016](viewer/iter-0016/index.html) | 2026-12-24 | Plans, 1:1 | [Prototype en bois](wood-prototype.md) 32 pouces, dessiné autour du Samsung S32FG506EU | [0016](journal/0016-samsung-monitor.md) |

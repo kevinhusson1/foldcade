@@ -73,6 +73,8 @@ chaque version dans l'[évolution du projet](evolution.fr.md).
 | D57 | Un bouton orange au milieu de la bande libère le pupitre ; la prise USB se décale de 11 cm | L'ancienne targette était inaccessible | IA, validée par le porteur | [0017](journal/0017-hidden-lock.fr.md) | En vigueur |
 | D58 | **Rien ne s'ouvre ni ne bouge sur le dessus pendant la rotation** : le vérin est vissé sur un disque qui sert d'axe, à 30 mm du centre | Le volet avait un mouvement bizarre et compliquait l'ensemble | Demande du porteur, solution de l'IA | [0018](journal/0018-no-flap.fr.md) | En vigueur, remplace le volet de D50 |
 | D59 | Un vérin à embouts plats, tenu par deux vis M8 ; le côté droit se ferme en dernier, sans trappe | Moins de pièces ; la trappe ne permettait pas d'atteindre le haut du vérin | IA | [0018](journal/0018-no-flap.fr.md) | En vigueur |
+| D60 | **La maquette au 1:5 suit le prototype en bois** : mêmes cotes, même mécanisme caché | Celle de l'étape 0013 montrait un loquet et des leviers abandonnés depuis | Porteur | [0019](journal/0019-scale-model-update.fr.md) | En vigueur |
+| D61 | Des pièces simplifiées à cette échelle : vérin factice, verrous sans ressort devant l'axe, gâche souple à la place de la clé aimantée | Trop petites pour être imprimées ou achetées | IA | [0019](journal/0019-scale-model-update.fr.md) | Proposée |
 
 ## Remises en question
 
@@ -102,6 +104,7 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0017 | Un loquet magnétique du commerce sur les portes, **proposé par l'IA** | Il se visse sur la face intérieure, qui se retrouve dehors quand la porte est rabattue | Des vis cachées dans le chant (D56) |
 | 0018 | Un volet qui se soulève pendant la rotation (D50), **proposé par l'IA** | Le porteur trouve ce mouvement bizarre, et de trop | Le vérin se rapproche de l'axe : plus de fente à cacher (D58) |
 | 0018 | Le vérin posé par une trappe, **erreur de l'IA** depuis l'étape 0015 | Il aurait fallu le comprimer de 16 mm à la main, alors qu'il pousse avec 70 kg | Trou percé à la place réelle du vérin détendu, côté ouvert (D59) |
+| 0019 | Imprimer la maquette de l'étape 0013 | Elle ne ressemblait plus au prototype : l'IA l'a signalé avant l'impression | Maquette redessinée d'après l'étape 0018 (D60) |
 
 ## Ce que l'IA a proposé
 
@@ -121,6 +124,7 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0016 | Quatre écrans de 32 pouces : Samsung S32FG506EU, LG 32G620B, LG 32GS75Q, iiyama GB3272QSU | Samsung retenu |
 | 0017 | Verrou commandé par le pupitre, sécurité magnétique sur les portes, glissières cachées | Validés : « oui je valide » |
 | 0018 | Attache du vérin sur un disque, sans fente ni volet, pour 1,2 kg d'effort de plus | Validée : « oui, vas-y » |
+| 0019 | Mettre la maquette à jour avant de l'imprimer, avec des pièces cachées simplifiées | Validée : « oui, mets la maquette à jour » |
 
 ## Questions ouvertes
 

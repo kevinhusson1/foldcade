@@ -1,7 +1,7 @@
 """Maillages et cinematique communs a build.py, check.py et a la visionneuse."""
 import pickle
 from concurrent.futures import ProcessPoolExecutor
-from math import cos, radians, sin
+from math import atan2, cos, degrees, radians, sin
 from pathlib import Path
 
 import numpy as np
@@ -35,7 +35,7 @@ def load(names=None, workers=6):
     src = max((Path(__file__).parent / n).stat().st_mtime for n in ("foldcade_model.py", "params.json", "meshes.py"))
     if CACHE.exists() and CACHE.stat().st_mtime > src:
         return pickle.loads(CACHE.read_bytes())
-    order = sorted(F.CATALOG, key=lambda n: n not in ("corps", "tiroir", "ecran-masque", "fronton-masque"))
+    order = sorted(F.CATALOG, key=lambda n: n not in ("corps", "tiroir", "ecran-masque", "fronton-masque", "flanc-module-D"))
     with ProcessPoolExecutor(workers) as ex:
         out = dict(ex.map(_one, order))
     out = {n: out[n] for n in F.CATALOG}
@@ -65,27 +65,24 @@ def RY(deg):
     return m
 
 
-def group_matrix(group, theta=0.0, s=0.0, doors=0.0, latch=0.0, cranB=0.0, cranR=0.0):
+def group_matrix(group, theta=0.0, s=0.0, doors=0.0, plate=0.0, lift=0.0):
     """Matrice d'un groupe. theta : 0 borne, 180 range ; s : sortie du tiroir ; doors : angle ;
-    latch/cran : recul des dents (mm)."""
-    ax = T(0, F.AX_Y, F.AX_Z)
+    plate : sortie de la plaque ; lift : levee du loquet du pupitre (mm)."""
+    M = T(0, F.AX_Y, F.AX_Z) @ RX(theta)
     if group == "module":
-        return ax @ RX(theta)
+        return M
     if group == "tiroir":
-        return ax @ RX(theta) @ T(0, 0, s)
+        return M @ T(0, 0, s)
+    if group == "verrou":
+        return M @ T(0, lift * F._SD[1], lift * F._SD[0])
+    if group in ("tube", "tige"):                         # verin : du pivot du meuble au maneton du disque
+        (ub, vb), (ua, va) = F.strut_pin(theta), F.STRUT_A
+        o = (ua, va) if group == "tube" else (ub, vb)
+        return T(0, F.AX_Y + o[1], F.AX_Z + o[0]) @ RX(degrees(atan2(ub - ua, vb - va)))
     if group == "plaque":
-        return T(0, 0, F.plate_pos(theta))
-    if group == "levier":
-        piv = T(0, F.AX_Y - F.LD, F.AX_Z)
-        return piv @ RX(-F.lever_angle(theta)) @ np.linalg.inv(piv)
+        return T(0, 0, plate)
     if group in ("porteD", "porteG"):
         sg = 1 if group == "porteD" else -1
         h = T(sg * F.HINGE_X, 0, F.HINGE_Z)
         return h @ RY(sg * doors) @ np.linalg.inv(h)
-    if group == "loquet":
-        return T(0, 0, -latch)
-    if group == "cranB":
-        return T(0, 0, -cranB)
-    if group == "cranR":
-        return T(0, 0, cranR)
     return np.eye(4)

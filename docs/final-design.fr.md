@@ -18,7 +18,7 @@ quincaillerie du commerce. **Aucune pièce en métal à fabriquer.**
 | Aide au levage | | Un cache d'écrou | Un vérin à gaz, deux vis M8 |
 | Câbles | Un canal dans le flanc | Couvercle et sortie | Collier, gaine tressée |
 | Butées | Traverse et tampons | | Vis à bois, feutre |
-| Plaque au sol | Plaque et leviers en contreplaqué | Galets | Vis servant d'axes |
+| Plaque au sol | Plaque et leviers en contreplaqué, montrés par la [maquette 0013](journal/0013-32-inch-scale-model.md) | Galets | Vis servant d'axes |
 | Verrou caché | | Fourchettes, boîtiers, coulisseaux | Deux vis M12, deux ressorts |
 | Pupitre | Caisson, joues et fond de 3 mm | Loquet, cales | Glissières, une vis M8, un ressort |
 | Portes | | Gâche, bagues, clé | Deux vis M5, deux aimants |

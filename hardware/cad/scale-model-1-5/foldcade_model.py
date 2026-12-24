@@ -1,68 +1,70 @@
-"""FoldCade - maquette fonctionnelle imprimable du concept C2 (echelle 1:5).
+"""FoldCade - maquette fonctionnelle imprimable de la borne de 32 pouces (echelle 1:5).
 
-Parametric printable working model of concept C2. Licence : CERN-OHL-P-2.0 (modele), MIT (code).
-Attribution : FoldCade contributors.
+Printable working scale model of the 32-inch arcade, same design as the wooden prototype (iteration 0018).
+Licence : CERN-OHL-P-2.0 (modele), MIT (code). Attribution : FoldCade contributors.
 
 Reperes (mm imprimes) :
-  meuble  : x largeur (0 au centre), y hauteur (sol = 0), z profondeur (facade = 0, mur = -D)
+  meuble  : x largeur (0 au centre), y hauteur (table = 0), z profondeur (facade = 0, mur = -D)
   module  : x, v (haut), u (vers l'avant), origine sur l'axe de retournement
   Rotation du module : theta = 0 en mode borne, 180 deg range. (v, u) tourne comme rotation.x de three.js.
-Tout ce qui est orange est le mecanisme.
+Le verin factice et le loquet du pupitre sont orange ; borne ouverte, ils ne se voient pas.
 """
 import json
 from math import atan2, cos, degrees, hypot, pi, radians, sin, tan
 from pathlib import Path
 
-from build123d import (Align, Axis, Box, CenterArc, Circle, Cone, Cylinder, Plane, Polygon, Pos,
-                       Rectangle, SlotArc, Sphere, chamfer, extrude, mirror)
+from build123d import (Align, Axis, Box, Circle, Cone, Cylinder, Plane, Polygon, Pos,
+                       Rectangle, Sphere, chamfer, extrude, mirror)
 
 HERE = Path(__file__).resolve().parent
 T = json.loads((HERE / "params.json").read_text(encoding="utf-8"))
 S, C, M = T["scale"], {k: v * T["scale"] for k, v in T["concept"].items()}, T["model"]
-TILT, SLOPE, N_BTN = radians(T["concept"]["tilt"]), radians(T["concept"]["slope"]), T["concept"]["buttons"]
+TILT, SLOPE = radians(T["concept"]["tilt"]), radians(T["concept"]["slope"])
 FIT, SL = M["fit"], M["slide"]
 
 # ------------------------------------------------------------------ cotes derivees
-AX_Y = C["pivotY"]                                       # hauteur de l'axe
-AX_Z = (C["tb"] + C["D"] - C["td"]) / 2 - C["D"]          # axe en z
-WI = C["W"] / 2 - C["t"]                                 # face interieure des flancs du meuble
-WC = WI + M["core"]                                      # face exterieure du coeur
-WO = WC + M["skin"]                                      # face exterieure du meuble
+AX_Y, AX_Z = C["pivotY"], C["pivotZ"]                    # axe de retournement
+WO = C["W"] / 2                                          # cote du meuble : face exterieure de la peau
+WK = WO - C["skin"]                                      # face interieure de la peau
+WL = WK - C["hollow"]                                    # face exterieure de la joue : le creux va de WL a WK
+WI = WL - C["lining"]                                    # face interieure de la joue
 WM = WI - C["sideGap"]                                   # face exterieure du module
-WF = WM - M["flank"]                                     # face interieure des flancs du module
+WF = WM - C["flank"]                                     # face interieure des flancs du module
 A = C["plateOff"]                                        # dessous du plateau (module)
 TP = 3.6                                                 # epaisseur du plateau
 DECK = A + TP                                            # dessus du plateau
-UB, UF = -C["modDepth"] / 2, C["modDepth"] / 2
+UB, UF = C["modBack"], C["modFront"]
 VP = A + C["deckH"]                                      # dessus du pupitre
-HC = AX_Y - A                                            # hauteur du meuble
+HC = C["H"]                                              # hauteur du meuble
+VE = HC - AX_Y                                           # dessus des cotes, compte depuis l'axe
 TRAVEL = C["drawerTravel"]
 PANEL_T = 2.4                                            # dos du module
 UR = UB + PANEL_T                                        # arriere des flancs du module
-DROP = UF * tan(SLOPE)                                   # baisse du bord avant des commandes
 SU = C["stripU"]                                         # pied de la bande de boutons, sous l'ecran
-VSB, SCL = VP + C["strip"], C["screenL"]                 # bas et longueur du logement d'ecran
+VSB, SCL = C["screenV"], C["screenL"]                    # bas et longueur du logement d'ecran
 SCR_W, SCR_H = C["imageW"], C["imageH"]
 MON_W, MON_H, MON_T = C["monitorW"], C["monitorH"], C["monitorT"]
 UST, VST = -SCL * sin(TILT), VSB + SCL * cos(TILT)
 UMQ, VMQ, VTOP = C["hoodU"], C["hoodV"], C["hoodV"] + C["hoodH"]          # casquette
 UTB, VBK = C["topU"], VTOP - C["topCh"]
 VBR = VBK + PANEL_T * (VTOP - VBK) / (UTB - UB)
-Y0C = 2.4                                                # bas des flancs du meuble
+Y0C = C["foot"]                                          # bas des cotes du meuble
 V0C = Y0C - AX_Y
-UC0, UC1 = -C["D"] - AX_Z, -C["td"] - 0.2 - AX_Z          # flancs du meuble en u (0,2 mm de jeu derriere les portes)
+DOOR_Y0, DOOR_Y1, DOOR_T = C["doorY0"], HC - 0.4, C["td"]           # portes toute hauteur
+UC0, UC1 = -C["D"] + C["tb"] - AX_Z, -DOOR_T - 0.2 - AX_Z            # cotes du meuble en u (0,2 mm de jeu derriere les portes)
 BASE_Y0, BASE_Y1, LID_T = 3.0, C["floorIn"], 1.2
-DOOR_Y0, DOOR_Y1, DOOR_T = C["floorIn"] - 3.6, HC, C["td"]          # portes toute hauteur
 HINGE_X, HINGE_Z, KNUCKLE = WO + 0.3, 0.0, 1.85          # axe a l'angle avant exterieur : ouverture a 270 deg
-# mecanisme
-CR, LD = M["crank_r"], M["lever_d"]
-PLATE_STROKE = C["stabX"] + 40 * S
-LA = AX_Y - LD - 4.6                                     # bras bas du levier (pivot -> pion de plaque)
-RS, AS = hypot(M["stop_u"], M["stop_v"]), degrees(atan2(M["stop_v"], M["stop_u"]))
-UBUMP, NUB0, NUB1 = 40.5, 38.0, 43.0                     # languette de verrou du tiroir
+# axe et verin
+HUB_R, KEY_R, BORE_R = M["hub_r"], M["key_r"], M["bore_r"]
+STRUT_B = tuple(C[k] * M["crank"] for k in ("strutBu", "strutBv"))   # maneton du verin sur le disque (u, v)
+STRUT_A = (C["strutAu"], C["strutAv"])                   # pivot du verin sur le meuble (u, v)
+EYE_R, PIN_R = 2.1, 1.2
+# languette de verrou du tiroir
+UBUMP, NUB0, NUB1 = UF - 4.5, UF - 7.0, UF - 2.0
 TV0, TV1 = -4.4, 1.0
 BUMP_TIP, LAND = WF - M["bump_h"], WF - SL
-GROOVE_W, GROOVE_D = 2 * M["pin_r"] + 0.6, 1.8
+# plaque au sol
+PLATE_TRAVEL, PZ0, PZ1, PW = C["plateTravel"], C["plateBack"], C["plateFront"], C["plateW"] / 2
 
 
 # ------------------------------------------------------------------ outils
@@ -132,19 +134,20 @@ def offset_poly(pts, d):
 
 
 # ------------------------------------------------------------------ lois de mouvement (degres, mm)
-def lever_angle(theta):
-    """Angle du levier (deg) ; positif = bas du levier vers l'avant."""
-    t = radians(theta)
-    return degrees(atan2(CR * cos(t), LD + CR * sin(t)))
+def strut_pin(theta):
+    """Position (u, v) du maneton du verin, dans le repere du meuble, l'axe a l'origine."""
+    a = radians(theta)
+    u, v = STRUT_B
+    return u * cos(a) + v * sin(a), v * cos(a) - u * sin(a)
 
 
-def plate_pos(theta):
-    """Avance de la plaque depuis sa position rangee."""
-    return LA * (sin(radians(lever_angle(theta))) - sin(radians(lever_angle(180))))
+def strut_length(theta):
+    u, v = strut_pin(theta)
+    return hypot(u - STRUT_A[0], v - STRUT_A[1])
 
 
 def tongue_push(s):
-    """Deplacement vers l'exterieur du verrou de tiroir quand le tiroir est sorti de s."""
+    """Deplacement vers l'exterieur du verrou quand le tiroir est sorti de s."""
     full = LAND - BUMP_TIP
     tip = 1.2
     u = UBUMP - s                                         # position de la bosse, repere tiroir
@@ -164,126 +167,51 @@ def drawer_land():
     d = 0.7
     lo = BUMP_TIP - 0.4
     run = LAND - lo
-    return [(41.5, lo), (UBUMP - 1.2 - 0.6, lo), (UBUMP - 1.8 - run, LAND), (n + 1.4 + d, LAND), (n + 1.4, LAND - d),
+    return [(UBUMP + 1.0, lo), (UBUMP - 1.2 - 0.6, lo), (UBUMP - 1.8 - run, LAND), (n + 1.4 + d, LAND), (n + 1.4, LAND - d),
             (n - 1.4, LAND - d), (n - 1.4 - 0.45, LAND), (UR + 0.4 + 2.4, LAND), (UR + 0.4, LAND - 2.4)]
 
 
 # ------------------------------------------------------------------ meuble
-def _latch_beams(u_list, v0, v1, t):
-    s = None
-    for u in u_list:
-        r = rect(u, u + t, v0, v1)
-        s = r if s is None else s + r
-    return s
-
-
-LATCH = dict(col=(24.0, 29.5), v0=-30.0, foot=(-80.0, -74.0), t=1.2, head=(-32.0, -22.0))
-CRAN = dict(col=(24.0, 29.5), v0=-7.0, foot=(-37.0, -31.0), t=1.4)
-
-
-def latch():
-    """Loquet automatique (flanc droit, avant) : passe seul, se libere en poussant le bouton."""
-    x0, x1 = WI + 2.5, WI + 3.9
-    c0, c1 = LATCH["col"]
-    v0 = LATCH["v0"]
-    flat = rect(c0, c1, v0, 2.45) + rect(c0, 33.2, -2.6, 2.45) + rect(c0, 45, v0, v0 + 5.5)
-    flat += _latch_beams((c0, c1 - LATCH["t"]), LATCH["foot"][1], v0, LATCH["t"])
-    flat += rect(22.5, 31, *LATCH["foot"])
-    p = ext(flat, x0, x1)
-    p += ext(rect(43.6, 49.4, *LATCH["head"]), WI + 1.0, x1)
-    p += ext(poly((26.5, 2.45), (33.2, 2.45), (33.2, 1.0), (29.6, -2.6), (26.5, -2.6)), WI + 0.3, x0)
-    return p
-
-
-def _cran_front():
-    x0, x1 = WI + 2.5, WI + 3.9
-    c0, c1 = CRAN["col"]
-    v0 = CRAN["v0"]
-    flat = rect(c0, c1, v0, 2.45) + rect(c0, 31.8, -1.2, 2.45)
-    flat += _latch_beams((c0, c1 - CRAN["t"]), CRAN["foot"][1], v0, CRAN["t"]) + rect(22.5, 31, *CRAN["foot"])
-    tooth = poly((27, 3.2), (31.45, 3.2), (31.95, 2.7), (31.95, 1.2), (29.55, -1.2), (27, -1.2))
-    return ext(flat, x0, x1) + ext(tooth, WI + 0.3, x0)
-
-
-def cran_stowed():
-    """Cran de position rangee (flanc droit, arriere)."""
-    return Pos(0, -2 * M["stop_v"], 0) * mirror(_cran_front(), about=Plane.XY)
-
-
-def cran_arcade():
-    """Cran de position borne (flanc gauche, avant)."""
-    return mir(_cran_front())
-
-
-def _cavity_latch(kind):
-    x0, x1, xo = WI, WI + 2.4, WC
-    if kind == "latch":
-        L, back = LATCH, 3.4
-    else:
-        L, back = CRAN, 1.8
-    c0, c1 = L["col"]
-    v0, g = L["v0"], 0.4
-    top = 2.45 + 0.35
-    s = rect(c0 - back, c1 + g, v0 - g, top) + rect(c0 - back, 33.6, -3.2, top)
-    s += rect(c0 - back, c1 + g, L["foot"][1] - 0.1, v0)
-    s += rect(22.9 - 0.1, 31.5, L["foot"][0] - 0.1, L["foot"][1] + 0.1)       # pied decale : precontrainte 0,4 mm
-    win = rect(c0 - back + 2.0, 34, -3.4 if kind == "latch" else -2.0, 3.5 if kind != "latch" else top)
-    if kind == "latch":
-        s += rect(c0 - back, UC1 + 1, v0 - g, v0 + 5.5 + g)
-        hv0, hv1 = L["head"]
-        head = ext(rect(40.0, UC1 + 1, hv0 - g, hv1 + g), WI + 0.7, xo + 1)
-    p = ext(s, x1, xo + 1) + ext(win, x0 - 1, x1 + 0.1)
-    return p + head if kind == "latch" else p
-
-
-BACK_TABS = [(20, 34), (70, 84), (120, 134), (165, 179)]
+BACK_TABS = [(20, 34), (70, 84), (124, 138), (150, 162)]
 BASE_TABS = [(-93, -80), (-21.5, -14)]
-PEGS = [(-16.5, 2.5), (15.4, 2.5), (-42, -95), (42, -95), (-43, -150), (43, -150)]
-HINGE_Y = [(5.5, 8.1), (171.7, 174.3)]
+PEGS = [(-41, 128 - AX_Y), (43.3, 130 - AX_Y), (-41, 50 - AX_Y), (43.3, 50 - AX_Y), (0, 8.6 - AX_Y), (0, 66.8 - AX_Y), (-20, 6.3), (24, 6.3)]
+HINGE_Y = [(19.0, 21.6), (168.7, 171.3)]
+OUTLET = (-31.6, -14.8, 104.2 - AX_Y, 113.8 - AX_Y)      # sortie des cables, au ras de l'etagere haute
+CLAMP = (-8.0, -71.6)                                    # deux plots : les cables passent entre
+ROUND = 8.1                                              # le creux est libre jusque la autour de l'axe
 
 
-def lever_sweep(extra):
-    """Emprise balayee par le levier (esquisse)."""
-    s = disc(0, -LD, 4.2 + extra)
-    lim = lever_angle(0)
-    up, lo, w = 35.5, LA + 3.6, 3.5
-    n = 6
-    for i in range(n + 1):
-        b = radians(-lim + 2 * lim * i / n)
-        # haut du levier : oppose au bas
-        def P(sv, sw):
-            return (sv * -sin(b) + sw * cos(b), -LD + sv * cos(b) + sw * sin(b))
-        e = extra
-        s += poly(P(-lo - e, -w - e), P(-lo - e, w + e), P(up + e, w + e), P(up + e, -w - e))
-    return s
-
-
-def core(side="R"):
-    """Coeur du flanc du meuble : palier, rainure de butee, poche de verrou, cavites du levier et du loquet."""
-    p = ext(rect(UC0, UC1, V0C, HC - AX_Y), WI, WC)
-    p -= ext(lever_sweep(0.6) & rect(-60, 60, V0C - 5, 7.2), WI + 2.4, WC + 1)
-    p += ext(disc(0, -LD, 2.0), WI + 2.0, WI + 3.85)
-    p -= ext(disc(0, 0, M["journal_r"] + 0.2), WI - 1, WC + 1)
-    over = degrees((GROOVE_W / 2 - M["pin_r"]) / RS)
-    arc = SlotArc(CenterArc((0, 0), RS, AS - 180 + over, 180 - 2 * over), GROOVE_W)
-    p -= ext(arc, WI - 1, WI + GROOVE_D)
-    p -= ext(disc(M["stop_u"], M["stop_v"], M["pin_r"] + 0.3), WI - 1, WC + 1)
-    p -= ext(rect(NUB0 - 0.7, NUB1 + 0.7, TV0 - 0.4, TV1 + 0.4), WI - 1, WI + 2.3)
-    p -= ext(rect(-28.8, 28.8, V0C - 1, 10.6 - AX_Y), WI - 1, WC + 1)                 # passage des pattes de plaque
-    for y0, y1 in BACK_TABS:
-        p -= abox(WI - 1, WI + 2.4, y0 - FIT, y1 + FIT, -C["D"] - 1, -C["D"] + 2.0 + FIT)
+def side(sg="R"):
+    """Cote du meuble : joue de 2 mm et lattes de 4 mm d'un seul bloc. Le creux entre les lattes cache le verin ou les cables."""
+    p = ext(rect(UC0, UC1, V0C, VE), WI, WL)
+    lat = rect(39.4, UC1, V0C, VE) + rect(UC0, -35.0, V0C, VE) + rect(UC0, UC1, V0C, V0C + 12) + rect(UC0, UC1, 3.6, VE)
+    for y0, y1 in ((63.8, 69.8), (97.6, 103.6)):
+        lat += rect(UC0, UC1, y0 - AX_Y, y1 - AX_Y)
+    lat -= rect(-9.4, 9.4, -20, ROUND)                    # le dessus du creux reste ferme par une levre de 0,9 mm
+    if sg == "R":
+        lat -= disc(*STRUT_A, EYE_R + 1.1)
+    p += ext(lat, WL - 0.1, WK)
+    if sg == "R":
+        p += ext(disc(*STRUT_A, PIN_R), WL - 0.1, WK - 0.4)
+    else:
+        for s in (-1, 1):
+            p += ext(disc(CLAMP[0] + 1.85 * s, CLAMP[1] - 1.85 * s, 1.2), WL - 0.1, WK - 0.4)
+        p -= ext(rect(*OUTLET), WI - 1, WL + 0.1)
+    p -= ext(disc(0, 0, HUB_R + 0.2), WI - 1, WL + 0.1)
+    p -= ext(rect(NUB0 - 0.7, NUB1 + 0.7, TV0 - 0.4, TV1 + 0.4), WI - 1, WI + 2.4)
+    for y0, y1 in BACK_TABS:                              # encoches des tenons du dos, cachees par la peau
+        p -= abox(WL + 0.2, WK + 1, y0 - FIT, y1 + FIT, -C["D"], -C["D"] + C["tb"] + 2.4)
     for z0, z1 in BASE_TABS:
         p -= abox(WI - 1, WI + 2.4, BASE_Y0 - FIT, 9 + FIT, z0 - FIT, z1 + FIT)
     for u, v in PEGS:
-        p -= ext(disc(u, v, 2.05), WC - 2.4, WC + 1)
-    for y0, y1 in HINGE_Y:
-        p -= abox(WI + 1.8, WC + 1, y0 - 0.1, y1 + 0.1, AX_Z + 37.4, 0)
-    if side == "R":
-        p -= _cavity_latch("latch")
-        p -= Pos(0, -2 * M["stop_v"], 0) * mirror(_cavity_latch("cran"), about=Plane.XY)
-        return p
-    p -= _cavity_latch("cran")
-    return mir(p)
+        p -= ext(disc(u, v, 2.05), WK - 2.4, WK + 1)
+    for y0, y1 in HINGE_Y:                                # logement des paumelles : un crochet, ferme par la peau
+        p -= abox(WK - 2.3, WK + 1, y0 - 0.1, y1 + 0.1, HOOK - 0.1, 0)
+        p -= abox(WK - 3.6, WK + 1, y0 - 0.1, y1 + 0.1, HOOK - 0.1, HOOK + 2.1)
+    return p if sg == "R" else mir(p)
+
+
+HOOK = AX_Z + 40.2                                       # fond du logement des paumelles (z)
 
 
 def _to_cabinet(p):
@@ -291,25 +219,42 @@ def _to_cabinet(p):
 
 
 def skin():
-    """Parement exterieur (droite), cache le mecanisme ; demontable, sans colle."""
-    p = ext(rect(UC0, UC1, V0C, HC - AX_Y), WC, WO)
+    """Peau exterieure (droite) : elle ferme le creux ; clipsee, sans colle."""
+    p = ext(rect(UC0, UC1, V0C, VE), WK, WO)
     for u, v in PEGS:
-        p += ext(disc(u, v, 1.95), WC - 2.1, WC + 0.2)
+        p += ext(disc(u, v, 1.95), WK - 2.1, WK + 0.2)
     return p
 
 
 def bracket():
     """Paumelle a 270 deg : axe en filament 1,75 mm a l'angle avant exterieur du meuble. Quatre pieces identiques."""
     y0, y1 = HINGE_Y[1]
-    p = box(WI + 1.95, WC - 0.1, y0, y1, AX_Z + 37.7, -DOOR_T + 0.1) + box(HINGE_X - 3.5, HINGE_X, y0, y1, -DOOR_T + 0.02, 0)
-    p += cyl(HINGE_X, y0, HINGE_Z, KNUCKLE, y1 - y0)
+    p = box(WK - 2.1, WK - 0.1, y0, y1, HOOK, -DOOR_T - 0.05) + box(WK - 3.4, WK - 0.1, y0, y1, HOOK, HOOK + 1.9)
+    p += box(HINGE_X - 3.5, WK - 0.1, y0, y1, -6, -DOOR_T + 0.3)
+    p += box(HINGE_X - 3.5, HINGE_X, y0, y1, -DOOR_T + 0.02, 0) + cyl(HINGE_X, y0, HINGE_Z, KNUCKLE, y1 - y0)
     return p - cyl(HINGE_X, y0 - 1, HINGE_Z, 0.95, 5)
+
+
+# patins : deux longues semelles collees sous le socle, qui guident la plaque au sol
+SKID = (60.5, 68.5, -97.0, -5.0)                         # x0, x1, z0, z1
+SKID_TABS = (-80.0, -25.0)
+EAR = 30.0                                               # longueur des oreilles de la plaque
+STOP_Z = PZ0 + EAR + PLATE_TRAVEL                        # la plaque bute la, sortie de 48 mm
+
+
+def skid():
+    x0, x1, z0, z1 = SKID
+    p = box(x0, x1, 0, BASE_Y0, z0, z1) - box(x0 - 1, x0 + 2.5, 0.7, 2.1, z0 - 1, STOP_Z)
+    p += ext(poly((-94.9, 0.6), (-94.9, 0.8), (-94.3, 1.25), (-93.9, 1.25), (-93.4, 0.8), (-93.4, 0.6)), x0, x0 + 2.6)      # petit cran : la plaque ne tombe pas derriere
+    for z in SKID_TABS:
+        p += box(65, x1, BASE_Y0 - 0.1, 6, z - 4, z + 4)
+    return p
 
 
 def base():
     """Socle : bac a lest ferme par un couvercle, tenons lateraux."""
     w = WI - 0.1
-    z0, z1 = -C["D"] + 2.1, -DOOR_T - 0.2
+    z0, z1 = -C["D"] + C["tb"] + 0.1, -DOOR_T - 0.2
     p = box(-w, w, BASE_Y0, BASE_Y1, z0, z1)
     nx, nz, wall = 5, 3, 2.0
     cx, cz = (2 * w - 4 - wall * (nx - 1)) / nx, (z1 - z0 - 4 - wall * (nz - 1)) / nz
@@ -318,56 +263,71 @@ def base():
             x, z = -w + 2 + i * (cx + wall), z0 + 2 + j * (cz + wall)
             p -= box(x, x + cx, BASE_Y0 + 1.2, BASE_Y1 + 1, z, z + cz)
     p -= box(-w + 1.2, w - 1.2, BASE_Y1 - LID_T - 0.1, BASE_Y1 + 1, z0 + 1.2, z1 - 1.2)
+    top = BASE_Y1 - LID_T - 0.1
     for sx in (-1, 1):
-        for z in (-89, -12):
-            p += cyl(sx * 64, BASE_Y0, z, 4.2, BASE_Y1 - LID_T - 0.1 - BASE_Y0)
-            p -= cyl(sx * 64, BASE_Y0 - 1, z, 2.1, 6)
+        for z in SKID_TABS:                               # tenons des patins
+            a, b = sorted((sx * 63.0, sx * 70.5))
+            p += box(a, b, BASE_Y0, top, z - 6, z + 6)
+            a, b = sorted((sx * (65 - FIT), sx * (SKID[1] + FIT)))
+            p -= box(a, b, 0, 6.2, z - 4 - FIT, z + 4 + FIT)
         for tz0, tz1 in BASE_TABS:
             p += box(min(sx * w, sx * (WI + 2.2)), max(sx * w, sx * (WI + 2.2)), BASE_Y0, 9, tz0, tz1)
-    return p
-
-
-CATCH = (4.0, 12.4)                                       # languettes de cran de porte (x), entre deux nervures du socle
+    p += box(-6, 6, BASE_Y0, 9, z1 - 6, z1 - 1)            # tenon de la gache des portes
+    return p - box(-3 - FIT, 3 + FIT, 0, 5.05, z1 - 4.2, z1 + 1)
 
 
 def lid():
-    """Fond visible du meuble : couvercle du lest et crans de portes."""
+    """Fond visible du meuble : couvercle du lest."""
     w = WI - 0.1 - 1.2 - 0.2
-    z0, z1 = -C["D"] + 2.1 + 1.4, -DOOR_T - 1.6
-    p = box(-w, w, BASE_Y1 - LID_T, BASE_Y1, z0, z1)
+    return box(-w, w, BASE_Y1 - LID_T, BASE_Y1, -C["D"] + C["tb"] + 1.5, -DOOR_T - 1.6)
+
+
+KEEPER = dict(x=(14.0, 22.0), z=-1.9, top=4.7, t=1.1, tip=5.85)       # gache : bosse sous chaque porte
+
+
+def keeper():
+    """Gache des portes : une lame souple sous chaque porte, cachee sous leur chant. Rien au dos des portes."""
+    k = KEEPER
+    z0, z1 = -DOOR_T - 0.2, -0.3
+    p = box(-3, 3, 2.4, 4.9, z0, z1) + box(-3, 3, 3.0, 4.9, z0 - 4, z0 + 0.1)
+    p += box(-k["x"][1] - 0.6, k["x"][1] + 0.6, k["top"] - k["t"], k["top"], z0 + 0.2, z1)
+    y, h = k["top"], k["tip"] - k["top"]
     for sx in (-1, 1):
-        a, b = sorted((sx * CATCH[0], sx * CATCH[1]))
-        p -= box(a - 0.7, b + 0.7, 0, 20, -24, -6.6) - box(a, b, 0, 20, -24.1, -7.3)
-        y = BASE_Y1 - 0.05
-        p += ext(poly((-9.6, y), (-8.9, y + 0.75), (-8.5, y + 0.75), (-7.8, y)), a, b)
+        a, b = sorted(sx * c for c in k["x"])
+        p += ext(poly((k["z"] - h - 0.2, y - 0.1), (k["z"] - 0.2, y + h), (k["z"] + 0.2, y + h), (k["z"] + h + 0.2, y - 0.1)), a, b)
     return p
 
 
-def foot():
-    y = BASE_Y0
-    return cyl(64, 0, -12, 4.0, y) + cyl(64, y - 0.1, -12, 2.0, 5.0)
+VENTS = [(x, y) for y in (86.0, 120.0) for x in (-48, -16, 16, 48)]
+RAIL = (A - 8.0, A)                                      # traverse de butee, borne droite (v)
+PAD = (28.0, 40.0)                                       # tampons, borne rangee (y)
 
 
 def cabinet_back():
-    w = WI - 0.1
-    p = box(-w, w, BASE_Y0, HC, -C["D"], -C["D"] + 2.0)
-    for y0, y1 in BACK_TABS:
-        p += box(-WI - 2.2, WI + 2.2, y0, y1, -C["D"], -C["D"] + 2.0)
+    """Dos sur toute la largeur. La butee de la borne droite et les tampons de la borne rangee font partie du dos."""
+    z = -C["D"]
+    zi = z + C["tb"]
+    p = box(-WO, WO, Y0C, HC, z, zi)
+    p += box(-WI + 0.1, WI - 0.1, AX_Y + RAIL[0], AX_Y + RAIL[1], zi - 0.1, zi + C["td"])
+    for sx in (-1, 1):
+        a, b = sorted((sx * (WI - 0.4), sx * (WI - 8.4)))
+        p += box(a, b, *PAD, zi - 0.1, AX_Z - UMQ - 0.05)
+        a, b = sorted((sx * (WL + 0.35), sx * (WK - 0.15)))
+        for y0, y1 in BACK_TABS:
+            p += box(a, b, y0, y1, zi - 0.1, zi + 2.2)
     for y in SHELF_Y:                                     # mortaises des etageres
         for x in SHELF_X:
-            p -= box(x - 7 - FIT, x + 7 + FIT, y - SHELF_T - FIT, y + FIT, -C["D"] - 1, -C["D"] + 3)
-    for y in (84.0, 87.5, 91.0, 119.0, 122.5, 126.0):     # ouies d'aeration derriere les appareils
-        for x in (-56, -28, 0, 28, 56):
-            p -= box(x - 9, x + 9, y, y + 1.6, -C["D"] - 1, -C["D"] + 3)
-    return p - cyl(60, 24, -C["D"] - 1, 4, 5, "z")         # cable secteur
+            p -= box(x - 7 - FIT, x + 7 + FIT, y - SHELF_T - FIT, y + FIT, z - 1, zi + 1)
+    for x, y in VENTS:                                    # aeration derriere les appareils
+        p -= cyl(x, y, z - 1, 5, 5, "z")
+    return p - cyl(0, 26.6, z - 1, 6, 5, "z")             # cable secteur
 
 
-DOOR_LUGS = [(DOOR_Y0, DOOR_Y0 + 3.5), (HINGE_Y[1][0] - 3.8, HINGE_Y[1][0] - 0.25), (HINGE_Y[1][1] + 0.25, HINGE_Y[1][1] + 3.8)]
-CATCH_Y = BASE_Y1 + 0.35
+DOOR_LUGS = [(y0 - 3.8, y0 - 0.25) for y0, _ in HINGE_Y] + [(y1 + 0.25, y1 + 3.8) for _, y1 in HINGE_Y]
 
 
 def door(side="R"):
-    """Porte toute hauteur, d'une seule piece ; charnons a l'angle : elle se rabat a 270 deg contre le flanc."""
+    """Porte toute hauteur, d'une seule piece ; charnons a l'angle : elle se rabat a 270 deg contre le cote."""
     x0, x1 = 0.3, WO - 0.3
     p = box(x0, x1, DOOR_Y0, DOOR_Y1, -DOOR_T, 0)
     p = chamfer(p.edges().filter_by(Axis.Y).group_by(Axis.X)[-1].sort_by(Axis.Z)[0], 0.4)
@@ -375,27 +335,16 @@ def door(side="R"):
     for y0, y1 in DOOR_LUGS:                              # charnon + gousset a 45 deg (imprime sans support, dos sur le plateau)
         p += cyl(HINGE_X, y0, HINGE_Z, KNUCKLE, y1 - y0)
         p += ext_y([(x1 - 1, -DOOR_T), (HINGE_X + 2 * h - DOOR_T, -DOOR_T), (HINGE_X + h, -h), (HINGE_X, 0), (x1 - 1, 0)], y0, y1)
-    p -= cyl(HINGE_X, HINGE_Y[1][0] - 0.25, HINGE_Z, 5.3, HINGE_Y[1][1] - HINGE_Y[1][0] + 0.5)
-    for y0, y1 in DOOR_LUGS:
-        p -= cyl(HINGE_X, y0 - 1, HINGE_Z, 1.05, y1 - y0 + 2)
-    # mortaises du taquet et du couvre-joint (pieces collees au dos)
-    p -= box(6 - FIT, 10.4 + FIT, CATCH_Y + 0.5 - FIT, CATCH_Y + 2.5 + FIT, -DOOR_T - 1, -1.1)
-    for a in LIP_X:
+    for y0, y1 in HINGE_Y:
+        p -= cyl(HINGE_X, y0 - 0.25, HINGE_Z, 5.3, y1 - y0 + 0.5)
+        p -= cyl(HINGE_X, y0 - 2.9, HINGE_Z, 1.05, y1 - y0 + 8)      # le trou du bas ne debouche pas : l'axe y repose
+    for a in LIP_X:                                       # mortaises du couvre-joint
         p -= box(a - FIT, a + 6 + FIT, HC - 1.9 - FIT, HC - 0.7 + FIT, -DOOR_T - 1, -DOOR_T + 1.5)
-    if side == "R":
-        hv0, hv1 = LATCH["head"]
-        p -= box(WI + 0.4, WO, AX_Y + hv0 - 0.7, AX_Y + hv1 + 0.7, -DOOR_T - 1, -DOOR_T + 2.4)
-        return p
-    return mir(p)
-
-
-def door_catch():
-    """Taquet : clipse la porte fermee sur la languette du fond ; colle au dos de la porte."""
-    y = CATCH_Y
-    cat = box(CATCH[0] + 1, CATCH[1] - 1, y, y + 3.05, -DOOR_T - 7.4, -DOOR_T)
-    cat -= ext(poly((-9.7, y - 0.1), (-8.7, y + 0.8), (-7.7, y - 0.1)), 4, 14)
-    cat = chamfer(cat.edges().filter_by(Axis.X).group_by(Axis.Z)[0].sort_by(Axis.Y)[0], 0.8)
-    return cat + box(6, 10.4, y + 0.5, y + 2.5, -DOOR_T - 0.1, -1.25)
+    # cran de la gache, dans le chant du bas
+    k = KEEPER
+    p -= ext(poly((k["z"] - 1.4, DOOR_Y0 - 0.1), (k["z"] - 0.5, DOOR_Y0 + 0.8), (k["z"] + 0.5, DOOR_Y0 + 0.8), (k["z"] + 1.4, DOOR_Y0 - 0.1)), k["x"][0] - 1, k["x"][1] + 1)
+    p -= ext(poly((-DOOR_T - 0.1, DOOR_Y0 - 0.1), (-DOOR_T - 0.1, DOOR_Y0 + 0.4), (-DOOR_T + 0.4, DOOR_Y0 - 0.1)), x0 - 1, x1 - 8)
+    return p if side == "R" else mir(p)
 
 
 LIP_X = (10.0, 54.0)
@@ -403,71 +352,67 @@ LIP_X = (10.0, 54.0)
 
 def door_lip():
     """Couvre-joint : ferme la fente entre le haut de la porte et le dessus du meuble ; colle au dos de la porte."""
-    p = box(0.8, WI - 0.9, HC - 2.4, HC - 0.2, AX_Z + UF + 0.4, -DOOR_T)
+    p = box(0.8, WI - 0.9, HC - 2.4, HC - 0.2, AX_Z - UB + 0.4, -DOOR_T)
     for a in LIP_X:
         p += box(a, a + 6, HC - 1.9, HC - 0.7, -DOOR_T - 0.1, -DOOR_T + 1.35)
     return p
 
 
-# plaque anti-basculement : dessinee rangee (theta = 180)
-_PZ = AX_Z - LA * sin(radians(lever_angle(0)))
-
-
 def plate():
-    z_n = -C["casterInset"] + 0.4 - 2.4                      # raccord du nez
-    p = box(-56, 56, 0, 2.0, _PZ - 4, z_n)
+    """Plaque anti-basculement, tiree a la main ; dessinee rangee. Ses oreilles glissent dans les patins."""
+    p = box(-PW, PW, 0, 2.0, PZ0, PZ1)
+    p = chamfer(p.edges().filter_by(Axis.X).group_by(Axis.Z)[-1].sort_by(Axis.Y)[-1], 0.8)
     for sx in (-1, 1):
-        a, b = sorted((sx * 55, sx * (WI + 2.3)))
-        p += box(a, b, 0, 2.0, _PZ - 3.5, _PZ + 3.5)
-        a, b = sorted((sx * (WI + 0.3), sx * (WI + 2.3)))
-        p += box(a, b, 0, 9.8, _PZ - 3.5, _PZ + 3.5)
-        p -= box(a - 1, b + 1, 3.0, 8.4, _PZ - 1.5, _PZ + 1.5)
-    for x in (-40, 0, 40):
-        p -= box(x - 6 - FIT, x + 6 + FIT, -1, 3, z_n - 4 - FIT, z_n + 1)
+        a, b = sorted((sx * (PW - 0.1), sx * (PW + 2.6)))
+        p += box(a, b, 0.9, 1.9, PZ0, PZ0 + EAR)
+        a, b = sorted((sx * 27, sx * 57))
+        p += box(a, b, 1.9, 2.5, PZ1 - 3.2, PZ1 - 1.4)       # nez, pour le doigt
     return p
 
 
-def plate_nose():
-    z_n = -C["casterInset"] + 0.4 - 2.4
-    p = box(-56, 56, 0, 2.0, z_n, z_n + 2.4)
-    p = chamfer(p.edges().filter_by(Axis.X).group_by(Axis.Z)[-1].sort_by(Axis.Y)[-1], 1.0)
-    for x in (-40, 0, 40):
-        p += box(x - 6, x + 6, 0, 2.0, z_n - 4, z_n + 0.1)
-    return p
+# ------------------------------------------------------------------ axe et verin (repere module, sauf le verin)
+def hub_hollow():
+    """Moyeu gauche, creux : les cables le traversent. Dessine a droite, puis retourne."""
+    key = disc(0, 0, KEY_R) + rect(KEY_R - 0.6, KEY_R + 0.9, -0.9, 0.9)
+    p = ext(key, WF + 0.3, WM + 0.1) + ext(disc(0, 0, HUB_R), WM, WL - 0.1)
+    p += ext((disc(0, 0, HUB_R - 0.2) - disc(0, 0, BORE_R)) & rect(-10, -4.4, -10, 10), WL - 0.2, WK - 0.4)      # doigt : la peau l'empeche de ressortir
+    p -= ext(disc(0, 0, BORE_R), WF, WL + 1)
+    return mir(p - ext(rect(-10, 0, -CANAL_W / 2, CANAL_W / 2), WF, WF + CANAL_T))       # entree des cables, face au canal
 
 
-def lever():
-    """Levier a coulisse, dessine vertical (theta = 90), pivot en (0, -LD) repere axe."""
-    x0, x1 = WI + 2.5, WI + 3.9
-    s = rect(-3.0, 3.0, -LD - LA, 6.4) + disc(0, -LD, 4.2) + disc(0, -LD - LA, 3.5) + rect(-3.5, 3.5, -3.5, 6.4)
-    s -= disc(0, -LD, 2.2)
-    s -= rect(-1.65, 1.65, -1.9, 10)
-    return ext(s, x0, x1) + ext(disc(0, -LD - LA, 1.3), WI + 0.4, x0 + 0.1)
+def hub_disc():
+    """Moyeu droit : un disque plein, avec le maneton du verin."""
+    p = ext(disc(0, 0, KEY_R) & rect(-10, 4.8, -10, 10), WF + 0.3, WM + 0.1) + ext(disc(0, 0, HUB_R), WM, WL - 0.1)
+    return p + ext(disc(*STRUT_B, PIN_R), WL - 0.2, WK - 0.4)
 
 
-def journal():
-    """Tourillon : cle en D dans le flanc du module, portee dans le meuble, maneton excentre."""
-    key = disc(0, 0, 5.4) & rect(-10, 4.0, -10, 10)
-    p = ext(key, WM - 3.3, WM + 0.1) + ext(disc(0, 0, M["journal_r"]), WM, WI + 2.25)
-    return p + ext(disc(-CR, 0, 1.5), WI + 2.2, WI + 3.8)
+TUBE_L, ROD_L = 33.0, 33.2
 
 
-def stop_pin():
-    u, v, r = M["stop_u"], M["stop_v"], M["pin_r"]
-    return ext(disc(u, v, r) & rect(u - 5, u + 5, v - r + 0.35, v + 5), WM - 3.3, WI + 1.5)
+def strut_tube():
+    """Verin factice, corps : une gouttiere dessinee le long de +v, axe du meuble a l'origine."""
+    x0, x1 = WL + 0.3, WK - 0.5
+    p = ext(disc(0, 0, EYE_R + 0.4) + rect(-2.5, 2.5, 0, TUBE_L), x0, x1)
+    p -= ext(rect(-1.35, 1.35, 3.6, TUBE_L + 1), x0 + 0.8, x1 + 1)
+    return p - ext(disc(0, 0, PIN_R + 0.15), x0 - 1, x1 + 1)
+
+
+def strut_rod():
+    """Verin factice, tige : dessinee le long de -v, maneton a l'origine. Elle coulisse dans la gouttiere."""
+    x0, x1 = WL + 1.3, WK - 0.7
+    p = ext(disc(0, 0, EYE_R) + rect(-1.05, 1.05, -ROD_L, 0), x0, x1)
+    return p - ext(disc(0, 0, PIN_R + 0.15), x0 - 1, x1 + 1)
 
 
 # ------------------------------------------------------------------ module
-SIL = [(UR, A + 1.4), (UF, A + 1.4), (UF, VP + 4 - DROP), (C["cheekU0"], VP + 4), (C["cheekU1"], C["cheekV1"]), (UMQ, VMQ), (UMQ, VTOP),
+SIL = [(UR, A + 1.4), (UF, A + 1.4), (UF, C["flankFront"]), (C["cheekU0"], C["cheekV0"]), (C["cheekU1"], C["cheekV1"]), (UMQ, VMQ), (UMQ, VTOP),
        (UTB, VTOP), (UR, VBR)]
+CANAL_W, CANAL_T = 5.4, 2.2                               # canal des cables, creuse dans l'epaisseur du flanc gauche
 
 
 def _flank_sk():
     s = poly(*SIL)
-    s -= poly((UF + 1, VP + 5 - DROP), (UF - 2.5, VP + 4.4 - DROP), (UF, VP + 1.5 - DROP), (UF + 1, VP + 1.5 - DROP))
-    s -= disc(0, 0, 5.5) & rect(-10, 4.1, -10, 10)
-    s -= disc(M["stop_u"], M["stop_v"], M["pin_r"] + 0.1)
-    return s
+    return s - (disc(0, 0, KEY_R + 0.1) & rect(-10, 4.9, -10, 10))
 
 
 def _tongue():
@@ -478,11 +423,24 @@ def _tongue():
     return p + ext_y([(x, u) for u, x in b], TV0 + 0.5, TV1 - 0.6)
 
 
-def _flank_right(tongue=True):
-    p = ext(_flank_sk(), WF, WM)
+def _canal():
+    """Trace du canal (u, v) : il descend derriere l'ecran, puis tourne vers l'axe."""
+    cu, r, w = C["canalU"], C["canalR"], CANAL_W / 2
+    k = lambda rr, n=24: [(cu + r + rr * cos(radians(180 + 90 * i / n)), r + rr * sin(radians(180 + 90 * i / n))) for i in range(n + 1)]
+    return poly((cu - w, C["canalTop"]), *k(r + w), (-3, -w), (-3, w), *k(r - w)[::-1], (cu + w, C["canalTop"]))
+
+
+def _flank(sg):
+    """Flanc dessine a droite. sg = 'G' : trou du moyeu creux et canal des cables, ouvert vers l'interieur seulement."""
+    s = _flank_sk()
+    if sg == "G":
+        s = poly(*SIL) - disc(0, 0, KEY_R + 0.1) - rect(KEY_R - 0.6, KEY_R + 1.0, -1.0, 1.0)
+    p = ext(s, WF, WM)
     p -= ext(rect(M["tongue_u0"], NUB1 + 0.6, TV0 - 0.6, TV1 + 0.6), WF - 1, WM + 1)
+    if sg == "G":
+        p -= ext(_canal(), WF - 1, WF + CANAL_T)
     p += ext(_cradle(), WF - 4, WF + 0.1)
-    return p + _tongue() if tongue else p
+    return p + _tongue()
 
 
 def _screen_frame(s0, s1, n0, n1):
@@ -492,9 +450,6 @@ def _screen_frame(s0, s1, n0, n1):
     return poly(f(s0, n0), f(s1, n0), f(s1, n1), f(s0, n1))
 
 
-_MQL = VTOP - VMQ
-
-
 def _marquee_frame(s0, s1, n0, n1):
     return rect(UMQ - n1, UMQ - n0, VMQ + s0, VMQ + s1)
 
@@ -502,13 +457,16 @@ def _marquee_frame(s0, s1, n0, n1):
 # ecran : cadre (0 a 2 mm), ecran, puis traverse VESA appuyee sur deux tasseaux colles aux flancs
 FRAME_T, REC = 2.0, 1.9
 MN0, MN1 = FRAME_T + 0.1, FRAME_T + 0.1 + MON_T
+MS0, MS1 = C["monitorA"], C["monitorA"] + MON_H          # bas et haut de l'ecran, le long de la face
 VN0, VN1 = MN1 + 0.1, MN1 + 0.1 + 3.6                     # contreplaque de 18 mm
-VS0, VS1 = SCL / 2 - 20, SCL / 2 + 20
-SCR = dict(s0=(SCL - SCR_H) / 2, s1=(SCL + SCR_H) / 2, w=SCR_W / 2)
+VS0, VS1, VESA_S = C["barA"], C["barA"] + C["barH"], C["vesaA"]
+SCR = dict(s0=C["imageA"], s1=C["imageA"] + SCR_H, w=SCR_W / 2)
 MQ = dict(s0=1.6, s1=21.6, w=69.0)
-SH1 = (VP + SL, VP + SL + 2.0)                            # plancher sous ecran = plafond du tiroir
-SH2 = (SH1[1] + 2.2, SH1[1] + 3.8)                        # tablette technique
-CLIP_V = VTOP - 20.4                                      # glissiere haute du dos du module
+SV0 = C["stripV"]                                        # pied de la bande des boutons
+SVB = VP + SL                                            # bas de la bande et du plancher : 0,3 mm au-dessus du pupitre
+SH1 = (SVB, SV0 + 2.0)                                    # plancher sous ecran = plafond du tiroir
+SH2 = (SH1[1] + 2.2, SH1[1] + 3.8)                        # glissiere basse du dos du module
+CLIP_V = VTOP - 20.4                                      # glissiere haute
 
 
 def _cradle():
@@ -517,11 +475,24 @@ def _cradle():
     return s + _screen_frame(VS0 - 1.7, VS0 - 0.1, VN0 + 0.2, VN1 + 4) + _screen_frame(VS1 + 0.1, VS1 + 1.7, VN0 + 0.2, VN1 + 4)
 
 
-def _strip_plane(x, k, off=0.0):
-    """Repere pose sur la bande de boutons : x en largeur, k de bas (0) en haut (1), z sort vers le joueur."""
-    du, dv = -SU, VSB - SH1[0]
-    nu, nv = dv / hypot(du, dv), -du / hypot(du, dv)
-    return Plane((x, SH1[0] + k * dv + off * nv, SU + k * du + off * nu), x_dir=(1, 0, 0), z_dir=(0, nv, nu))
+_SL = hypot(SU, VSB - SV0)                                # longueur de la bande des boutons
+_SD = (-SU / _SL, (VSB - SV0) / _SL)                      # sens de la bande, vers le haut (u, v)
+_SN = (-_SD[1], _SD[0])                                   # vers l'interieur
+
+
+def _strip_pt(d, n):
+    return SU + d * _SD[0] + n * _SN[0], SV0 + d * _SD[1] + n * _SN[1]
+
+
+def _strip_frame(d0, d1, n0, n1):
+    """Rectangle dans le repere de la bande : d depuis son pied, n vers l'interieur."""
+    return poly(_strip_pt(d0, n0), _strip_pt(d1, n0), _strip_pt(d1, n1), _strip_pt(d0, n1))
+
+
+def _strip_plane(x, d, off=0.0):
+    """Repere pose sur la bande de boutons, a la distance d de son pied ; z sort vers le joueur."""
+    u, v = _strip_pt(d, -off)
+    return Plane((x, v, u), x_dir=(1, 0, 0), z_dir=(0, -_SN[1], -_SN[0]))
 
 
 def _hood_plane(x, k, off=0.0):
@@ -531,51 +502,86 @@ def _hood_plane(x, k, off=0.0):
     return Plane((x, VST + k * dv + off * nv, UST + k * du + off * nu), x_dir=(1, 0, 0), z_dir=(0, nv, nu))
 
 
-BTN_X = dict(power=-58.0, reset=-45.0, usb=(-4.6, 4.6), volume=56.0)
-SPK_X, SPK_R = 51.0, 13.2
+BTN_X = dict(power=-58.0, reset=-45.0, usb=(19.0, 25.0), volume=56.0)
+BTN_D = 10.4                                              # hauteur des boutons le long de la bande
+SPK_X, SPK_R = 51.0, 12.0
+STRIP_T = 2.4
 
 
 def _body_walls():
-    pts = [(UR, SH1[0]), (SU, SH1[0]), (0, VSB), (UST, VST), (UMQ, VMQ), (UMQ, VTOP), (UTB, VTOP), (UR, VBR)]
-    inner = offset_poly(pts, [2.0, 2.4, 2.4, 2.4, 3.6, 2.4, 2.4, 0])
+    pts = [(UR, SVB), (SU * (VSB - SVB) / (VSB - SV0), SVB), (0, VSB), (UST, VST), (UMQ, VMQ), (UMQ, VTOP), (UTB, VTOP), (UR, VBR)]
+    inner = offset_poly(pts, [SH1[1] - SVB, STRIP_T, 2.4, 2.4, 3.6, 2.4, 2.4, 0])
     inner[0] = (UR - 1, inner[0][1])
     inner[-1] = (UR - 1, inner[-1][1] - 1)
     s = poly(*pts) - poly(*inner)
     s -= _screen_frame(0, SCL, -1, 6)                      # l'ecran se pose par l'avant
-    s += rect(UR, 2.4, *SH2) + rect(UR + 7, UR + 8.6, SH1[1] - 0.5, SH2[0] + 0.5)
+    s += rect(UR, UR + 8.6, *SH2) + rect(UR + 7, UR + 8.6, SH1[1] - 0.5, SH2[0] + 0.5)
+    s += _strip_frame(LK["rail"], LK["rail"] + 1.6, STRIP_T - 0.1, 6.4)       # butee des lames du loquet
     v1 = CLIP_V
     return s + rect(UR, UR + 9, v1, v1 + 1.6) + rect(UR, UR + 9, v1 + 3.8, v1 + 5.4) + rect(UR + 7.4, UR + 9, v1, VTOP - 4)
 
 
+# loquet du pupitre : distances d le long de la bande, n vers l'interieur ; il se souleve de 3,2 mm
+LK = dict(knob=C["knobD"], lift=M["latch_lift"], rail=17.2, tip=-1.35, n0=STRIP_T + 0.2, n1=STRIP_T + 2.2, neck=1.4, bolt=1.3, arm=26.0)
+SLOT_U = (1.05, 4.15)                                     # encoche du loquet dans le dessus du pupitre (u)
+
+
 def body():
     """Corps monobloc : flanc gauche + toutes les parois, imprime debout sur le flanc, sans support."""
-    p = mir(_flank_right()) + ext(_body_walls(), -WF - 0.1, WF + 1.2)
+    p = mir(_flank("G")) + ext(_body_walls(), -WF - 0.1, WF + 1.2)
     p -= ext(_marquee_frame(MQ["s0"] - 0.2, MQ["s1"] + 0.2, -3, REC), -MQ["w"] - 0.2, MQ["w"] + 0.2)
     for k in range(1, 7):                                  # retombee a 45 deg : pas de plafond horizontal a l'impression
         n = REC * k / 7
         p -= ext(_marquee_frame(MQ["s0"] - 0.2, MQ["s1"] + 0.2, -3, REC - n), MQ["w"] + 0.2 + n - REC / 7, MQ["w"] + 0.2 + n)
-    # enceintes sous la casquette, barre infrarouge entre les deux
+    # enceintes sous la casquette
     g = None
     for sx in (-1, 1):
-        for r, n in ((0, 1), (3.3, 6), (6.6, 12), (9.9, 18), (SPK_R, 24)):
+        for r, n in ((0, 1), (3.0, 6), (6.0, 12), (9.0, 18), (SPK_R, 24)):
             for i in range(n):
                 a = 2 * pi * i / n
                 q = Pos(sx * SPK_X + r * cos(a), r * sin(a)) * Circle(0.95)
                 g = q if g is None else g + q
     p -= extrude(_hood_plane(0, 0.5, -4) * g, amount=6)
-    p -= extrude(_hood_plane(0, 0.88, -0.8) * Rectangle(44, 2.2), amount=3)
-    # bande de boutons : trous des tenons, reset en creux, deux prises USB
+    # bande de boutons : trous des tenons, reset en creux, deux prises USB, fente du loquet et passage de son pene
     for x in (BTN_X["power"], BTN_X["volume"]):
-        p -= extrude(_strip_plane(x, 0.5, -4) * Circle(1.6), amount=6)
-    p -= extrude(_strip_plane(BTN_X["reset"], 0.5, -1.2) * Circle(1.0), amount=3)
+        p -= extrude(_strip_plane(x, BTN_D, -4) * Circle(1.6), amount=6)
+    p -= extrude(_strip_plane(BTN_X["reset"], BTN_D, -1.2) * Circle(1.0), amount=3)
     for x in BTN_X["usb"]:
-        p -= extrude(_strip_plane(x, 0.5, -1.2) * Rectangle(4.0, 1.5), amount=3)
+        p -= extrude(_strip_plane(x, BTN_D, -1.2) * Rectangle(4.0, 1.5), amount=3)
+    w = LK["neck"]
+    p -= ext(_strip_frame(LK["knob"] - w - 0.1, LK["knob"] + w + LK["lift"] + 0.2, -1, STRIP_T + 0.05), -w - 0.25, w + 0.25)
+    return p - ext(_strip_frame(-1.5, 8.0, STRIP_T + 0.1, 14.0), -4.1, 4.1)
+
+
+def latch():
+    """Loquet du pupitre : un pene, deux lames qui le rappellent vers le bas, et le col qui traverse la bande. Une seule piece."""
+    n0, n1, k, t = LK["n0"], LK["n1"], LK["knob"], M["blade_t"]
+    p = ext(_strip_frame(3.8, 11.0, n0, n1), -3.6, 3.6)
+    p += ext(_strip_frame(LK["tip"], 4.0, n0 + 0.3, n1), -LK["bolt"], LK["bolt"])
+    p += ext(_strip_frame(k - LK["neck"], k + LK["neck"], -1.2, n0 + 0.1), -LK["neck"], LK["neck"])
+    top = LK["rail"] - 0.05
+    pl = _strip_plane(0, 0, -n1)                           # repere (x, d) au dos du loquet, z vers le joueur
+    for sx in (-1, 1):
+        x0, d0, x1, d1 = 3.0, 9.6, LK["arm"], top - 0.8
+        L = hypot(x1 - x0, d1 - d0)
+        ox, od = -(d1 - d0) / L * t / 2, (x1 - x0) / L * t / 2
+        arm = poly((sx * (x0 + ox), d0 + od), (sx * (x0 - ox), d0 - od), (sx * (x1 - ox), d1 - od), (sx * (x1 + ox), d1 + od)) + Pos(sx * x1, d1) * Circle(0.8)
+        p += extrude(pl * arm, amount=n1 - n0 - 0.1)
     return p
 
 
+def latch_knob():
+    """Bouton orange du loquet, au milieu de la bande sous l'ecran ; colle sur le col."""
+    pl = _strip_plane(0, LK["knob"], 0.12)
+    p = extrude(pl * (Pos(0, 2.6) * Circle(2.5) + Pos(0, -2.6) * Circle(2.5) + Rectangle(5.0, 5.2)), amount=2.0)
+    p = chamfer(p.faces().sort_by(Axis((0, 0, 0), tuple(pl.z_dir)))[-1].edges(), 0.4)
+    w = LK["neck"] + 0.1
+    return p - extrude(_strip_plane(0, LK["knob"], 0.0) * Rectangle(2 * w, 2 * w), amount=1.4)
+
+
 def monitor():
-    """Ecran de 32 pouces, sans son pied : 713 x 427 mm. Quatre avant-trous VESA 100 x 100 au dos."""
-    p = ext(_screen_frame((SCL - MON_H) / 2, (SCL + MON_H) / 2, MN0, MN1), -MON_W / 2, MON_W / 2)
+    """Ecran de 32 pouces, sans son pied : 714,6 x 418,4 mm. Quatre avant-trous VESA 100 x 100 au dos."""
+    p = ext(_screen_frame(MS0, MS1, MN0, MN1), -MON_W / 2, MON_W / 2)
     p -= ext(_screen_frame(SCR["s0"] - 0.2, SCR["s1"] + 0.2, MN0 - 1, MN0 + REC), -SCR["w"] - 0.2, SCR["w"] + 0.2)
     return p - _vesa_holes(MN1 - 4, 4.5)
 
@@ -586,14 +592,14 @@ def _vesa_holes(n, h):
         for sy in (-1, 1):
             c = Pos(sx * C["vesa"] / 2, sy * C["vesa"] / 2) * Circle(0.95)
             q = c if q is None else q + c
-    return extrude(_scr_plane(SCL / 2, n + h) * q, amount=h)
+    return extrude(_scr_plane(VESA_S, n + h) * q, amount=h)
 
 
 def crossbar():
-    """Traverse VESA : une planche de 18 mm entre les deux flancs. Quatre vis dans l'ecran, un trou pour les cables."""
+    """Traverse VESA : une planche de 18 mm entre les deux flancs. Quatre vis dans l'ecran, deux trous pour les cables."""
     p = ext(_screen_frame(VS0, VS1, VN0, VN1), -WF + 0.15, WF - 0.15) - _vesa_holes(VN0 - 1, 6)
-    for x in (-40, 0, 40):
-        p -= extrude(_scr_plane(SCL / 2, VN1 + 1) * (Pos(x, 0) * Circle(6)), amount=6)
+    for x in (-46, 46):
+        p -= extrude(_scr_plane(VS0 + 20, VN1 + 1) * (Pos(x, 0) * Circle(4)), amount=6)
     return p
 
 
@@ -604,20 +610,19 @@ def screen_frame():
 
 
 def power_button():
-    p = extrude(_strip_plane(BTN_X["power"], 0.5, 0.05) * Circle(3.4), amount=1.3) + extrude(_strip_plane(BTN_X["power"], 0.5, -2.2) * Circle(1.45), amount=2.4)
-    return p - extrude(_strip_plane(BTN_X["power"], 0.5, 0.95) * (Circle(2.3) - Circle(1.6)), amount=1)
+    p = extrude(_strip_plane(BTN_X["power"], BTN_D, 0.05) * Circle(3.0), amount=1.3) + extrude(_strip_plane(BTN_X["power"], BTN_D, -2.2) * Circle(1.45), amount=2.4)
+    return p - extrude(_strip_plane(BTN_X["power"], BTN_D, 0.95) * (Circle(2.1) - Circle(1.4)), amount=1)
 
 
 def volume_knob():
     """Molette : elle tourne sur son tenon."""
-    p = extrude(_strip_plane(BTN_X["volume"], 0.5, 0.15) * Circle(4.4), amount=3.4) + extrude(_strip_plane(BTN_X["volume"], 0.5, -2.2) * Circle(1.4), amount=2.5)
-    return p - extrude(_strip_plane(BTN_X["volume"], 0.5, 2.95) * (Pos(0, 2.6) * Rectangle(0.9, 3.0)), amount=1)
+    p = extrude(_strip_plane(BTN_X["volume"], BTN_D, 0.15) * Circle(4.2), amount=3.4) + extrude(_strip_plane(BTN_X["volume"], BTN_D, -2.2) * Circle(1.4), amount=2.5)
+    return p - extrude(_strip_plane(BTN_X["volume"], BTN_D, 2.95) * (Pos(0, 2.5) * Rectangle(0.9, 3.0)), amount=1)
 
 
 def flank_right():
     """Flanc droit rapporte : rainures de 1,3 mm qui recoivent les parois du corps."""
-    p = _flank_right()
-    return p - ext(_walls_fat(), WF - 0.1, WF + 1.35)
+    return _flank("D") - ext(_walls_fat(), WF - 0.1, WF + 1.35)
 
 
 def _walls_fat():
@@ -632,7 +637,7 @@ def deck():
     for sx in (-1, 1):
         a, b = sorted((sx * (WF - 0.1), sx * (WM + 1)))
         p -= box(a, b, A + 1.3, DECK + 1, UR - 0.1, UF + 1)
-        for u in (-39, 39):                               # patins de guidage lateral
+        for u in (-38, 36):                               # patins de guidage lateral
             pts = [(sx * (WM - 0.5), u - 4), (sx * WM, u - 4), (sx * (WM + 0.6), u - 2.8), (sx * (WM + 0.6), u + 2.8), (sx * WM, u + 4), (sx * (WM - 0.5), u + 4)]
             p += ext_y(pts, A + 0.6, A + 1.3)
     return p
@@ -654,7 +659,7 @@ def module_back():
 
 # ------------------------------------------------------------------ etageres (repere meuble)
 SHELF_Y, SHELF_T, SHELF_X = (C["shelfLow"], C["shelfHigh"]), 3.0, (-50.0, 0.0, 50.0)
-SHELF_Z = -C["D"] + 2.0 + C["shelfDepth"]                 # bord avant
+SHELF_Z = -C["D"] + C["tb"] + C["shelfDepth"]                 # bord avant
 
 
 def shelf(i):
@@ -727,18 +732,10 @@ def _above(dv):
 
 
 def btn_layout(sx):
-    xp = sx * WF / 2
-    out = []
-    n = N_BTN // 2
-    for r in range(2):
-        for i in range(n):
-            arc = 1.2 if 0 < i < n - 1 else 0
-            out.append((xp + 1 + i * 6.8 - (1.4 if r else 0), ZF - (23.6 if r else 15.2) - arc, 2.8, 1.8))
-    for x in (xp + 6, xp + 12.4):
-        out.append((x, 9.6, 2.0, 1.4))
-    if sx < 0:                                            # touches communes : menu, pause (FP1.3)
-        out += [(-3.2, 9.6, 1.7, 1.2), (3.2, 9.6, 1.7, 1.2)]
-    return out, (xp - 12.4, ZF - 20)
+    """Boutons (x, distance depuis le bas de l'ecran, rayon, hauteur) et joystick : la disposition du prototype."""
+    xp = sx * 36.0
+    out = [(xp + dx, d + 7.6 * r, 2.8, 1.8) for r in (0, 1) for dx, d in ((-1.6, 18.8), (5.6, 16.4), (12.8, 16.4))]
+    return out + [(xp + dx, 9.0, 1.9, 1.4) for dx in (-1.6, 5.6)], (xp - 17.6, 20.2)
 
 
 def tray():
@@ -751,16 +748,16 @@ def tray():
     for sx in (-1, 1):
         # degagement de la bosse, puis came
         a, b = sorted((sx * (BUMP_TIP - 0.6), sx * (WF + 1)))
-        p -= box(a, b, v0 - 1, TV1 + 0.2, 35, UBUMP + 3.1)
+        p -= box(a, b, v0 - 1, TV1 + 0.2, UBUMP - 5.5, UBUMP + 3.1)
         a, b = sorted((sx * (BUMP_TIP - 2.6), sx * (BUMP_TIP - 0.6)))
-        p += box(a, b, v0, VT, 30, ZF + 0.1)
+        p += box(a, b, v0, VT, UBUMP - 10.5, ZF + 0.1)
         pts = [(sx * x, u) for u, x in land[1:]] + [(sx * (XB - 1.0), land[-1][0]), (sx * (XB - 1.0), land[1][0])]
         p += ext_y(pts, v0, TV1 - 0.4)
     # appuis des peignes de boutons et colonnes des clips, coupes a la pente des commandes
     q = None
     for sx in (-1, 1):
-        xp = sx * WF / 2
-        for x in (xp - 16, xp + 2.5, xp + 22):
+        xp = sx * 36.0
+        for x in (xp - 20, xp - 8, xp + 16):
             for u in (4.5, 29.5):
                 b = box(x - 1.5, x + 1.5, v0 + 1.9, VT, u - 1.5, u + 1.5)
                 q = b if q is None else q + b
@@ -774,7 +771,7 @@ def tray():
     return p
 
 
-TOP_PEGS = [(-60.0, 37.5), (60.0, 37.5), (0.0, 24.0), (-60.0, -6.0), (60.0, -6.0), (-60.0, -37.0), (60.0, -37.0), (0.0, -37.0)]
+TOP_PEGS = [(-60.0, 35.0), (60.0, 35.0), (0.0, 24.0), (-60.0, -6.0), (60.0, -6.0), (-60.0, -37.0), (60.0, -37.0), (0.0, -26.0)]
 
 
 def _top(u0, u1):
@@ -785,6 +782,11 @@ def _top(u0, u1):
     return p
 
 
+def _latch_slot(du):
+    """Encoche borgne du pene, 2,3 mm de profondeur."""
+    return box(-1.7, 1.7, VP - 2.3, VP + 1, SLOT_U[0] + du, SLOT_U[1] + du)
+
+
 def control_panel():
     """Dessus des commandes, amovible (FP3.11)."""
     p = _top(0.35, UF / cos(SLOPE) - 0.05)
@@ -793,21 +795,19 @@ def control_panel():
         for x, u, r, _ in btns:
             p -= cyl(x, VT - 1, u, r + 0.2, 6)
         p -= cyl(jx, VT - 1, ju, 3.8, 6)
-    return slope(p)
+    return slope(p) - _latch_slot(0)
 
 
 def wood_top():
-    return _top(UD0, -0.05)
+    return _top(UD0, -0.05) - _latch_slot(-TRAVEL)
 
 
 def controls(sx):
     """Peigne de commandes d'un joueur : boutons et joystick en une piece."""
     btns, (jx, ju) = btn_layout(sx)
-    xp = sx * WF / 2
+    xp = sx * 36.0
     v0 = VT - 1.2
-    p = box(xp - 18, xp + 24, v0, VT, 2.6, 31)
-    if sx < 0:
-        p += box(xp, 6.5, v0, VT, 2.6, 13.0)
+    p = box(xp - 21.8, xp + 17.6, v0, VT, 2.6, 31)
     for x, u, r, h in btns:
         c = cyl(x, VT - 0.1, u, r, TOP_T + h + 0.1)
         p += chamfer(c.edges().group_by(Axis.Y)[-1], 0.4)
@@ -867,7 +867,7 @@ def _mq_plane(s, n):
 
 def screen_back():
     d = SCR
-    return extrude(_scr_plane(SCL / 2, MN0 + REC - 0.05) * Rectangle(2 * d["w"], d["s1"] - d["s0"]), amount=BACK_T)
+    return extrude(_scr_plane((d["s0"] + d["s1"]) / 2, MN0 + REC - 0.05) * Rectangle(2 * d["w"], d["s1"] - d["s0"]), amount=BACK_T)
 
 
 def screen_mask():
@@ -887,7 +887,7 @@ def screen_mask():
     for i, (y, w) in enumerate(((-9, 57), (-13.5, 57), (-19, 57), (-26, 57))):      # horizon en perspective
         for sx in (-1, 1):
             s -= Pos(sx * (w / 2 + 1.0) * z, y * z) * Rectangle((w - 2.0) * z, (1.3 + 0.25 * i) * z)
-    return extrude(_scr_plane(SCL / 2, MN0 + REC - 0.05 - BACK_T - 0.02) * s, amount=MASK_T)
+    return extrude(_scr_plane((d["s0"] + d["s1"]) / 2, MN0 + REC - 0.05 - BACK_T - 0.02) * s, amount=MASK_T)
 
 
 def marquee_back():
@@ -904,7 +904,7 @@ def marquee_mask():
 
 
 # ------------------------------------------------------------------ catalogue
-# nom : (fonction, groupe cinematique, couleur, normale vers le haut a l'impression, quantite, libelles)
+# nom : (fonction, groupe cinematique, couleur, normale vers le haut a l'impression, libelles)
 WOOD, DARK, ORANGE = "bois", "anthracite", "orange"
 XP, XN, YP, YN, ZP, ZN = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)
 
@@ -912,21 +912,20 @@ XP, XN, YP, YN, ZP, ZN = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1)
 _sn = (0, -sin(TILT), -cos(TILT))                         # decors : face visible contre le plateau
 _mn = (0, 0, -1)
 _on = (0, cos(SLOPE), sin(SLOPE))                         # normale des commandes inclinees
-_bn = tuple(_strip_plane(0, 0.5).z_dir)
+_bn = tuple(_strip_plane(0, 0).z_dir)
 _neg = lambda n: tuple(-c for c in n)
 
 CATALOG = {
-    "flanc-coeur-D": (lambda: _to_cabinet(core("R")), "meuble", WOOD, XP, "Flanc droit, cœur", "Right side, core"),
-    "flanc-coeur-G": (lambda: _to_cabinet(core("L")), "meuble", WOOD, XN, "Flanc gauche, cœur", "Left side, core"),
-    "parement-D": (lambda: _to_cabinet(skin()), "meuble", WOOD, XN, "Parement droit", "Right outer skin"),
-    "parement-G": (lambda: _to_cabinet(mir(skin())), "meuble", WOOD, XP, "Parement gauche", "Left outer skin"),
-    "dos-meuble": (cabinet_back, "meuble", WOOD, ZP, "Dos du meuble", "Cabinet back"),
+    "cote-D": (lambda: _to_cabinet(side("R")), "meuble", WOOD, XP, "Côté droit : joue et lattes", "Right side: lining and strips"),
+    "cote-G": (lambda: _to_cabinet(side("L")), "meuble", WOOD, XN, "Côté gauche : joue et lattes", "Left side: lining and strips"),
+    "peau-D": (lambda: _to_cabinet(skin()), "meuble", WOOD, XN, "Peau droite", "Right skin"),
+    "peau-G": (lambda: _to_cabinet(mir(skin())), "meuble", WOOD, XP, "Peau gauche", "Left skin"),
+    "dos-meuble": (cabinet_back, "meuble", WOOD, ZP, "Dos du meuble, avec les butées", "Cabinet back, with the stops"),
     "socle": (base, "meuble", WOOD, YP, "Socle à lest", "Ballast base"),
     "fond-couvercle": (lid, "meuble", WOOD, YP, "Fond et couvercle du lest", "Floor and ballast lid"),
+    "gache-portes": (keeper, "meuble", WOOD, ZN, "Gâche des portes", "Door keeper"),
     "porte-D": (lambda: door("R"), "porteD", WOOD, ZP, "Porte droite", "Right door"),
     "porte-G": (lambda: door("L"), "porteG", WOOD, ZP, "Porte gauche", "Left door"),
-    "taquet-D": (door_catch, "porteD", WOOD, XP, "Taquet de porte", "Door catch"),
-    "taquet-G": (lambda: mir(door_catch()), "porteG", WOOD, XN, "Taquet de porte", "Door catch"),
     "couvre-joint-D": (door_lip, "porteD", WOOD, ZP, "Couvre-joint de porte", "Door top strip"),
     "couvre-joint-G": (lambda: mir(door_lip()), "porteG", WOOD, ZP, "Couvre-joint de porte", "Door top strip"),
     "plateau": (deck, "module", WOOD, YP, "Plateau (dessus du meuble)", "Deck (cabinet top)"),
@@ -947,17 +946,15 @@ CATALOG = {
     "mini-pc": (mini_pc, "meuble", DARK, YP, "Mini-PC (volume)", "Mini PC (volume)"),
     "console": (console, "meuble", DARK, YP, "Console (volume)", "Console (volume)"),
     "hub-usb": (usb_hub, "meuble", DARK, YP, "Hub USB (volume)", "USB hub (volume)"),
-    "plaque": (plate, "plaque", DARK, YP, "Plaque anti-basculement", "Anti-tip plate"),
-    "plaque-nez": (plate_nose, "plaque", ORANGE, YP, "Nez de la plaque", "Plate nose"),
-    "levier-D": (lambda: _to_cabinet(lever()), "levier", ORANGE, XN, "Levier de plaque droit", "Right plate lever"),
-    "levier-G": (lambda: _to_cabinet(mir(lever())), "levier", ORANGE, XP, "Levier de plaque gauche", "Left plate lever"),
-    "loquet": (lambda: _to_cabinet(latch()), "loquet", ORANGE, XN, "Loquet à bouton", "Push-button latch"),
-    "cran-borne": (lambda: _to_cabinet(cran_arcade()), "cranB", ORANGE, XP, "Cran de position borne", "Arcade detent"),
-    "cran-range": (lambda: _to_cabinet(cran_stowed()), "cranR", ORANGE, XN, "Cran de position rangée", "Stowed detent"),
-    "tourillon-D": (journal, "module", ORANGE, XP, "Tourillon à maneton", "Crank journal"),
-    "tourillon-G": (lambda: mir(journal()), "module", ORANGE, XN, "Tourillon à maneton", "Crank journal"),
-    "pion-D": (stop_pin, "module", ORANGE, YP, "Pion de butée", "Stop pin"),
-    "pion-G": (lambda: mir(stop_pin()), "module", ORANGE, YP, "Pion de butée", "Stop pin"),
+    "plaque": (plate, "plaque", DARK, YP, "Plaque au sol", "Floor plate"),
+    "patin-D": (skid, "meuble", DARK, XN, "Patin, guide de la plaque", "Runner, guides the plate"),
+    "patin-G": (lambda: mir(skid()), "meuble", DARK, XP, "Patin, guide de la plaque", "Runner, guides the plate"),
+    "moyeu-creux": (hub_hollow, "module", DARK, XN, "Moyeu creux : les câbles passent dedans", "Hollow hub: the cables run through it"),
+    "disque-axe": (hub_disc, "module", DARK, XP, "Disque de l'axe, côté droit", "Axle disc, right side"),
+    "verin-tube": (strut_tube, "tube", ORANGE, XP, "Vérin factice, corps", "Dummy strut, body"),
+    "verin-tige": (strut_rod, "tige", ORANGE, XP, "Vérin factice, tige", "Dummy strut, rod"),
+    "loquet": (latch, "verrou", ORANGE, _bn, "Loquet du pupitre, à lames", "Panel latch with blades"),
+    "bouton-loquet": (latch_knob, "verrou", ORANGE, _neg(_bn), "Bouton du loquet", "Latch knob"),
     "bouton-marche": (power_button, "module", ORANGE, _neg(_bn), "Bouton de marche", "Power button"),
     "molette-volume": (volume_knob, "module", ORANGE, _neg(_bn), "Molette de volume", "Volume knob"),
     "commandes-J1": (lambda: controls(-1), "tiroir", ORANGE, _on, "Commandes joueur 1", "Player 1 controls"),
@@ -965,16 +962,13 @@ CATALOG = {
     "ecran-fond": (screen_back, "module", ORANGE, _sn, "Écran, fond", "Screen backing"),
     "fronton-fond": (marquee_back, "module", ORANGE, _mn, "Fronton, fond", "Marquee backing"),
 }
-for _i, (_sx, _zz) in enumerate(((1, 0), (-1, 0), (1, -77), (-1, -77))):
-    CATALOG[f"patin-{_i + 1}"] = ((lambda sx=_sx, zz=_zz: Pos(0, 0, zz) * (foot() if sx > 0 else mir(foot()))), "meuble", DARK, YP, "Patin", "Foot")
 for _i, (_sx, _k2) in enumerate(((1, 1), (-1, 1), (1, 0), (-1, 0))):
     CATALOG[f"paumelle-{_i + 1}"] = ((lambda sx=_sx, k=_k2: Pos(0, HINGE_Y[k][0] - HINGE_Y[1][0], 0) * (bracket() if sx > 0 else mir(bracket()))),
                                      "meuble", WOOD, YP, "Paumelle", "Hinge bracket")
-
 for _i in (0, 1):
     CATALOG[f"manette-{_i + 1}"] = ((lambda k=_i: gamepad(k)), "meuble", DARK, YP, "Manette (volume)", "Gamepad (volume)")
 
-MODULE_GROUPS = {"module", "tiroir"}
+MODULE_GROUPS = {"module", "tiroir", "verrou"}
 
 
 def oriented(part, up):

@@ -72,6 +72,8 @@ the [project evolution](evolution.en.md).
 | D57 | An orange knob in the middle of the strip releases the panel; the USB port moves 11 cm sideways | The former barrel bolt was out of reach | AI, approved by the owner | [0017](journal/0017-hidden-lock.en.md) | In force |
 | D58 | **Nothing opens or moves on top during the flip**: the strut is screwed to a disc that serves as the axle, 30 mm from the centre | The flap moved oddly and complicated the whole | Owner's request, AI's solution | [0018](journal/0018-no-flap.en.md) | In force, replaces the flap of D50 |
 | D59 | A strut with flat ends, held by two M8 screws; the right side is closed last, with no hatch | Fewer parts; the hatch gave no access to the top of the strut | AI | [0018](journal/0018-no-flap.en.md) | In force |
+| D60 | **The 1:5 scale model follows the wooden prototype**: same dimensions, same hidden mechanism | The one from step 0013 showed a latch and levers dropped since then | Owner | [0019](journal/0019-scale-model-update.en.md) | In force |
+| D61 | Parts simplified at this scale: dummy strut, bolts without springs in front of the axle, flexible keeper instead of the magnetic key | Too small to be printed or bought | AI | [0019](journal/0019-scale-model-update.en.md) | Suggested |
 
 ## Changes of mind
 
@@ -101,6 +103,7 @@ What changed along the way, and why.
 | 0017 | An off-the-shelf magnetic latch on the doors, **suggested by the AI** | It screws to the inner face, which ends up outside when the door is folded back | Screws hidden in the edge (D56) |
 | 0018 | A flap that lifts during the flip (D50), **suggested by the AI** | The owner finds the motion odd, and one thing too many | The strut moves closer to the axle: no slot left to hide (D58) |
 | 0018 | The strut fitted through a hatch, **a mistake by the AI** since step 0015 | It would have to be compressed by 16 mm by hand, while it pushes with 70 kgf | Hole drilled at the actual place of the extended strut, side open (D59) |
+| 0019 | Print the scale model of step 0013 | It no longer looked like the prototype: the AI pointed it out before printing | Scale model redrawn from step 0018 (D60) |
 
 ## What the AI suggested
 
@@ -120,6 +123,7 @@ What changed along the way, and why.
 | 0016 | Four 32-inch monitors: Samsung S32FG506EU, LG 32G620B, LG 32GS75Q, iiyama GB3272QSU | Samsung chosen |
 | 0017 | Panel-driven lock, magnetic child lock on the doors, hidden slides | Approved: "yes, I approve" |
 | 0018 | Strut attached to a disc, no slot and no flap, for 1.2 kgf more effort | Approved: "yes, go ahead" |
+| 0019 | Update the scale model before printing it, with simplified hidden parts | Approved: "yes, bring the scale model up to date" |
 
 ## Open questions
 

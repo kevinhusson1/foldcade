@@ -1,0 +1,90 @@
+[
+ {
+  "name": "0 Éprouvette (à imprimer d'abord)",
+  "s": 4305,
+  "g": 18.18,
+  "outside": "false",
+  "support": "false",
+  "warn": []
+ },
+ {
+  "name": "1 Bois : côtés",
+  "s": 9302,
+  "g": 97.35,
+  "outside": "false",
+  "support": "false",
+  "warn": []
+ },
+ {
+  "name": "2 Bois : peaux",
+  "s": 6036,
+  "g": 76.81,
+  "outside": "false",
+  "support": "false",
+  "warn": []
+ },
+ {
+  "name": "3 Bois : dos, traverse d'écran, commandes joueur 2",
+  "s": 8165,
+  "g": 88.49,
+  "outside": "false",
+  "support": "false",
+  "warn": []
+ },
+ {
+  "name": "4 Bois : portes et pupitre",
+  "s": 7336,
+  "g": 93.94,
+  "outside": "false",
+  "support": "false",
+  "warn": []
+ },
+ {
+  "name": "5 Bois : plateau, dos du module, étagères",
+  "s": 9102,
+  "g": 117.03,
+  "outside": "false",
+  "support": "false",
+  "warn": []
+ },
+ {
+  "name": "6 Bois : socle",
+  "s": 5222,
+  "g": 63.03,
+  "outside": "false",
+  "support": "false",
+  "warn": []
+ },
+ {
+  "name": "7 Anthracite : corps de la borne, appareils",
+  "s": 19754,
+  "g": 165.67,
+  "outside": "false",
+  "support": "false",
+  "warn": []
+ },
+ {
+  "name": "8 Anthracite : pupitre et plaque",
+  "s": 8308,
+  "g": 85.05,
+  "outside": "false",
+  "support": "false",
+  "warn": []
+ },
+ {
+  "name": "9 Anthracite : écran, cadre, masques",
+  "s": 5895,
+  "g": 59.72,
+  "outside": "false",
+  "support": "false",
+  "warn": []
+ },
+ {
+  "name": "10 Orange : commandes, loquet, vérin, décors",
+  "s": 2491,
+  "g": 18.11,
+  "outside": "false",
+  "support": "false",
+  "warn": []
+ }
+]

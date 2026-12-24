@@ -1,19 +1,23 @@
 {
-  "_comment": "Table unique de la maquette imprimee. 'concept' = croquis C de docs/viewer/iter-0012 (mm reels) ; check.py verifie qu'elle n'a pas derive. 'model' = mm imprimes.",
+  "_comment": "Table unique de la maquette imprimee. 'concept' = cotes reelles (mm) du prototype en bois, hardware/cad/wood-prototype/proto_model.py ; check.py verifie qu'elles n'ont pas derive. 'model' = mm imprimes.",
   "scale": 0.2,
   "concept": {
-    "W": 816, "D": 500, "t": 18, "tb": 8, "td": 18, "gap": 3, "sideGap": 5,
-    "floorIn": 60, "pivotY": 905, "plateOff": -45, "modDepth": 450, "deckH": 90, "drawerTravel": 220, "slope": 6,
-    "strip": 100, "stripU": 30, "screenL": 440, "tilt": 10, "monitorW": 713, "monitorH": 427, "monitorT": 50, "imageW": 698, "imageH": 392, "vesa": 100,
-    "hoodU": 215, "hoodV": 676, "hoodH": 116, "topU": -160, "topCh": 50, "cheekU0": 48, "cheekU1": -30, "cheekV1": 560,
+    "W": 850, "H": 950, "D": 500, "skin": 10, "hollow": 20, "lining": 10, "sideGap": 5, "flank": 18,
+    "td": 18, "tb": 10, "foot": 13, "doorY0": 26, "floorIn": 60,
+    "pivotY": 905, "pivotZ": -255, "plateOff": -45, "modBack": -225, "modFront": 212, "drawerTravel": 200, "plateTravel": 240, "slope": 6, "deckH": 90,
+    "stripU": 30, "stripV": 48, "screenV": 145, "screenL": 440, "tilt": 10, "flankFront": 37,
+    "monitorW": 714.6, "monitorH": 418.4, "monitorT": 45.7, "monitorA": 6.3, "imageW": 697.3, "imageH": 392.2, "imageA": 24, "vesa": 100, "vesaA": 190.3, "barA": 110, "barH": 200,
+    "hoodU": 215, "hoodV": 676, "hoodH": 116, "topU": -160, "topCh": 50, "cheekU0": 48, "cheekV0": 60, "cheekU1": -30, "cheekV1": 560,
     "shelfDepth": 200, "shelfLow": 343, "shelfHigh": 518,
-    "joyH": 72, "buttons": 6, "stabX": 200, "casterInset": 60
+    "strutBu": -25, "strutBv": 17, "strutAu": 185, "strutAv": -107,
+    "canalU": -112, "canalR": 58, "canalW": 30, "canalTop": 122,
+    "knobD": 44, "joyH": 72, "plateW": 600, "plateBack": -465, "plateFront": -3
   },
   "model": {
-    "core": 4.0, "skin": 1.4, "flank": 3.6, "fit": 0.15, "slide": 0.3,
-    "crank_r": 4.7, "lever_d": 28.6, "journal_r": 6.3,
-    "stop_u": 33.0, "stop_v": 4.8, "pin_r": 2.0,
-    "tongue_u0": 8.5, "tongue_t": 1.2, "bump_h": 3.0,
+    "fit": 0.15, "slide": 0.3,
+    "hub_r": 7.8, "key_r": 6.8, "bore_r": 5.2, "crank": 0.9,
+    "tongue_u0": 9.2, "tongue_t": 1.2, "bump_h": 3.0,
+    "latch_lift": 3.2, "blade_t": 0.84,
     "filament": 1.75
   }
 }

@@ -27,6 +27,7 @@ qui veut nous rejoindre.
 | [0016](0016-samsung-monitor.md) | 2026-12-24 | Écran choisi : Samsung S32FG506EU | v0.0 | Traverse, cadre et vérin adaptés ; six câbles, PC et console ; 17 pages de plans |
 | [0017](0017-hidden-lock.md) | 2026-12-24 | Verrous, glissières et loquets cachés | v0.0 | Le pupitre verrouille la borne ; joues sur les glissières ; clé aimantée pour les portes ; 18 pages de plans |
 | [0018](0018-no-flap.md) | 2026-12-24 | Le volet supprimé | v0.0 | Le vérin est vissé sur un disque ; plus de fente, de volet ni de trappe ; 17 pages de plans |
+| [0019](0019-scale-model-update.md) | 2026-12-24 | La maquette à jour | v0.0 | Maquette au 1:5 redessinée d'après le prototype 0018 : 51 pièces, 11 plateaux, mécanisme caché |
 
 ## Règles
 

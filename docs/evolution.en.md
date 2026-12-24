@@ -10,9 +10,9 @@ was set aside.
 |---|---|---|
 | 1. Idea and needs | 0001 to 0003 | Done |
 | 2. Designing the transformation | 0004 to 0007 | Done: the arcade flips forward |
-| 3. Printed 1:5 scale model | 0008 and 0009 | Replaced by 0013, never printed |
-| 4. Wooden prototype, full size | 0010, 0014 to 0017 | 32-inch drawings ready, mechanism and locks hidden; to be built |
-| 5. New 32-inch arcade | 0012 and 0013 | Outline chosen, scale model ready to print |
+| 3. Printed 1:5 scale model | 0008, 0009, 0013 and 0019 | Ready to print, up to date with prototype 0018 |
+| 4. Wooden prototype, full size | 0010, 0014 to 0018 | 32-inch drawings ready, mechanism and locks hidden; to be built |
+| 5. New 32-inch arcade | 0012 | Outline chosen |
 | 6. Final version | To come | Depends on the prototype tests |
 
 Who decided what, and what changed minds: the [decision register](decisions.en.md).
@@ -35,6 +35,7 @@ Who decided what, and what changed minds: the [decision register](decisions.en.m
 | **0016** 32-inch prototype, Samsung monitor | ![0016, closed cabinet](viewer/iter-0016/renders/meuble.jpg) | ![0016, transformation](viewer/iter-0016/renders/retournement.jpg) | ![0016, in play](viewer/iter-0016/renders/borne.jpg) |
 | **0017** 32-inch prototype, hidden locks and slides | ![0017, closed cabinet](viewer/iter-0017/renders/meuble.jpg) | ![0017, transformation](viewer/iter-0017/renders/retournement.jpg) | ![0017, in play](viewer/iter-0017/renders/borne.jpg) |
 | **0018** 32-inch prototype, no flap | ![0018, closed cabinet](viewer/iter-0018/renders/meuble.jpg) | ![0018, transformation](viewer/iter-0018/renders/retournement.jpg) | ![0018, in play](viewer/iter-0018/renders/borne.jpg) |
+| **0019** 1:5 scale model, up to date | ![0019, closed cabinet](viewer/iter-0019/renders/meuble.jpg) | ![0019, transformation](viewer/iter-0019/renders/retournement.jpg) | ![0019, in play](viewer/iter-0019/renders/borne.jpg) |
 
 ## Step by step
 
@@ -61,6 +62,7 @@ documentation site; on GitHub, the link shows their code.
 | [0016](journal/0016-samsung-monitor.en.md) | Monitor chosen, drawings adapted to the Samsung S32FG506EU | A light monitor with an external power supply makes everything simpler | [Open](viewer/iter-0016/index.html) | [iter-0016](https://github.com/kevinhusson1/foldcade/tree/iter-0016) |
 | [0017](journal/0017-hidden-lock.en.md) | Locks, slides and latches hidden | The panel locks the arcade by itself; a magnetic key opens the doors | [Open](viewer/iter-0017/index.html) | [iter-0017](https://github.com/kevinhusson1/foldcade/tree/iter-0017) |
 | [0018](journal/0018-no-flap.en.md) | The flap removed, the strut on a disc | Moving the strut closer to the axle removes the slot, the flap and the hatch | [Open](viewer/iter-0018/index.html) | [iter-0018](https://github.com/kevinhusson1/foldcade/tree/iter-0018) |
+| [0019](journal/0019-scale-model-update.en.md) | Printable scale model up to date, 51 parts | The hidden mechanism also fits in 8 mm sides | [Open](viewer/iter-0019/index.html) | [iter-0019](https://github.com/kevinhusson1/foldcade/tree/iter-0019) |
 
 ## Ideas set aside, but kept
 
@@ -90,12 +92,14 @@ Ready to edit:
   [0009](viewer/iter-0009/renders/sequence.gif), [0010](viewer/iter-0010/renders/sequence.gif),
   [0013](viewer/iter-0013/renders/sequence.gif), [0014](viewer/iter-0014/renders/sequence.gif),
   [0015](viewer/iter-0015/renders/sequence.gif), [0016](viewer/iter-0016/renders/sequence.gif),
-  [0017](viewer/iter-0017/renders/sequence.gif) and [0018](viewer/iter-0018/renders/sequence.gif), and the cables in motion:
+  [0017](viewer/iter-0017/renders/sequence.gif), [0018](viewer/iter-0018/renders/sequence.gif) and
+  [0019](viewer/iter-0019/renders/sequence.gif), and the cables in motion:
   [before](viewer/iter-0014/renders/cables.gif), [after](viewer/iter-0015/renders/cables.gif);
 - the hidden lock, [before and after](viewer/iter-0017/renders/croquis-dehors.jpg), then
   [in section](viewer/iter-0017/renders/croquis-coupe.jpg) (labels in French);
 - the flap removed, [before and after](viewer/iter-0018/renders/croquis-sans-volet.jpg) (labels in French), and
   the [strut in motion](viewer/iter-0018/renders/verin.gif);
+- the scale model, [before and after](viewer/iter-0019/renders/avant-apres.jpg) its update;
 - the 3D views, to screen-record: they play the opening, the stowing and the assembly. To open them
   without the site, download the repository and double-click `docs/viewer/iter-NNNN/index.html`
   (internet connection needed);

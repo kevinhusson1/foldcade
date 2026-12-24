@@ -18,7 +18,7 @@ How to build the 32-inch arcade for real, with wood, a 3D printer and off-the-sh
 | Lifting aid | | One nut cap | One gas strut, two M8 screws |
 | Cables | A channel in the flank | Cover and outlet | Clip, braided sleeve |
 | Stops | Rail and pads | | Wood screws, felt |
-| Floor plate | Plywood plate and levers | Rollers | Screws used as pivots |
+| Floor plate | Plywood plate and levers, shown by [scale model 0013](journal/0013-32-inch-scale-model.md) | Rollers | Screws used as pivots |
 | Hidden lock | | Forks, housings, sliders | Two M12 screws, two springs |
 | Panel | Box, 3 mm cheeks and bottom | Latch, spacers | Slides, one M8 screw, one spring |
 | Doors | | Keeper, rings, key | Two M5 screws, two magnets |
