@@ -21,7 +21,7 @@ import proto_model as P
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-VIEW = ROOT / "docs" / "viewer" / "iter-0015"
+VIEW = ROOT / "docs" / "viewer" / "iter-0016"
 CUT = ROOT / "hardware" / "cutting-plans" / "wood-prototype"
 PRT = ROOT / "hardware" / "3d-prints" / "wood-prototype"
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
@@ -43,7 +43,7 @@ def do_viewer():
             d["q"] = 1
         parts.append(d)
     L = json.loads(cables.OUT.read_text(encoding="utf-8"))
-    K = dict(axY=P.AXY, axZ=P.AXZ, travel=P.TRAVEL, plate=P.PLATE_TRAVEL, hx=P.HGX, hz=P.HGZ, scr=[*map(float, np.array(P.K1) + P.sd * 220 + P.sn * (P.t + 2.4)), *map(float, P.sd)],
+    K = dict(axY=P.AXY, axZ=P.AXZ, travel=P.TRAVEL, plate=P.PLATE_TRAVEL, hx=P.HGX, hz=P.HGZ, scr=[*map(float, np.array(P.K1) + P.sd * P.IMG + P.sn * (P.t + 2.4)), *map(float, P.sd)],
              bolt=[*map(float, P.BOLT_DIR)], sa=P.STRUT_A, sb=P.STRUT_B, flap=P.FLAP, xc=cables.X_FREE, rc=cables.HALF, arcade=L["arcade"], cabinet=L["cabinet"], loop=dict(a=L["angles"], r=L["radius"], p=[[round(c, 1) for q in p[::2] for c in q] for p in L["paths"]]))
     (VIEW / "model.js").write_text("/* genere par hardware/cad/wood-prototype/build.py ; CERN-OHL-P-2.0, FoldCade contributors */\n"
                                    f"window.FC_MODEL={json.dumps(dict(k=K, parts=parts), ensure_ascii=False, separators=(',', ':'))};\n", encoding="utf-8", newline="\n")
@@ -52,7 +52,8 @@ def do_viewer():
 
 HARDWARE = [
     # ref, qte, fr, en, variante fr, variante en
-    ("Q1", 1, "Vérin à gaz 800 N, course 120 mm, environ 326 mm entre rotules sorti, tube Ø 18 au plus", "800 N gas strut, 120 mm stroke, about 326 mm between ball centres extended, tube Ø 18 at most", "750 N convient aussi. Force à choisir après pesée", "750 N is fine too. Choose the force after weighing"),
+    ("Q0", 1, "Écran Samsung Odyssey G5 S32FG506EU (LS32FG506EUXEN), 32 pouces plat", "Samsung Odyssey G5 S32FG506EU monitor (LS32FG506EUXEN), 32 inches, flat", "", ""),
+    ("Q1", 1, "Vérin à gaz 700 N, course 120 mm, environ 326 mm entre rotules sorti, tube Ø 18 au plus", "700 N gas strut, 120 mm stroke, about 326 mm between ball centres extended, tube Ø 18 at most", "De 650 à 750 N. Force à choisir après pesée", "650 to 750 N. Choose the force after weighing"),
     ("Q2", 2, "Rotule à vis M8, bille Ø 13, avec écrou et rondelle Ø 20", "M8 ball stud, Ø 13 ball, with nut and Ø 20 washer", "Souvent vendue avec le vérin", "Often sold with the strut"),
     ("Q3", 1, "Écrou à griffes M8 (rotule de la trappe)", "M8 tee nut (ball stud of the hatch)", "", ""),
     ("Q4", 1, "Vis M10 × 30 tête fraisée et écrou (moyeu droit)", "M10 × 30 countersunk screw and nut (right hub)", "", ""),
@@ -62,7 +63,7 @@ HARDWARE = [
     ("Q8", 6, "Charnière à ailes plates de 60 mm, ouverture 270°, + vis 3 × 16", "60 mm flat hinge, opening to 270°, + 3 × 16 screws", "Hettich Selekta Pro 2000, version 270°", "Hettich Selekta Pro 2000, 270° version"),
     ("Q9", 1, "Paire de coulisses à billes 300 mm, épaisseur 12,7 mm, sortie totale", "Pair of 300 mm ball-bearing slides, 12.7 mm thick, full extension", "Modèle 45 kg si disponible", "45 kg model if available"),
     ("Q10", 1, "Targette plate de 55 à 60 mm, tige Ø 8", "Flat barrel bolt, 55 to 60 mm, Ø 8 rod", "", ""),
-    ("Q11", 4, "Vis M4 et rondelle pour la fixation VESA, longueur selon l'écran (souvent 30 mm)", "M4 screw and washer for the VESA mount, length to suit the monitor (often 30 mm)", "", ""),
+    ("Q11", 4, "Vis M4 et rondelle de 1 mm pour la fixation VESA : 19 mm plus la profondeur du filetage de l'écran (souvent 25 à 30 mm)", "M4 screw and 1 mm washer for the VESA mount: 19 mm plus the thread depth of the monitor (often 25 to 30 mm)", "", ""),
     ("Q12", 4, "Petite équerre 20 × 20 (cadre de l'écran)", "Small 20 × 20 angle bracket (screen frame)", "", ""),
     ("Q13", 1, "Collier de câbles à visser, largeur 35 mm, hauteur 14 mm au plus", "Screw-on cable clip, 35 mm wide, 14 mm high at most", "", ""),
     ("Q14", 1, "Gaine tressée souple Ø 14, longueur 1 m", "Flexible braided sleeve, Ø 14, 1 m", "", ""),

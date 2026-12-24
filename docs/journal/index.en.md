@@ -23,6 +23,7 @@ project's memory and the entry point for anyone who wants to join.
 | [0013](0013-32-inch-scale-model.md) | 2026-12-23 | Printable scale model of the 32-inch arcade | v0.0 | 58 parts, 11 plates; shelves behind the stowed screen, VESA crossbar; gas struts suggested |
 | [0014](0014-32-inch-wood-prototype.md) | 2026-12-24 | 32-inch wooden prototype, exposed mechanism | v0.0 | Full drawings, then **set aside**: cables and struts show when the arcade is open |
 | [0015](0015-hidden-mechanism.md) | 2026-12-24 | Cables and strut hidden inside the sides | v0.0 | Hollow axle for the cables, one strut in the right side; 16 pages of drawings, 29 checks |
+| [0016](0016-samsung-monitor.md) | 2026-12-24 | Monitor chosen: Samsung S32FG506EU | v0.0 | Crossbar, frame and strut adapted; six cables, PC and console; 17 pages of drawings |
 
 ## Rules
 

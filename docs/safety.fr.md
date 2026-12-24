@@ -20,7 +20,7 @@
 - Les parties repliables sont lourdes : utilisez des vérins/charnières dimensionnés,
   amortis, et un verrouillage mécanique.
 - Vérifiez les points de pincement ; aucun passage de doigt dans la zone de mouvement.
-- **Vérin à gaz** : celui du [prototype](wood-prototype.md) pousse avec 80 kg. Bloquez la borne avec ses
+- **Vérin à gaz** : celui du [prototype](wood-prototype.md) pousse avec 70 kg. Bloquez la borne avec ses
   deux broches avant de le poser ou de le retirer, ne le percez pas, ne le chauffez pas. Ne démontez pas
   l'écran tant qu'il est en place : allégée, la borne peut bouger seule.
 - **Câbles** : ils traversent l'axe et bougent à chaque ouverture. Câbles souples, sans tension, rayon de

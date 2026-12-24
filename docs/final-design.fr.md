@@ -23,9 +23,9 @@ quincaillerie du commerce. **Aucune pièce en métal à fabriquer.**
 
 ## Tenir l'écran de 32 pouces
 
-![L'écran vu de l'arrière, sur sa traverse](viewer/iter-0013/renders/fixation-ecran.jpg)
+![L'écran vu de l'arrière, sur sa traverse](viewer/iter-0016/renders/ecran.jpg)
 
-Un écran de 32 pouces pèse environ 6 kg sans son pied et porte quatre trous filetés au dos, à
+L'écran choisi, un Samsung S32FG506EU, pèse 3,6 kg sans son pied et porte quatre trous filetés au dos, à
 100 mm d'écart : la fixation **VESA**. Il se visse sur une planche.
 
 1. **La traverse** : une planche de contreplaqué de 724 × 200 × 18 mm, posée entre les deux flancs.
@@ -38,7 +38,7 @@ Un écran de 32 pouces pèse environ 6 kg sans son pied et porte quatre trous fi
 
 Pour changer d'écran : ouvrez le dos, retirez quatre vis, sortez l'écran par l'avant.
 
-**Choisir l'écran** : 718 mm de large au plus, fixation VESA 100 × 100, pied démontable. Une dalle
+**Pour un autre écran** : 718 mm de large au plus, fixation VESA 100 × 100, pied démontable. Une dalle
 IPS garde ses couleurs vue d'en haut comme d'en bas, donc pour un adulte et pour un enfant.
 **Achetez-le avant de couper le bois** : son épaisseur fixe la place des tasseaux.
 
@@ -80,11 +80,11 @@ de 40 mm : une joue, des lattes, une peau. Le mécanisme est dans le creux de 20
 
 | | Sans aide | Avec le vérin |
 |---|---|---|
-| Effort maximal à la casquette | 110 N, environ 11 kg | **58 N, environ 5,9 kg** |
-| Borne droite | Tient seule | Tient seule, mais 1,5 kg de traction la ramène : les broches la bloquent |
+| Effort maximal à la casquette | 97 N, environ 10 kg | **52 N, environ 5,3 kg** |
+| Borne droite | Tient seule | Tient seule, mais 1 kg de traction la ramène : les broches la bloquent |
 | Borne rangée | Reste en bas | Reste en bas |
 
-- **Vérin** : 800 N, 120 mm de course, environ 326 mm entre rotules, tube de 18 mm au plus.
+- **Vérin** : 700 N, 120 mm de course, environ 326 mm entre rotules, tube de 18 mm au plus.
 - **Sur la borne** : rotule 38 mm derrière l'axe et 30 mm au-dessus.
 - **Sur le meuble** : rotule 185 mm devant l'axe et 185 mm au-dessous.
 - Le calcul complet est dans `hardware/cad/wood-prototype/check.py` : on y mettra les masses pesées. Le
@@ -93,11 +93,10 @@ de 40 mm : une joue, des lattes, une peau. Le mécanisme est dans le creux de 20
 ### Précautions
 - Pesez la partie qui bascule, puis choisissez la force : un vérin trop fort ferait remonter la borne
   toute seule.
-- Broches enfilées avant de poser ou de retirer le vérin : il pousse avec 80 kg.
-- Un vérin s'use. Sans lui, l'effort revient à 11 kg : la borne doit rester manœuvrable à deux.
+- Broches enfilées avant de poser ou de retirer le vérin : il pousse avec 70 kg.
+- Un vérin s'use. Sans lui, l'effort revient à 10 kg : la borne doit rester manœuvrable à deux.
 
 ## Ce qui reste à décider
-- Le modèle exact de l'écran, sa largeur et son alimentation.
 - Le bandeau : un logo lumineux fixe, ou un affichage animé.
 - Garder les broches à la main, ou revenir au loquet automatique de la maquette : à voir après les essais
   du prototype.

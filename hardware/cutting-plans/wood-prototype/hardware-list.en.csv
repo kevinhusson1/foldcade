@@ -1,5 +1,6 @@
 mark,qty,item,alternative
-Q1,1,"800 N gas strut, 120 mm stroke, about 326 mm between ball centres extended, tube Ø 18 at most",750 N is fine too. Choose the force after weighing
+Q0,1,"Samsung Odyssey G5 S32FG506EU monitor (LS32FG506EUXEN), 32 inches, flat",
+Q1,1,"700 N gas strut, 120 mm stroke, about 326 mm between ball centres extended, tube Ø 18 at most",650 to 750 N. Choose the force after weighing
 Q2,2,"M8 ball stud, Ø 13 ball, with nut and Ø 20 washer",Often sold with the strut
 Q3,1,M8 tee nut (ball stud of the hatch),
 Q4,1,M10 × 30 countersunk screw and nut (right hub),
@@ -9,7 +10,7 @@ Q7,2,M12 × 80 hex bolt (locking pin),
 Q8,6,"60 mm flat hinge, opening to 270°, + 3 × 16 screws","Hettich Selekta Pro 2000, 270° version"
 Q9,1,"Pair of 300 mm ball-bearing slides, 12.7 mm thick, full extension",45 kg model if available
 Q10,1,"Flat barrel bolt, 55 to 60 mm, Ø 8 rod",
-Q11,4,"M4 screw and washer for the VESA mount, length to suit the monitor (often 30 mm)",
+Q11,4,M4 screw and 1 mm washer for the VESA mount: 19 mm plus the thread depth of the monitor (often 25 to 30 mm),
 Q12,4,Small 20 × 20 angle bracket (screen frame),
 Q13,1,"Screw-on cable clip, 35 mm wide, 14 mm high at most",
 Q14,1,"Flexible braided sleeve, Ø 14, 1 m",

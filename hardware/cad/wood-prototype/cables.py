@@ -23,7 +23,7 @@ from scipy.optimize import minimize
 import proto_model as P
 
 OUT = Path(__file__).resolve().parent / "cables.json"
-HALF = 7.0                                                # rayon du faisceau : cinq cables de 5 mm au plus
+HALF = 7.5                                                # rayon du faisceau : six cables de 5 mm au plus
 X_FREE = -(P.XG - 1.5)                                    # plan du faisceau dans le creux
 X_CHANNEL = -(P.MI + 7.5)                                 # et dans le canal du flanc (fond 3 mm : le couvercle)
 E = 40.0                                                  # le faisceau sort du moyeu ici, vers l'avant quand la borne est droite
@@ -100,7 +100,7 @@ def arcade_path():
     r, x = s_bend(X_FREE, X_CHANNEL, E - c0 - 4)
     pts = [(x(d), E - d, 0.0) for d in np.linspace(0, E - c0 - 4, 14)]
     pts += [(X_CHANNEL, c0 - P.CR * cos(a), P.CR - P.CR * sin(a)) for a in np.linspace(pi / 2, 0, 9)]
-    pts += [(X_CHANNEL, P.CU, 82.0), (X_CHANNEL + 9, P.CU, 108.0), (X_CHANNEL + 28, P.CU - 3, 135.0), (-300, P.CU - 28, 172.0), (-240, P.CU - 42, 190.0)]
+    pts += [(X_CHANNEL, P.CU, 82.0), (X_CHANNEL + 9, P.CU, 108.0), (X_CHANNEL + 28, P.CU - 3, 135.0), (-300, P.CU - 20, 160.0), (-240, P.CU - 22, 168.0), (-150, P.CU, 162.0), (-75, P.CU + 28, 156.0), (-42, P.CU + 44, 166.0)]
     return pts, dict(moyeu=round(r), canal=round(P.CR))
 
 

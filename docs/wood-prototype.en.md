@@ -8,12 +8,12 @@ inside the thickness of the sides.
     All 29 checks pass on the model, but no prototype exists yet. Try it first **empty and without the
     strut**, with two people, and no child or pet nearby. Read the [safety](safety.md) page too.
 
-![The cabinet opens, the arcade flips, then the panel slides out](viewer/iter-0015/renders/sequence.gif)
+![The cabinet opens, the arcade flips, then the panel slides out](viewer/iter-0016/renders/sequence.gif)
 
-<iframe src="../viewer/iter-0015/index.html?lang=en" title="FoldCade wooden prototype, iteration 0015" loading="lazy" style="width:100%; height:780px; border:1px solid rgba(0,0,0,.15); border-radius:6px"></iframe>
+<iframe src="../viewer/iter-0016/index.html?lang=en" title="FoldCade wooden prototype, iteration 0016" loading="lazy" style="width:100%; height:780px; border:1px solid rgba(0,0,0,.15); border-radius:6px"></iframe>
 
-[Open the 3D view full screen](viewer/iter-0015/index.html){ target="_blank" }: the **Right side** and
-**Left side** buttons remove the cabinet skin, **Assembly** shows the 13 steps, the **Cut list** tab
+[Open the 3D view full screen](viewer/iter-0016/index.html){ target="_blank" }: the **Right side**,
+**Left side** and **Monitor, from behind** buttons remove panels, **Assembly** shows the 13 steps, the **Cut list** tab
 locates each board.
 
 | | |
@@ -22,8 +22,8 @@ locates each board.
 | Open arcade | 1697 mm high, controls at 927 mm |
 | Room for the doors | 42 cm on each side |
 | Weight, empty | About 50 kg |
-| Flipping part | 19 kg empty, 30 kg with monitor and speakers |
-| Force to lift it | About 6 kgf with the strut, 11 kgf without |
+| Flipping part | 19 kg empty, 27 kg with monitor and speakers |
+| Force to lift it | About 5 kgf with the strut, 10 kgf without |
 
 ## Where the cables and the strut went
 
@@ -47,15 +47,14 @@ Nothing to carve. Between the strips there is a 20 mm hollow.
 3. They hang in the hollow of the side. During the flip they swing from front to back, like a pendulum.
 4. They come out level with the shelf, behind the mini PC.
 
-- **Five cables, 5 mm at most**, 2 m long: picture (flexible HDMI or DisplayPort), USB, 12 V for the
-  LEDs and the amplifier, the low-voltage supply of the monitor, and four thin wires for power and
-  reset.
+- **Six cables, 5 mm at most**, 2 m long: DisplayPort for the PC, HDMI for the console, USB for the
+  controls, 12 V for the LEDs and the amplifier, the low-voltage lead of the monitor, and four thin wires
+  for power and reset.
+- **The sound does not cross**: it goes from the monitor's headphone jack to the amplifier, inside the
+  arcade, whether you play on the PC or on the console.
 - **46 cm of cable** between the tube and the fixed clip, within 2 cm. At the tightest they turn with
   a 6 cm radius.
 - **Nothing to unplug** to stow the arcade. To replace a cable, tie the new one to the old one and pull.
-
-If the monitor has a built-in power supply, it needs a 230 V cord: pick a flexible one, 6 mm at most,
-and have the wiring checked by a competent person.
 
 Why not a tube from one side to the other? The panel drawer slides exactly at axle height: a full tube
 would block it.
@@ -64,7 +63,7 @@ would block it.
 
 ![The strut, arcade upright, skin removed](viewer/iter-0015/renders/verin-borne.jpg)
 
-A **single short gas strut**: 800 N, 120 mm stroke. Its ball stud stays below the cabinet edge, both
+A **single short gas strut**: 700 N, 120 mm stroke. Its ball stud stays below the cabinet edge, both
 stowed and upright. It only shows during the flip.
 
 ### And on top
@@ -79,20 +78,24 @@ linings, closes the gap around the arcade. The half ring cut in the lining stays
 
 | File, in the repository | Use |
 |---|---|
-| `hardware/cutting-plans/wood-prototype/foldcade-wood-prototype-plans.en.pdf` | **Print it for the workshop**: 16 dimensioned pages, including two full-size templates |
+| `hardware/cutting-plans/wood-prototype/foldcade-wood-prototype-plans.en.pdf` | **Print it for the workshop**: 17 dimensioned pages, including two full-size templates |
 | `hardware/cutting-plans/wood-prototype/cut-list.en.csv` | Cut list, for the store's panel saw |
 | `hardware/cutting-plans/wood-prototype/hardware-list.en.csv` | Hardware list |
 | `hardware/3d-prints/wood-prototype/` | Bambu Lab A1 project and STL of the printed parts |
 | `hardware/cad/wood-prototype/foldcade-wood-prototype.step` | The assembly for FreeCAD, Fusion or SolidCraft |
 
-![Cables and strut inside the sides](viewer/iter-0015/plans/plan-12.en.svg)
+![Cables and strut inside the sides](viewer/iter-0016/plans/plan-13.en.svg)
 
-![Cutting plan](viewer/iter-0015/plans/plan-02.en.svg)
+![Cutting plan](viewer/iter-0016/plans/plan-02.en.svg)
 
 ## Buy
 
-**The monitor first.** 32 inches, **718 mm wide at most**, VESA 100 × 100 mount, removable stand,
-separate power supply if possible. Measure it before cutting any wood.
+**The monitor first**: the Samsung Odyssey G5 **S32FG506EU** (reference LS32FG506EUXEN), flat, around
+€270 in late 2026. Check the reference: other Odyssey G5 models are curved.
+
+!!! warning "Measure it before cutting any wood"
+    Its width, height and depth come from the retailer's sheet. The position of the mount, the sockets and
+    the button is measured on a photo, within 5 mm. Page 10 of the drawings lists the dimensions to check.
 
 **Wood.** Poplar plywood in 2500 × 1220 sheets: two of 10 mm, well filled, and one of 18 mm. You also
 need one 724 × 437 board in 18 mm. Two 2 m lengths of 20 × 20 batten.
@@ -101,7 +104,7 @@ need one 724 × 437 board in 18 mm. Two 2 m lengths of 20 × 20 batten.
 
 | Qty | Item |
 |---|---|
-| 1 | 800 N (or 750 N) gas strut, 120 mm stroke, about 326 mm between ball centres, tube 18 mm at most |
+| 1 | 700 N (650 to 750) gas strut, 120 mm stroke, about 326 mm between ball centres, tube 18 mm at most |
 | 2 | M8 ball stud and nut, plus one M8 tee nut for the hatch |
 | 1 | M10 × 30 countersunk screw and nut |
 | 2 | M12 × 80 hex bolt: the pins |
@@ -109,13 +112,13 @@ need one 724 × 437 board in 18 mm. Two 2 m lengths of 20 × 20 batten.
 | 1 | Pair of 300 mm ball-bearing slides, 12.7 mm thick, full extension |
 | 1 | Flat barrel bolt, 8 mm rod |
 | 1 | Cable clip, 14 mm braided sleeve (1 m), brown 5 mm self-adhesive brush seal (1 m), Ø 3 × 30 nail or rod |
-| 4 | M4 screws for the monitor, length to suit the model |
+| 4 | M4 screws and 1 mm washers for the monitor, often 25 to 30 mm |
 | 4 | Small 20 × 20 angle bracket; 2 cupboard magnets; 2 and 3 mm felt pads |
 | | 120 4 × 50 wood screws, 140 4 × 25, 9 4 × 16; wood glue; epoxy for the hubs |
 
 !!! tip "Do not buy the strut yet"
     Its force depends on the real weight. Build, fit everything, then measure the force at the marquee
-    with a luggage scale. If it is far above or below 11 kgf, the strut must be recalculated.
+    with a luggage scale. If it is far from 10 kgf, the strut must be recalculated.
 
 For the hinges, fold one fully in the store and check that it opens to 270°.
 
@@ -137,7 +140,7 @@ saws (or the jigsaw, carefully), a countersink.
    gives the pilot holes.
 4. **Linings**: an 80 mm hole on the left, a 40 mm one on the right. Print the hubs first and adjust the
    holes to them: they must turn freely, without play.
-5. **Curved cuts**: stick on the templates of pages 15 and 16, printed at 100%. The cable channel is cut
+5. **Curved cuts**: stick on the templates of pages 16 and 17, printed at 100%. The cable channel is cut
    in the left flank, the half ring for the ball stud and the flap notch in the right lining. Round the channel edges.
 6. Do **not** drill the pin holes yet.
 
@@ -159,7 +162,8 @@ saws (or the jigsaw, carefully), a countersink.
    lining.
 7. **Right side, without its skin.** Same work, with the hatch. Bring the lining over the solid hub,
    then screw it down.
-8. **Shelves, stops and back.** Screw the shelves from the hollow of the sides, then the stop rail, both
+8. **Shelves, stops and back.** Drill a 40 mm hole at the rear left of each shelf, for the
+   cables. Screw them from the hollow of the sides, then the stop rail, both
    pads and the back.
 9. **Cables.** Run them through the channel, the tube, the clip and the outlet. Flip the arcade slowly
    by hand while watching them move. Then screw the arcade back on and glue the channel cover.
@@ -171,6 +175,13 @@ saws (or the jigsaw, carefully), a countersink.
     bolt behind the button strip.
 13. **Monitor, devices, then strut.** The strut comes last of all: with the pins in, pass it through the
     hatch, clip the upper ball, then the one on the hatch, and screw the hatch back.
+
+**Fitting the monitor.** Lay it on a blanket and remove its stand. Put the crossbar on it, mark the four
+holes, drill them at 5 mm. Screw the monitor to the crossbar, then the crossbar to its battens: it can be
+set 2 cm higher or lower. Plug everything in, then do the settings **before closing the back**: automatic
+input, and standby when the PC turns off. The monitor button is out of reach afterwards.
+
+![The monitor from behind: the crossbar leaves the button and the sockets free](viewer/iter-0016/renders/ecran.jpg)
 
 ![Running the cables, arcade back removed](viewer/iter-0015/renders/montage-cables.jpg)
 
@@ -185,8 +196,8 @@ down, put the pins back, push the plate in, close.
 
 | Measure | How | Expected |
 |---|---|---|
-| Force at the marquee, no strut | Luggage scale | 6 to 7 kgf empty, 11 kgf fitted out |
-| The same, with the strut | Luggage scale | 5 to 6 kgf |
+| Force at the marquee, no strut | Luggage scale | 6 to 7 kgf empty, 10 kgf fitted out |
+| The same, with the strut | Luggage scale | About 5 kgf |
 | Cables | Twenty flips, then test everything | No bad contact, sleeve intact |
 | What shows | Front photo, arcade open | No cable, no strut |
 | Duration | Stopwatch, from closed to ready to play | 60 s at most (FP2.5) |
@@ -195,11 +206,11 @@ down, put the pins back, push the plate in, close.
 ## Limits to respect
 
 - **Two people** until the motion is familiar. Released halfway, the arcade falls back.
-- **The strut pushes with 80 kgf.** Pins in before fitting or removing it, and never remove the monitor
+- **The strut pushes with 70 kgf.** Pins in before fitting or removing it, and never remove the monitor
   while it is in place: the arcade could move by itself.
-- **Struts wear out.** If it weakens, the force climbs back towards 11 kgf: two people can still handle
+- **Struts wear out.** If it weakens, the force climbs back towards 10 kgf: two people can still handle
   the arcade.
-- **Never without the pins** during play: without them, pulling the marquee with 1.5 kgf is enough to
+- **Never without the pins** during play: without them, pulling the marquee with 1 kgf is enough to
   bring it down. A child can do that. Never without the pins once stowed either, and never with the panel out while flipping.
 - **Fingers**: hold the marquee, not the edges. Slip nothing under the flap.
 - **Panel**: the slides carry 35 to 45 kg per pair, do not lean on it with your full weight.
@@ -211,5 +222,7 @@ Everything comes from `hardware/cad/wood-prototype/proto_model.py`: change a dim
 `check.py`, then `build.py`, and the drawings, lists and 3D view follow. Model licence: CERN-OHL-P-2.0;
 code: MIT.
 
-The previous version, with two struts and exposed cables, is kept at
+For another monitor, change the `MON` dimensions: it must be 718 mm wide at most, and 46 mm deep to keep the
+same crossbar. The version before the monitor was chosen is at
+[step 0015](journal/0015-hidden-mechanism.md). The one with two struts and exposed cables is kept at
 [step 0014](journal/0014-32-inch-wood-prototype.md).

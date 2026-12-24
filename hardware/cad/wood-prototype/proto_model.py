@@ -34,9 +34,13 @@ K2 = (-SCREEN_L * sin(TILT), 145 + SCREEN_L * cos(TILT))
 SKIN = [(30.0, 48.0), K1, K2, (215.0, 676.0), (215.0, 792.0), (-160.0, 792.0), (UB, 742.0), (UB, VB)]    # faces exterieures des panneaux
 PIN_U = 194.0                                 # broches, sur la ligne de l'axe
 TRAVEL, PLATE_TRAVEL = 200.0, 240.0
-MON_D = 90.0                                  # place pour l'epaisseur de l'ecran, derriere le cadre
+# ecran : Samsung Odyssey G5 S32FG506EU. Hors tout : fiche du revendeur ; le reste est mesure sur la photo arriere, a verifier a la reception
+MON = dict(w=714.6, h=418.4, d=45.7, image=(697.3, 392.2), bas=17.7, vesa=184.0, disque=187.0, bosse=(514.0, 5.0, 208.0, 37.0), prises=54.0, bouton=(-90.0, 60.0), casque=(-82.0, 93.0), kg=3.6)
+MON_A = 6.3                                   # bas de l'ecran, compte le long de la face depuis le bas du cadre
+MON_D = 50.0                                  # du dos du cadre a la traverse : 3 mm de feutre, l'ecran, 1 mm de rondelle
+BAR = (110.0, 200.0)                          # traverse : bas et hauteur, le long de la face ; elle laisse libres le bouton et les prises
 STRUT_B, STRUT_A = (-38.0, 30.0), (185.0, -185.0)     # rotules du verin : borne, meuble (u, v) ; B reste sous le bord du meuble aux deux repos
-STRUT_OUT, STRUT_IN, STRUT_F = 326.0, 206.0, 800.0    # verin a gaz : sorti, rentre (mm), force (N) ; un seul, a droite
+STRUT_OUT, STRUT_IN, STRUT_F = 326.0, 206.0, 700.0    # verin a gaz : sorti, rentre (mm), force (N) ; un seul, a droite
 HUB_D, HUB_BORE, HUB_R = 80.0, 70.0, 40.0             # moyeu gauche creux (trou, passage), moyeu droit plein (trou)
 CLAMP, CLAMP_DEG = (-40.0, -358.0), 55.0               # attache des cables dans le creux gauche, et sa pente
 SHELF_TOP, SHELF_D = (343.0, 518.0), 200.0
@@ -146,7 +150,7 @@ for k, z in (("avant", -T), ("arriere", -D + t + T)):
 VENTS = [(W / 2 + x, y - FOOT, 50, "air") for y in (430, 600) for x in (-240, -80, 80, 240)]
 add("dos-meuble", "meuble", rect(W, SIDE_H), t, frame((-XO, FOOT, -D), X, Y, Z), "Dos du meuble", "Cabinet back", holes=[(W / 2, 120, 60, "câble"), *VENTS])
 for i, (n, fr, en) in enumerate((("etagere-basse", "Étagère", "Shelf"), ("etagere-haute", "Étagère", "Shelf"))):
-    add(n, "meuble", rect(2 * XI, SHELF_D), T, frame((-XI, SHELF_TOP[i] - T, -D + t + SHELF_D), X, -Z, Y), fr, en, ref="etagere")
+    add(n, "meuble", rect(2 * XI, SHELF_D), T, frame((-XI, SHELF_TOP[i] - T, -D + t + SHELF_D), X, -Z, Y), fr, en, ref="etagere", holes=[(45, 165, 40, "câbles")])
 for i, z in enumerate((-90.0, -D + 20)):
     add(f"patin-{i + 1}", "meuble", rect(60, 60), FOOT, frame((XO - 65, 0, z + 60), X, -Z, Y), "Patin (chute de 10 + feutre)", "Foot (10 offcut + felt)", ref="patin", mirror=True)
 add("porte", "porteD", rect(XO - 1.5, DOOR_Y1 - DOOR_Y0), T, frame((1.5, DOOR_Y0, -T), X, Y, Z), "Porte", "Door", mirror=True)
@@ -204,15 +208,18 @@ def batten(i, a0, a1, off=t):
 
 c = CW / 2
 panel("bande-boutons", 0, 0, 0.5, "Bande des boutons", "Button strip", holes=[(c - 290, 52, 19, "marche"), (c - 225, 52, 12, "reset"), (c, 52, 24, "USB"), (c + 280, 52, 7, "volume")])
-panel("cadre-ecran", 1, 0.5, 0.5, "Cadre de l'écran", "Screen frame", windows=[[(c - 344, 28.5), (c + 344, 28.5), (c + 344, 410.5), (c - 344, 410.5)]])
+IMG = MON_A + MON["bas"] + MON["image"][1] / 2                       # milieu de l'image, le long de la face
+ww, wh = MON["image"][0] / 2 + 2.35, MON["image"][1] / 2 + 2.4          # fenetre : 2 mm de plus que l'image de chaque cote
+panel("cadre-ecran", 1, 0.5, 0.5, "Cadre de l'écran", "Screen frame", windows=[[(c - ww, IMG - 0.5 - wh), (c + ww, IMG - 0.5 - wh), (c + ww, IMG - 0.5 + wh), (c - ww, IMG - 0.5 + wh)]])
 panel("sous-casquette", 2, 0.5, 0, "Dessous de la casquette (enceintes)", "Underside of the marquee (speakers)", holes=[(c + s * 255, 153, 115, "enceinte") for s in (-1, 1)])
 panel("bandeau", 3, 10.7, 0, "Bandeau lumineux", "Light-up marquee", windows=[[(c - 340, 14), (c + 340, 14), (c + 340, 90), (c - 340, 90)]])
 panel("dessus-casquette", 4, 10.2, 3.6, "Dessus de la casquette", "Marquee top")
 panel("pan-coupe", 5, 3.6, 5.2, "Pan coupé", "Chamfer panel")
 panel("dos-module", 6, 5.2, T + 1, "Dos de la borne, vissé", "Arcade back, screwed on")
-panel("traverse-ecran", 1, 120, 120, "Traverse de l'écran (VESA)", "Screen crossbar (VESA)", th=T, off=t + MON_D, holes=[(c + a * 50, 100 + b * 50, 5, "VESA") for a in (-1, 1) for b in (-1, 1)] + [(c + a, 100, 40, "câbles") for a in (-200, 0, 200)])
+VB_ = MON_A + MON["vesa"] - BAR[0]                                       # centre VESA, depuis le bas de la traverse
+panel("traverse-ecran", 1, BAR[0], SCREEN_L - BAR[0] - BAR[1], "Traverse de l'écran (VESA)", "Screen crossbar (VESA)", th=T, off=t + MON_D, holes=[(c + a * 50, VB_ + b * 50, 5, "VESA") for a in (-1, 1) for b in (-1, 1)] + [(c + a, 100, 40, "câbles") for a in (-230, 230)])
 batten(0, 24, 47.5)                          # court : la rotule du verin passe juste au-dessus
-batten(1, 120, 120, off=t + MON_D + T)
+batten(1, 90, 110, off=t + MON_D + T)        # plus long que la traverse : elle se regle de 2 cm vers le haut ou le bas
 batten(2, 25, 40)
 batten(4, 45, 25)
 batten(5, 22, 28)
@@ -323,10 +330,15 @@ for k, z in (("avant", -2 * T - PLATE_TRAVEL - T), ("arriere", PZ0)):
 # ==================================================================== equipement
 p, L, sd, sn = axes(K1, K2)
 at = lambda a, b: p + sd * a + sn * b
-o = at(6.5, t + 3)
-add("ecran", "module", rect(713, 427), 50, frame(mod(-356.5, o[1], o[0]), X, v3(sd), v3(sn)), "Écran 32 pouces", "32-inch monitor", col="ecran", kg=5.0, equip=True)
-o = at(100, t + 53.1)
-add("ecran-bosse", "module", rect(400, 240), t + MON_D - (t + 53.1) - 0.2, frame(mod(-200, o[1], o[0]), X, v3(sd), v3(sn)), "Écran 32 pouces", "32-inch monitor", ref="ecran", col="anthracite", kg=1.3, equip=True)
+SCRN = dict(col="ecran", equip=True, ref="ecran")
+on_mon = lambda x, a, b: mod(x, *at(MON_A + a, t + 3 + b)[::-1])            # point de l'ecran : x, hauteur depuis son bas, profondeur depuis sa face
+mon_frame = lambda x, a, b: frame(on_mon(x, a, b), X, v3(sd), v3(sn))
+add("ecran", "module", rect(MON["w"], MON["h"]), 14, mon_frame(-MON["w"] / 2, 0, 0), "Écran Samsung S32FG506EU", "Samsung S32FG506EU monitor", kg=0.7 * MON["kg"], **SCRN)
+bw, b0, b1, bd = MON["bosse"]
+add("ecran-bosse", "module", [(-bw / 2, b0), (bw / 2, b0), (bw / 2, b0 + 98), (145, b1), (-145, b1), (-bw / 2, b0 + 98)], bd - 14.1, mon_frame(0, 0, 14.1), "Écran Samsung S32FG506EU", "Samsung S32FG506EU monitor", kg=0.2 * MON["kg"], **{**SCRN, "col": "anthracite"},
+    windows=[[(-150, b0 - 1), (150, b0 - 1), (135, MON["prises"]), (-135, MON["prises"])]])
+add("ecran-disque", "module", circ(MON["disque"], 72), MON["d"] - bd - 0.1, mon_frame(0, MON["vesa"], bd + 0.1), "Écran Samsung S32FG506EU", "Samsung S32FG506EU monitor", kg=0.1 * MON["kg"], **{**SCRN, "col": "anthracite"})
+add("ecran-bouton", "module", circ(18), 5, mon_frame(MON["bouton"][0], MON["bouton"][1], bd + 0.1), "Écran Samsung S32FG506EU", "Samsung S32FG506EU monitor", kg=0.0, **{**SCRN, "col": "acier"})
 q, L, d, n = axes(SKIN[2], SKIN[3])
 for i, x in enumerate((-255, 255)):
     o = q + d * 153.5 + n * (t + 0.1)

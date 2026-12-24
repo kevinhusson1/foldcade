@@ -77,6 +77,7 @@ folder and a logbook entry.
 
 | Iteration | Date | Level | Content | Logbook |
 |---|---|---|---|---|
+| [0016](viewer/iter-0016/index.html) | 2026-12-24 | Drawings, 1:1 | 32-inch [wooden prototype](wood-prototype.md), drawn around the Samsung S32FG506EU | [0016](journal/0016-samsung-monitor.md) |
 | [0015](viewer/iter-0015/index.html) | 2026-12-24 | Drawings, 1:1 | 32-inch [wooden prototype](wood-prototype.md): cables and strut hidden inside the sides | [0015](journal/0015-hidden-mechanism.md) |
 | [0014](viewer/iter-0014/index.html) | 2026-12-24 | Drawings, 1:1 | 32-inch wooden prototype, exposed struts and cables (set aside) | [0014](journal/0014-32-inch-wood-prototype.md) |
 | [0013](viewer/iter-0013/index.html) | 2026-12-23 | LOD1, 1:5 | [Printable model](scale-model.md) of the 32-inch arcade: deep marquee, shelves | [0013](journal/0013-32-inch-scale-model.md) |

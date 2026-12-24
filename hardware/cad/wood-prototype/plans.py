@@ -234,12 +234,12 @@ def pages(lang):
             hx = [min(a for a, _ in c["windows"][1]), max(a for a, _ in c["windows"][1])]
             hy = [min(b for _, b in c["windows"][1]), max(b for _, b in c["windows"][1])]
             lines(g, tx, 40, L([f"Trou d'axe : Ø {num(ax[2])}, dans la joue seulement.", f"Trou de broche : Ø {num(py[2])}, à percer borne en place,", "à travers la peau, les lattes, la joue et le flanc.", "",
-                                "Demi-anneau autour de l'axe : passage de la rotule.", f"Rayons {num(P.RB - 12.5)} et {num(P.RB + 12.5)} mm. Tracez-le avec le gabarit", "à l'échelle 1, page 15, et coupez à la scie sauteuse.", "",
+                                "Demi-anneau autour de l'axe : passage de la rotule.", f"Rayons {num(P.RB - 12.5)} et {num(P.RB + 12.5)} mm. Tracez-le avec le gabarit", "à l'échelle 1, page 16, et coupez à la scie sauteuse.", "",
                                 f"Trappe du vérin : ouverture de {num(hx[1] - hx[0])} × {num(hy[1] - hy[0])},", f"de {num(hx[0])} à {num(hx[1])} mm du chant avant,", f"de {num(h - hy[1])} à {num(h - hy[0])} mm du haut. Gardez la chute :", "c'est la trappe. Elle se visse sur les lattes derrière elle.",
                                 f"Trou de rotule Ø 10, à {num(P.side(*P.STRUT_A)[0])} mm de l'avant et {num(h - P.side(*P.STRUT_A)[1])} mm du haut,", "avec un écrou à griffes M8 côté visible.", "",
                                 f"En haut, une encoche de {num(P.MOUTH[1] - P.MOUTH[0])} × 12 mm reçoit le volet imprimé :", "la rotule le soulève en passant, il retombe tout seul.", "Un joint brosse de 5 mm ferme le jeu, en haut des deux joues."],
                                [f"Axle hole: Ø {num(ax[2])}, in the lining only.", f"Pin hole: Ø {num(py[2])}, drilled with the arcade in place,", "through skin, strips, lining and flank.", "",
-                                "Half ring around the axle: passage for the ball stud.", f"Radii {num(P.RB - 12.5)} and {num(P.RB + 12.5)} mm. Mark it with the full-size", "template, page 15, and cut it with a jigsaw.", "",
+                                "Half ring around the axle: passage for the ball stud.", f"Radii {num(P.RB - 12.5)} and {num(P.RB + 12.5)} mm. Mark it with the full-size", "template, page 16, and cut it with a jigsaw.", "",
                                 f"Strut hatch: {num(hx[1] - hx[0])} × {num(hy[1] - hy[0])} opening,", f"{num(hx[0])} to {num(hx[1])} mm from the front edge,", f"{num(h - hy[1])} to {num(h - hy[0])} mm from the top. Keep the offcut:", "it is the hatch. It screws onto the strips behind it.",
                                 f"Ø 10 ball stud hole, {num(P.side(*P.STRUT_A)[0])} mm from the front and {num(h - P.side(*P.STRUT_A)[1])} mm down,", "with an M8 tee nut on the visible face.", "",
                                 f"At the top, a {num(P.MOUTH[1] - P.MOUTH[0])} × 12 mm notch holds the printed flap:", "the ball stud lifts it on its way, it drops back by itself.", "A 5 mm brush seal closes the gap, at the top of both linings."]), 5.7, 3.4)
@@ -252,12 +252,12 @@ def pages(lang):
                                 f"Sortie des câbles : {num(ox[1] - ox[0])} × {num(oy[1] - oy[0])},", f"de {num(ox[0])} à {num(ox[1])} mm du chant avant,", f"de {num(h - oy[1])} à {num(h - oy[0])} mm du haut, au ras de l'étagère.", "",
                                 f"Collier des câbles : à {num(cl[0])} mm de l'avant et {num(h - cl[1])} mm du haut,", f"penché de {num(90 - P.CLAMP_DEG)}° vers l'arrière et le bas.", "",
                                 "Rien ne doit dépasser dans le creux entre l'axe et le collier :", "les câbles s'y balancent d'avant en arrière. Poncez les colles.", "",
-                                "En bleu : le fond et les étagères. Vissez-les depuis le creux,", "à travers les lattes, avant de poser la peau."],
+                                "En bleu : le fond et les étagères. Vissez-les depuis le creux,", "à travers les lattes, avant de poser la peau. Percez un trou", "de 40 mm à l'arrière gauche de chaque étagère, pour les câbles."],
                                [f"Axle hole: Ø {num(ax[2])}, in the lining only (hole saw or", "jigsaw). The hollow hub turns in it.", f"Pin hole: Ø {num(py[2])}, as on the right side.", "",
                                 f"Cable outlet: {num(ox[1] - ox[0])} × {num(oy[1] - oy[0])},", f"{num(ox[0])} to {num(ox[1])} mm from the front edge,", f"{num(h - oy[1])} to {num(h - oy[0])} mm from the top, level with the shelf.", "",
                                 f"Cable clip: {num(cl[0])} mm from the front and {num(h - cl[1])} mm down,", f"tilted {num(90 - P.CLAMP_DEG)}° towards the back and the bottom.", "",
                                 "Nothing may stick out in the hollow between axle and clip:", "the cables swing there from front to back. Sand off the glue.", "",
-                                "In blue: the floor and the shelves. Screw them from the", "hollow, through the strips, before fitting the skin."]), 5.7, 3.4)
+                                "In blue: the floor and the shelves. Screw them from the", "hollow, through the strips, before fitting the skin. Drill a", "40 mm hole at the rear left of each shelf, for the cables."]), 5.7, 3.4)
         # coupe du sandwich
         g.view(tx + 6, 178, 0.9)
         for x0, th, cl_ in ((0, 10, "o"), (10, 10, "g"), (20, 10, "g"), (30, 10, "o")):
@@ -342,9 +342,9 @@ def pages(lang):
         g.text(X, 32, (nm("flanc-D") if right else nm("flanc-G")), 4, "middle", True)
         X, Yy = g.p(q(-170, 0)[0], P.VB)
         g.text(X, Yy + 5, L("arrière", "back"), 2.9, "end" if right else "start", color="#59646b")
-    lines(g, 14, 146, L([f"Trou d'axe Ø {num(P.HUB_BORE)}, canal de {num(2 * P.CW2)} mm de large, à {num(-P.CU)} mm derrière l'axe.", f"Il monte à {num(P.CTOP)} mm au-dessus de l'axe et tourne avec un rayon de {num(P.CR)} mm.", "Tracez-le avec le gabarit de la page 16, coupez à la scie sauteuse,", "arrondissez les bords : cinq câbles y passent.", "",
+    lines(g, 14, 146, L([f"Trou d'axe Ø {num(P.HUB_BORE)}, canal de {num(2 * P.CW2)} mm de large, à {num(-P.CU)} mm derrière l'axe.", f"Il monte à {num(P.CTOP)} mm au-dessus de l'axe et tourne avec un rayon de {num(P.CR)} mm.", "Tracez-le avec le gabarit de la page 17, coupez à la scie sauteuse,", "arrondissez les bords : six câbles y passent, à plat.", "",
                          f"Moyeu creux : Ø {num(P.HUB_D - 0.5)}, passage Ø {num(P.HUB_BORE)}, cinq vis 4 × 16.", "Ses deux méplats sont en haut et en bas : sinon il dépasse du meuble.", "Le couvercle imprimé (3 mm) se colle dans le haut du canal, à fleur."],
-                        [f"Ø {num(P.HUB_BORE)} axle hole, {num(2 * P.CW2)} mm wide channel, {num(-P.CU)} mm behind the axle.", f"It rises {num(P.CTOP)} mm above the axle and turns with a {num(P.CR)} mm radius.", "Mark it with the template on page 16, cut it with a jigsaw,", "round the edges: five cables run through it.", "",
+                        [f"Ø {num(P.HUB_BORE)} axle hole, {num(2 * P.CW2)} mm wide channel, {num(-P.CU)} mm behind the axle.", f"It rises {num(P.CTOP)} mm above the axle and turns with a {num(P.CR)} mm radius.", "Mark it with the template on page 17, cut it with a jigsaw,", "round the edges: six cables run through it, side by side.", "",
                          f"Hollow hub: Ø {num(P.HUB_D - 0.5)}, Ø {num(P.HUB_BORE)} passage, five 4 × 16 screws.", "Its two flats go at the top and bottom, or it sticks out of the cabinet.", "The printed cover (3 mm) is glued into the top of the channel, flush."]), 5.8, 3.3)
     lines(g, 156, 146, L(["Trou d'axe Ø 10, fraisé côté intérieur : la vis M10 doit affleurer,", "car une coulisse passe devant.", f"Moyeu plein : Ø {num(P.HUB_R - 0.5)}, quatre vis 4 × 16 et la vis M10.", "",
                           f"Rotule du vérin : Ø 8, {num(-P.STRUT_B[0])} mm derrière l'axe, {num(P.STRUT_B[1])} mm plus haut.", "Une entretoise imprimée de 15 mm la porte jusque dans le creux.", "Écrou et rondelle de 20 mm au plus, à l'intérieur.", "Les deux moyeux doivent tourner librement, sans jeu : ajustez au papier de verre."],
@@ -367,7 +367,7 @@ def pages(lang):
         return c, a, b
 
     # 6. cadre de l'ecran et bande des boutons
-    g = Page(L("Cadre de l'écran et bande des boutons", "Screen frame and button strip"), L("Contreplaqué de 10. Fenêtre dessinée pour une image de 698 × 392 : mesurez votre écran avant de découper.", "10 mm plywood. Opening drawn for a 698 × 392 picture: measure your monitor before cutting."))
+    g = Page(L("Cadre de l'écran et bande des boutons", "Screen frame and button strip"), L("Contreplaqué de 10. Fenêtre dessinée pour le Samsung S32FG506EU : l'image plus 2 mm tout autour. Mesurez l'écran avant de découper.", "10 mm plywood. Opening drawn for the Samsung S32FG506EU: the picture plus 2 mm all around. Measure the monitor before cutting."))
     c, a, b = board(g, "cadre-ecran", 26, 126, 0.2)
     wd = c["windows"][0]
     g.dim((wd[0][0], 60), (wd[1][0], 60), 0.01)
@@ -385,9 +385,9 @@ def pages(lang):
     g.dim((a, 0), (a, ho[0][1]), -5)
     x, y = g.p(a / 2, b)
     g.text(190, 171, nm("bande-boutons"), 3.8, bold=True)
-    lines(g, 190, 50, L(["Le cadre se pose par l'avant et cache le bord de l'écran.", "Quatre petites équerres de 20 × 20, vissées sur les flancs", "derrière lui, le tiennent par des vis courtes.", "",
+    lines(g, 190, 50, L(["Le cadre se pose par l'avant et cache le bord de l'écran.", "Ses montants ne font que 11 mm : manipulez-le avec soin.", "Quatre petites équerres de 20 × 20, vissées sur les flancs", "derrière lui, le tiennent par des vis courtes.", "",
                          "Une fois l'écran en place, vérifiez que l'image entière", "se voit depuis la place d'un enfant et d'un adulte.", "", "Diamètres de la bande : adaptez-les aux boutons achetés.", "Montez le reset en retrait, ou choisissez un bouton", "affleurant : on ne doit pas l'enfoncer par erreur."],
-                        ["The frame goes on from the front and hides the monitor edge.", "Four small 20 × 20 angle brackets, screwed to the flanks", "behind it, hold it with short screws.", "",
+                        ["The frame goes on from the front and hides the monitor edge.", "Its uprights are only 11 mm wide: handle it with care.", "Four small 20 × 20 angle brackets, screwed to the flanks", "behind it, hold it with short screws.", "",
                          "Once the monitor is in place, check that the whole picture", "is visible from a child's and an adult's position.", "", "Strip diameters: adapt them to the buttons you buy.", "Set the reset button back, or choose a flush one:", "nobody should press it by mistake."]), 5.8, 3.5)
     out.append(g)
 
@@ -408,14 +408,14 @@ def pages(lang):
     g.text(x, y + 1, nm("bandeau"), 3.6, "middle", True)
     c, a, b = board(g, "traverse-ecran", 26, 180, 0.18)
     q = c["holes"]
-    g.dim((q[0][0], q[0][1]), (q[2][0], q[2][1]), -5)
+    g.dim((q[1][0], q[1][1]), (q[3][0], q[3][1]), 5)
     g.dim((q[2][0], q[2][1]), (q[3][0], q[3][1]), -5)
     g.dim((0, 0), (a / 2, 0), -5)
-    g.dim((a, 0), (a, b / 2), -5)
+    g.dim((a, 0), (a, (q[0][1] + q[1][1]) / 2), -5)
     x, y = g.p(a / 2, b)
     g.text(190, 150, nm("traverse-ecran"), 3.8, bold=True)
-    lines(g, 190, 156, L(["Quatre trous Ø 5 au pas VESA de 100 × 100, au centre exact.", "Trois passages de câbles Ø 40.", f"Elle se visse devant ses tasseaux, à {num(P.MON_D)} mm derrière le cadre :", "c'est l'épaisseur prévue pour l'écran. Mesurez le vôtre,", "du bord de la face avant aux trous VESA."],
-                         ["Four Ø 5 holes at the 100 × 100 VESA spacing, exactly centred.", "Three Ø 40 cable holes.", f"It screws in front of its battens, {num(P.MON_D)} mm behind the frame:", "that is the depth allowed for the monitor. Measure yours,", "from the front edge to the VESA holes."]), 5.6, 3.4)
+    lines(g, 190, 156, L(["Quatre trous Ø 5 au pas VESA de 100 × 100, plus près du bas :", "la fixation de cet écran est sous son milieu.", f"Elle se visse à {num(P.MON_D)} mm derrière le cadre. Ses tasseaux sont plus", "longs qu'elle : elle se règle de 2 cm vers le haut ou le bas.", "Percez ces trous en dernier, l'écran posé à plat : page 10."],
+                         ["Four Ø 5 holes at the 100 × 100 VESA spacing, nearer the bottom:", "this monitor's mount sits below its middle.", f"It screws in {num(P.MON_D)} mm behind the frame. Its battens are longer", "than it is: it can be set 2 cm higher or lower.", "Drill these holes last, with the monitor lying flat: page 10."]), 5.6, 3.4)
     g.text(190, 40, L("Panneaux sans découpe, en 10 mm", "Plain 10 mm panels"), 3.8, bold=True)
     for j, r in enumerate(("dessus-casquette", "pan-coupe", "dos-module", "tablette")):
         a, b = np.array(PT[r]["poly"]).max(0)
@@ -425,7 +425,47 @@ def pages(lang):
                         ["Every cross panel of the arcade is " + num(P.CW) + " mm wide:", "a single saw fence setting.", "", "Light-up marquee: glue a diffusing sheet behind", "the opening, and fix the LEDs at the back."]), 5.6, 3.5)
     out.append(g)
 
-    # 8. dessus du pupitre
+    # 10. ecran, vu de dos
+    M = P.MON
+    g = Page(L("L'écran Samsung S32FG506EU, vu de dos", "The Samsung S32FG506EU monitor, from behind"), L("Écran couché sur une couverture, pied retiré. Les cotes en gras sont à contrôler à la réception, avant de couper la traverse et le cadre.", "Monitor lying on a blanket, stand removed. Check the bold dimensions on delivery, before cutting the crossbar and the frame."))
+    g.view(40, 162, 0.235)
+    W0 = M["w"] / 2
+    m = lambda x, a: (W0 - x, a)                              # de dos : la gauche de l'ecran passe a droite
+    g.rect(0, 0, M["w"], M["h"], "k")
+    bw, b0, b1, _ = M["bosse"]
+    g.poly([m(x, a) for x, a in ((-bw / 2, b0), (bw / 2, b0), (bw / 2, b0 + 98), (145, b1), (-145, b1), (-bw / 2, b0 + 98))], "k")
+    a0 = P.BAR[0] - P.MON_A
+    g.rect(-4.7, a0, M["w"] + 4.7, a0 + P.BAR[1], "g")
+    X, Yy = g.p(W0, M["vesa"])
+    g.e.append(f'<circle class="b" cx="{X:.2f}" cy="{Yy:.2f}" r="{M["disque"] / 2 * g.k:.2f}"/>')
+    for x in (-50, 50):
+        for a in (-50, 50):
+            g.hole(*m(x, M["vesa"] + a), 5)
+    for x in (-230, 230):
+        g.hole(*m(x, a0 + 100), 40)
+    for (x, a), d in ((M["bouton"], 16), (M["casque"], 9)):
+        g.hole(*m(x, a), d)
+    g.rect(W0 - 65, M["prises"] - 4, W0 + 65, M["prises"] + 4, "h")
+    g.dim((0, M["h"]), (M["w"], M["h"]), 6)
+    g.dim((0, 0), (0, M["h"]), 9)
+    g.dim((M["w"], 0), (M["w"], M["vesa"]), -14)
+    g.dim((M["w"], 0), (M["w"], a0), -6)
+    for (px, pa), lab, tx, ty in ((m(*M["casque"]), L("prise casque : le son, vers l'ampli", "headphone jack: sound, to the amplifier"), 122, 171), (m(*M["bouton"]), L("bouton de marche et de réglage", "power and settings button"), 122, 177), ((W0 + 40, M["prises"]), L("prises HDMI et DisplayPort, vers le bas", "HDMI and DisplayPort sockets, facing down"), 40, 171)):
+        X, Yy = g.p(px, pa)
+        g.e.append(f'<path class="d" d="M{X:.2f} {Yy:.2f}L{tx + 2:.2f} {ty - 3.5:.2f}"/>')
+        g.text(tx, ty, lab, 3.1)
+    x = 226
+    g.text(x, 40, L("À contrôler", "To check"), 3.8, bold=True)
+    for j, (lab, v) in enumerate(((L("Largeur", "Width"), M["w"]), (L("Hauteur", "Height"), M["h"]), (L("Épaisseur", "Depth"), M["d"]), (L("Image, largeur", "Picture width"), M["image"][0]), (L("Image, hauteur", "Picture height"), M["image"][1]), (L("Bord du bas", "Bottom edge"), M["bas"]), (L("Bas → fixation", "Bottom → mount"), M["vesa"]))):
+        g.text(x, 47 + j * 5.8, lab, 3.4)
+        g.text(x + 59, 47 + j * 5.8, num(v), 3.4, "end", bold=True)
+    lines(g, x, 96, L(["Les trois premières viennent", "de la fiche du revendeur,", "les autres d'une photo :", "± 5 mm. Votre mesure", "fait foi.", "", "En orange, la traverse :", "elle laisse libres le bouton,", "la prise casque et les prises."],
+                      ["The first three come from", "the retailer's sheet, the", "others from a photo:", "± 5 mm. Your measurement", "wins.", "", "Orange: the crossbar. It", "leaves the button, the jack", "and the sockets free."]), 5.6, 3.4)
+    lines(g, 12, 185, L(["Vis M4 : 18 mm de traverse, 1 mm de rondelle, plus la profondeur du filetage de l'écran. Mesurez-la avec un cure-dent ; ne forcez jamais.", "Réglez l'écran avant de fermer le dos : entrée automatique, mise en veille quand le PC s'éteint."],
+                       ["M4 screws: 18 mm of crossbar, 1 mm of washer, plus the thread depth of the monitor. Measure it with a toothpick; never force.", "Set the monitor up before closing the back: automatic input, standby when the PC turns off."]), 5.6, 3.3)
+    out.append(g)
+
+    # 11. dessus du pupitre
     c = PT["dessus-commandes"]
     a, b = c["poly"][2]
     g = Page(nm("dessus-commandes"), L("Contreplaqué de 10, vu de dessus, joueurs en bas. Pour un premier essai du mouvement, ne percez que le trou de targette.", "10 mm plywood, seen from above, players at the bottom. For a first test of the motion, drill only the barrel-bolt hole."))
@@ -541,20 +581,20 @@ def pages(lang):
             g.text(x, y + 10.6, L("rayon", "radius") + f" {LOOP['radius'][LOOP['angles'].index(th)]} mm", 3, "middle", color="#59646b")
     g.text(14 + 82, 36, L("Côté gauche : les câbles", "Left side: the cables"), 3.8, "middle", True)
     g.text(14 + 3 * 55 + 52, 36, L("Côté droit : le vérin", "Right side: the strut"), 3.8, "middle", True)
-    g.text(12, 132, L("Cinq câbles de 5 mm au plus, 2 m chacun", "Five cables, 5 mm at most, 2 m each"), 3.8, bold=True)
-    tab = L([("Image", "HDMI ou DisplayPort souple"), ("Commandes, son", "USB, vers le hub de la borne"), ("LED et ampli", "12 V, 2 fils"), ("Écran", "son alimentation basse tension, prise déportée"), ("Marche et reset", "4 fils fins, vers le PC")],
-            [("Picture", "flexible HDMI or DisplayPort"), ("Controls, sound", "USB, to the arcade hub"), ("LEDs and amplifier", "12 V, 2 wires"), ("Monitor", "its low-voltage supply, extended plug"), ("Power and reset", "4 thin wires, to the PC")])
+    g.text(12, 132, L("Six câbles de 5 mm au plus, 2 m chacun", "Six cables, 5 mm at most, 2 m each"), 3.8, bold=True)
+    tab = L([("Image du PC", "DisplayPort souple"), ("Image, console", "HDMI souple"), ("Commandes", "USB, vers le hub de la borne"), ("LED et ampli", "12 V, 2 fils"), ("Écran", "le fil basse tension de son bloc secteur"), ("Marche et reset", "4 fils fins, vers le PC")],
+            [("PC picture", "flexible DisplayPort"), ("Console picture", "flexible HDMI"), ("Controls", "USB, to the arcade hub"), ("LEDs and amplifier", "12 V, 2 wires"), ("Monitor", "the low-voltage lead of its power brick"), ("Power and reset", "4 thin wires, to the PC")])
     for j, (a, b) in enumerate(tab):
-        g.text(12, 139 + j * 5.4, a, 3.3, bold=True)
-        g.text(44, 139 + j * 5.4, b, 3.3)
+        g.text(12, 139 + j * 5.2, a, 3.3, bold=True)
+        g.text(44, 139 + j * 5.2, b, 3.3)
     lo = min(c_["r"] for c_ in LOOP["cases"])
-    lines(g, 12, 169, L([f"Entre la sortie du moyeu et le collier : {num(cables.LENGTH)} mm, à 2 cm près.", "Faites un repère au ruban sur la gaine à ces deux endroits.", f"Rayon le plus serré : {min(LOOP['radius'])} mm ; {lo:.0f} mm avec 2 cm d'erreur.", "Un câble se change sans rien démonter : attachez le neuf à l'ancien,", "tirez par la sortie de l'étagère."],
-                        [f"Between the hub exit and the clip: {num(cables.LENGTH)} mm, within 2 cm.", "Mark both places with tape on the sleeve.", f"Tightest radius: {min(LOOP['radius'])} mm; {lo:.0f} mm with a 2 cm error.", "A cable can be replaced without taking anything apart: tie the new", "one to the old one and pull from the shelf outlet."]), 5.4, 3.3)
+    lines(g, 12, 172, L([f"Entre la sortie du moyeu et le collier : {num(cables.LENGTH)} mm, à 2 cm près.", "Repérez ces deux endroits au ruban. Le son reste dans la borne.", f"Rayon le plus serré : {min(LOOP['radius'])} mm ; {lo:.0f} mm avec 2 cm d'erreur.", "Un câble se change sans rien démonter : attachez le neuf à l'ancien,", "tirez par la sortie de l'étagère."],
+                        [f"Between the hub exit and the clip: {num(cables.LENGTH)} mm, within 2 cm.", "Mark both places with tape. The sound stays in the arcade.", f"Tightest radius: {min(LOOP['radius'])} mm; {lo:.0f} mm with a 2 cm error.", "A cable can be replaced without taking anything apart: tie the new", "one to the old one and pull from the shelf outlet."]), 5.4, 3.3)
     g.text(152, 132, L("Un seul vérin à gaz", "A single gas strut"), 3.8, bold=True)
     lines(g, 152, 139, L([f"{num(P.STRUT_F)} N, course 120 mm, tube Ø 18 au plus, tige Ø 8.", f"{num(P.STRUT_OUT)} mm entre rotules sorti, {num(P.STRUT_IN)} mm rentré ; rotules à vis M8.", f"Sur la borne : {num(-P.STRUT_B[0])} mm derrière l'axe, {num(P.STRUT_B[1])} mm plus haut.", f"Sur la trappe : {num(P.STRUT_A[0])} mm devant l'axe, {num(-P.STRUT_A[1])} mm plus bas.", "Tige du côté de la borne, tube du côté de la trappe.", "",
-                           "Bloquez toujours la borne avec les deux broches avant de le poser", "ou de le retirer : il pousse avec 80 kg.", "Pour le changer : borne debout, dévissez la trappe, déclipsez la", "rotule du haut par le volet.", "Pesez la partie qui bascule avant de l'acheter."],
+                           "Bloquez toujours la borne avec les deux broches avant de le poser", "ou de le retirer : il pousse avec 70 kg.", "Pour le changer : borne debout, dévissez la trappe, déclipsez la", "rotule du haut par le volet.", "Pesez la partie qui bascule avant de l'acheter."],
                           [f"{num(P.STRUT_F)} N, 120 mm stroke, Ø 18 tube at most, Ø 8 rod.", f"{num(P.STRUT_OUT)} mm between balls extended, {num(P.STRUT_IN)} mm compressed; M8 ball studs.", f"On the arcade: {num(-P.STRUT_B[0])} mm behind the axle, {num(P.STRUT_B[1])} mm higher.", f"On the hatch: {num(P.STRUT_A[0])} mm in front of the axle, {num(-P.STRUT_A[1])} mm lower.", "Rod towards the arcade, tube towards the hatch.", "",
-                           "Always lock the arcade with both pins before fitting or removing it:", "it pushes with 80 kgf.", "To replace it: arcade upright, unscrew the hatch, unclip the upper", "ball through the flap.", "Weigh the flipping part before buying it."]), 5.4, 3.3)
+                           "Always lock the arcade with both pins before fitting or removing it:", "it pushes with 70 kgf.", "To replace it: arcade upright, unscrew the hatch, unclip the upper", "ball through the flap.", "Weigh the flipping part before buying it."]), 5.4, 3.3)
     out.append(g)
 
     # 11. socle et plaque
@@ -612,7 +652,7 @@ def pages(lang):
         g.text(152, 60 + j * 6, s, 3.6)
     out.append(g)
 
-    # 15 et 16. gabarits a l'echelle 1
+    # 16 et 17. gabarits a l'echelle 1
     def template(title, note, x0, y0, dx, texts, draw):
         g = Page(title, note)
         g.view(x0, y0, 1.0)

@@ -23,9 +23,9 @@ How to build the 32-inch arcade for real, with wood, a 3D printer and off-the-sh
 
 ## Holding the 32-inch screen
 
-![The screen from behind, on its crossbar](viewer/iter-0013/renders/fixation-ecran.jpg)
+![The screen from behind, on its crossbar](viewer/iter-0016/renders/ecran.jpg)
 
-A 32-inch monitor weighs about 6 kg without its stand and has four threaded holes at the back,
+The chosen monitor, a Samsung S32FG506EU, weighs 3.6 kg without its stand and has four threaded holes at the back,
 100 mm apart: the **VESA** mount. It screws onto a board.
 
 1. **The crossbar**: a 724 × 200 × 18 mm plywood board between the two flanks. It also stiffens the
@@ -38,7 +38,7 @@ A 32-inch monitor weighs about 6 kg without its stand and has four threaded hole
 
 To change the monitor: open the back, remove four screws, take the monitor out from the front.
 
-**Choosing the monitor**: at most 718 mm wide, 100 × 100 VESA mount, removable stand. An IPS panel
+**For another monitor**: at most 718 mm wide, 100 × 100 VESA mount, removable stand. An IPS panel
 keeps its colours seen from above or below, so for an adult and for a child. **Buy it before cutting
 the wood**: its thickness sets the position of the battens.
 
@@ -79,11 +79,11 @@ sandwich: a lining, strips, a skin. The mechanism lives in the 20 mm hollow.
 
 | | No help | With the strut |
 |---|---|---|
-| Highest force at the marquee | 110 N, about 11 kgf | **58 N, about 5.9 kgf** |
-| Arcade upright | Stays up by itself | Stays up by itself, but a 1.5 kgf pull brings it down: the pins lock it |
+| Highest force at the marquee | 97 N, about 10 kgf | **52 N, about 5.3 kgf** |
+| Arcade upright | Stays up by itself | Stays up by itself, but a 1 kgf pull brings it down: the pins lock it |
 | Arcade stowed | Stays down | Stays down |
 
-- **Strut**: 800 N, 120 mm stroke, about 326 mm between ball centres, tube 18 mm at most.
+- **Strut**: 700 N, 120 mm stroke, about 326 mm between ball centres, tube 18 mm at most.
 - **On the arcade**: ball stud 38 mm behind the axle and 30 mm above it.
 - **On the cabinet**: ball stud 185 mm in front of the axle and 185 mm below it.
 - The full calculation is in `hardware/cad/wood-prototype/check.py`: weighed masses go there. The first
@@ -92,12 +92,11 @@ sandwich: a lining, strips, a skin. The mechanism lives in the 20 mm hollow.
 ### Precautions
 - Weigh the flipping part, then choose the force: a strut that is too strong would raise the arcade by
   itself.
-- Pins in before fitting or removing the strut: it pushes with 80 kgf.
-- A strut wears out. Without it, the force goes back to 11 kgf: two people must still be able to move the
+- Pins in before fitting or removing the strut: it pushes with 70 kgf.
+- A strut wears out. Without it, the force goes back to 10 kgf: two people must still be able to move the
   arcade.
 
 ## Still to decide
-- The exact monitor model, its width and its power supply.
 - The marquee: a fixed light-up logo, or an animated display.
 - Keep the hand pins, or go back to the automatic latch of the scale model: to be seen after the prototype
   tests.

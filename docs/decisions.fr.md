@@ -64,6 +64,9 @@ chaque version dans l'[évolution du projet](evolution.fr.md).
 | D48 | Un tube court à gauche, et non d'un côté à l'autre | Le tiroir du pupitre coulisse à la hauteur de l'axe | IA, validée par le porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur |
 | D49 | Un seul vérin de 800 N, caché à droite, au lieu de deux de 250 N | Un côté pour la force, un côté pour les câbles | IA, validée par le porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur |
 | D50 | Un volet et un joint brosse cachent la fente et le jeu, vus de dessus ; le demi-anneau reste derrière le flanc | On voyait encore le demi-anneau, borne dépliée | Demande du porteur, solution de l'IA | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur |
+| D51 | **Écran Samsung Odyssey G5 S32FG506EU** | Plat, 715 mm de large, 3,6 kg, alimentation externe, en vente en France | Porteur, parmi quatre modèles proposés par l'IA | [0016](journal/0016-samsung-monitor.fr.md) | En vigueur |
+| D52 | Le PC et la console restent branchés ensemble : DisplayPort et HDMI, donc six câbles dans l'axe | L'écran n'a qu'une prise de chaque ; rien à rebrancher | IA | [0016](journal/0016-samsung-monitor.fr.md) | Proposée |
+| D53 | Le son part de la prise casque de l'écran vers l'ampli | Il marche pour le PC et la console, sans câble de plus dans l'axe | IA | [0016](journal/0016-samsung-monitor.fr.md) | Proposée |
 
 ## Remises en question
 
@@ -104,9 +107,10 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0013 | PC sur une étagère, traverse d'écran en bois, vérins à gaz avec côtés simples | Validés, puis côtés simples abandonnés à l'étape 0014 |
 | 0014 | Boucle de câbles à l'air libre, avec cloison | Écartée : « c'est moche » |
 | 0015 | Axe creux de 80 mm, un vérin court dans le côté droit, côtés en sandwich | Validés : « ok, je valide » |
+| 0016 | Quatre écrans de 32 pouces : Samsung S32FG506EU, LG 32G620B, LG 32GS75Q, iiyama GB3272QSU | Samsung retenu |
 
 ## Questions ouvertes
 
 - Bandeau LED : un logo lumineux fixe, ou un affichage animé ?
 - 6 ou 8 boutons par joueur ?
-- Quel modèle exact d'écran de 32 pouces ?
+- PC et console branchés ensemble (D52), son par la prise casque (D53) ?

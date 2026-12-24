@@ -1,5 +1,6 @@
 repère,quantité,article,variante
-Q1,1,"Vérin à gaz 800 N, course 120 mm, environ 326 mm entre rotules sorti, tube Ø 18 au plus",750 N convient aussi. Force à choisir après pesée
+Q0,1,"Écran Samsung Odyssey G5 S32FG506EU (LS32FG506EUXEN), 32 pouces plat",
+Q1,1,"Vérin à gaz 700 N, course 120 mm, environ 326 mm entre rotules sorti, tube Ø 18 au plus",De 650 à 750 N. Force à choisir après pesée
 Q2,2,"Rotule à vis M8, bille Ø 13, avec écrou et rondelle Ø 20",Souvent vendue avec le vérin
 Q3,1,Écrou à griffes M8 (rotule de la trappe),
 Q4,1,Vis M10 × 30 tête fraisée et écrou (moyeu droit),
@@ -9,7 +10,7 @@ Q7,2,Boulon M12 × 80 tête hexagonale (broche de blocage),
 Q8,6,"Charnière à ailes plates de 60 mm, ouverture 270°, + vis 3 × 16","Hettich Selekta Pro 2000, version 270°"
 Q9,1,"Paire de coulisses à billes 300 mm, épaisseur 12,7 mm, sortie totale",Modèle 45 kg si disponible
 Q10,1,"Targette plate de 55 à 60 mm, tige Ø 8",
-Q11,4,"Vis M4 et rondelle pour la fixation VESA, longueur selon l'écran (souvent 30 mm)",
+Q11,4,Vis M4 et rondelle de 1 mm pour la fixation VESA : 19 mm plus la profondeur du filetage de l'écran (souvent 25 à 30 mm),
 Q12,4,Petite équerre 20 × 20 (cadre de l'écran),
 Q13,1,"Collier de câbles à visser, largeur 35 mm, hauteur 14 mm au plus",
 Q14,1,"Gaine tressée souple Ø 14, longueur 1 m",

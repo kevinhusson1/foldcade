@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Verifications du prototype en bois : trajectoires, butees, cables, verin, ce qui reste cache, efforts, stabilite, debit.
 
-Usage : python check.py            Sortie : docs/viewer/iter-0015/checks.json
+Usage : python check.py            Sortie : docs/viewer/iter-0016/checks.json
 """
 import json
 import sys
@@ -14,7 +14,7 @@ import cables
 import nesting
 import proto_model as P
 
-OUT = Path(__file__).resolve().parents[3] / "docs" / "viewer" / "iter-0015" / "checks.json"
+OUT = Path(__file__).resolve().parents[3] / "docs" / "viewer" / "iter-0016" / "checks.json"
 G = 9.81
 S = {n: P.solid(p) for n, p in P.PARTS.items()}
 GRP = {n: p["g"] for n, p in P.PARTS.items()}

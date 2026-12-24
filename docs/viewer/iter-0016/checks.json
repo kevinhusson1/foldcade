@@ -1,0 +1,234 @@
+[
+ {
+  "st": "ok",
+  "fr": "Planches : aucune ne mord sur une autre",
+  "en": "Boards: none bites into another",
+  "ref": "FC8.6",
+  "vfr": "87 pièces de bois",
+  "ven": "87 wooden parts"
+ },
+ {
+  "st": "ok",
+  "fr": "Aucune collision, de la fermeture au jeu",
+  "en": "No collision, from closed to play",
+  "ref": "FC8.6",
+  "vfr": "87 positions testées",
+  "ven": "87 positions tested"
+ },
+ {
+  "st": "ok",
+  "fr": "Jeu pendant le retournement : au moins 5 mm",
+  "en": "Clearance while flipping: at least 5 mm",
+  "ref": "FC3.3",
+  "vfr": "5.0 mm (couvercle-canal / joue-G, à 120°)",
+  "ven": "5.0 mm (couvercle-canal / joue-G, at 120°)"
+ },
+ {
+  "st": "ok",
+  "fr": "Étagères : la borne se range sans rien vider",
+  "en": "Shelves: the arcade stows with nothing to empty",
+  "ref": "FP5.4",
+  "vfr": "au plus près 9.7 mm (flanc-D, à 180°)",
+  "ven": "closest 9.7 mm (flanc-D, at 180°)"
+ },
+ {
+  "st": "ok",
+  "fr": "Câbles : rien ne les coince pendant le retournement",
+  "en": "Cables: nothing pinches them during the flip",
+  "ref": "FP2.10",
+  "vfr": "37 angles testés, de l'écran à l'étagère",
+  "ven": "37 angles tested, from the monitor to the shelf"
+ },
+ {
+  "st": "ok",
+  "fr": "Câbles : rayon de courbure",
+  "en": "Cables: bend radius",
+  "ref": "FP2.10",
+  "vfr": "61 mm au plus serré là où ils bougent, 56 mm s'ils sont coupés 2 cm trop court ; 45 mm là où ils sont fixes",
+  "ven": "61 mm at the tightest where they move, 56 mm if cut 2 cm too short; 45 mm where they are fixed"
+ },
+ {
+  "st": "ok",
+  "fr": "Rien de visible : câbles, vérin et axe restent dans les côtés",
+  "en": "Nothing shows: cables, strut and axle stay inside the sides",
+  "ref": "D45",
+  "vfr": "borne droite ou rangée, tout est au moins 5 mm sous le bord",
+  "ven": "arcade upright or stowed, everything is at least 5 mm below the edge"
+ },
+ {
+  "st": "ok",
+  "fr": "Demi-anneau et volet : cachés, borne dépliée",
+  "en": "Half ring and flap: hidden with the arcade open",
+  "ref": "D50",
+  "vfr": "le demi-anneau s'arrête 2.5 mm au-dessus du bas du flanc ; le volet, fermé aux deux repos, se lève de 18° au passage",
+  "ven": "the half ring stops 2.5 mm above the bottom of the flank; the flap, closed in both rest positions, lifts by 18° on the way"
+ },
+ {
+  "st": "ok",
+  "fr": "Butées : le module s'arrête seul aux deux bouts",
+  "en": "Stops: the module stops by itself at both ends",
+  "ref": "FP2.8",
+  "vfr": "contact à 0.1° et 0.2° près : traverse arrière, puis tampons",
+  "ven": "contact within 0.1° and 0.2°: rear rail, then pads"
+ },
+ {
+  "st": "ok",
+  "fr": "Broches enfilées : le module ne bouge plus",
+  "en": "Pins in: the module cannot move",
+  "ref": "FP2.8",
+  "vfr": "bloqué après 0.3° en borne, 0.3° rangé",
+  "ven": "held after 0.3° upright, 0.3° stowed"
+ },
+ {
+  "st": "ok",
+  "fr": "Portes fermées : le module ne peut pas sortir",
+  "en": "Doors closed: the module cannot come out",
+  "ref": "FP2.8",
+  "vfr": "bloqué après 1.0°",
+  "ven": "held after 1.0°"
+ },
+ {
+  "st": "ok",
+  "fr": "Portes : façade entière, puis à plat contre les côtés",
+  "en": "Doors: whole front, then flat against the sides",
+  "ref": "FP2.1",
+  "vfr": "haut de porte à 2 mm du dessus ; ouvertes, à 6 mm des côtés",
+  "ven": "door top 2 mm below the cabinet top; open, 6 mm from the sides"
+ },
+ {
+  "st": "info",
+  "fr": "Portes rabattues : place nécessaire",
+  "en": "Doors folded back: room needed",
+  "ref": "FP2.4",
+  "vfr": "largeur en jeu 898 mm ; 424 mm libres de chaque côté pour les faire tourner",
+  "ven": "width in play 898 mm; 424 mm free on each side to swing them"
+ },
+ {
+  "st": "ok",
+  "fr": "Montage : les côtés se posent autour du module",
+  "en": "Assembly: the sides close around the module",
+  "ref": "FC3.6",
+  "vfr": "trajet droit ; module tête en bas sur des cales de 53 mm",
+  "ven": "straight path; module upside down on 53 mm shims"
+ },
+ {
+  "st": "ok",
+  "fr": "Module droit : il tient seul contre sa butée",
+  "en": "Module upright: it rests on its stop",
+  "ref": "D17",
+  "vfr": "centre de gravité 55 mm derrière l'axe à vide, 46 mm équipé",
+  "ven": "centre of gravity 55 mm behind the axis empty, 46 mm fitted out"
+ },
+ {
+  "st": "info",
+  "fr": "Poids du module",
+  "en": "Module weight",
+  "ref": "",
+  "vfr": "19 kg à vide, 27 kg avec écran et enceintes",
+  "ven": "19 kg empty, 27 kg with monitor and speakers"
+ },
+ {
+  "st": "ok",
+  "fr": "Vérin : il reste dans sa course",
+  "en": "Strut: it stays within its stroke",
+  "ref": "FP2.6",
+  "vfr": "de 214 à 310 mm, pour un vérin de 206 à 326",
+  "ven": "from 214 to 310 mm, for a 206 to 326 mm strut"
+ },
+ {
+  "st": "ok",
+  "fr": "Effort à la casquette, avec le vérin",
+  "en": "Force at the marquee, with the strut",
+  "ref": "FP2.6",
+  "vfr": "52 N au plus (5.3 kg), au lieu de 97 N (10 kg)",
+  "ven": "52 N at most (5.3 kgf), instead of 97 N (10 kgf)"
+ },
+ {
+  "st": "ok",
+  "fr": "Avec le vérin : la borne reste où on la pose",
+  "en": "With the strut: the arcade stays where it is put",
+  "ref": "FP2.7",
+  "vfr": "debout, il faut 11 N pour l'amener vers soi ; rangée, 8 N pour la lever",
+  "ven": "upright, it takes 11 N to pull it over; stowed, 8 N to lift it"
+ },
+ {
+  "st": "info",
+  "fr": "Borne à vide, sans écran : le vérin l'équilibre presque",
+  "en": "Empty arcade, no monitor: the strut almost balances it",
+  "ref": "FC1.2",
+  "vfr": "de -8 à 19 N à la casquette : elle peut bouger seule, gardez les broches",
+  "ven": "from -8 to 19 N at the marquee: it may move by itself, keep the pins in"
+ },
+ {
+  "st": "ok",
+  "fr": "Retournement : le meuble ne bascule pas",
+  "en": "Flipping: the cabinet does not tip",
+  "ref": "FC1.2",
+  "vfr": "au pire 67 N·m de réserve sans la plaque (à 105°), 193 N·m plaque tirée",
+  "ven": "at worst 67 N·m in reserve without the plate (at 105°), 193 N·m with the plate out"
+ },
+ {
+  "st": "ok",
+  "fr": "Pupitre sorti : appui de 75 kg au bord avant",
+  "en": "Panel out: 75 kg leaning on the front edge",
+  "ref": "FP3.7",
+  "vfr": "sans la plaque, bascule vers 67 kg ; plaque tirée, l'appui tombe à l'intérieur",
+  "ven": "without the plate, tips at about 67 kg; with the plate out, the load falls inside the base"
+ },
+ {
+  "st": "ok",
+  "fr": "Borne droite : traction horizontale au fronton",
+  "en": "Upright: horizontal pull at the marquee",
+  "ref": "FC1.2",
+  "vfr": "bascule à 76 N sans la plaque, 151 N plaque tirée",
+  "ven": "tips at 76 N without the plate, 151 N with the plate out"
+ },
+ {
+  "st": "ok",
+  "fr": "Broches M12 : tiennent 75 kg au bord du pupitre",
+  "en": "M12 pins: hold 75 kg on the panel edge",
+  "ref": "FP3.6",
+  "vfr": "76 MPa pour 640 admis (classe 8.8) ; pression sur le bois 3.5 MPa",
+  "ven": "76 MPa against 640 allowed (class 8.8); pressure on wood 3.5 MPa"
+ },
+ {
+  "st": "ok",
+  "fr": "Moyeux imprimés : même charge, vérin compris",
+  "en": "Printed hubs: same load, strut included",
+  "ref": "FP3.6",
+  "vfr": "3.6 MPa dans le PETG, qui tient au moins 25 entre couches ; 5.4 MPa sur la joue",
+  "ven": "3.6 MPa in the PETG, which holds at least 25 between layers; 5.4 MPa on the lining"
+ },
+ {
+  "st": "info",
+  "fr": "Coulisses du commerce : limite d'appui",
+  "en": "Off-the-shelf slides: load limit",
+  "ref": "FP3.6",
+  "vfr": "35 à 45 kg par paire selon le modèle : ne pas s'appuyer de tout son poids",
+  "ven": "35 to 45 kg per pair depending on the model: do not lean with your full weight"
+ },
+ {
+  "st": "ok",
+  "fr": "Panneaux 2500 × 1220 nécessaires",
+  "en": "2500 × 1220 sheets needed",
+  "ref": "FC3.4",
+  "vfr": "2 en 18 mm, 2 en 10 mm",
+  "ven": "2 of 18 mm, 2 of 10 mm"
+ },
+ {
+  "st": "info",
+  "fr": "Prototype complet, à vide",
+  "en": "Complete prototype, empty",
+  "ref": "",
+  "vfr": "≈ 50 kg",
+  "ven": "≈ 50 kg"
+ },
+ {
+  "st": "ok",
+  "fr": "Encombrement fermé / hauteur ouverte",
+  "en": "Closed size / open height",
+  "ref": "FP2.2",
+  "vfr": "950 × 850 × 500 mm / 1697 mm",
+  "ven": "950 × 850 × 500 mm / 1697 mm"
+ }
+]

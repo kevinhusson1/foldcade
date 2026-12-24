@@ -12,7 +12,7 @@
 ![logiciel](https://img.shields.io/badge/logiciel-MIT-green)
 ![docs](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)
 
-![Le meuble s'ouvre, se retourne et devient une borne d'arcade](docs/viewer/iter-0015/renders/sequence.gif)
+![Le meuble s'ouvre, se retourne et devient une borne d'arcade](docs/viewer/iter-0016/renders/sequence.gif)
 
 **[Voir toute l'évolution du projet, version par version →](docs/evolution.fr.md)**
 
