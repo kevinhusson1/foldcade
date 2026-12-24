@@ -1,6 +1,6 @@
 """Images et GIF de la documentation, tires des visionneuses (Edge ou Chrome sans fenetre).
 
-  python renders.py [0017|0016|0015|0014|0013|0010|0009]   0017 a 0015 : prototype 32 pouces, 0014 : sa version ecartee, 0013 : maquette 32 pouces, 0010 et 0009 : versions 27 pouces (environ 1 min 30 chacune)
+  python renders.py [0018|0017|0016|0015|0014|0013|0010|0009]   0018 a 0015 : prototype 32 pouces, 0014 : sa version ecartee, 0013 : maquette 32 pouces, 0010 et 0009 : versions 27 pouces (environ 1 min 30 chacune)
   python renders.py 0013 borne sequence.gif   quelques images seulement
 """
 import base64
@@ -22,6 +22,9 @@ PAGE = (ROOT / f"docs/viewer/iter-{ITER}/index.html").as_uri()
 BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe", "google-chrome", "chromium", "microsoft-edge"]
 STILLS = {
+    "0018": {"meuble": "q=0&cam=420,310,640,0,105,-20", "retournement": "q=2.9&cam=470,300,660,0,160,30", "borne": "q=5&cam=420,310,670,0,168,0", "bas": "q=5&cam=60,190,520,-20,125,-40", "dessus": "q=5&cam=190,275,40,78,190,-50",
+             "rotation-droite": "q=3.15&cam=190,275,40,78,190,-50", "rotation-gauche": "q=2.95&cam=-190,275,40,-78,190,-50", "verin-borne": "q=4&view=mech&labels=0&cam=330,215,30,40,168,-50", "verin-mi-course": "q=2.98&view=mech&labels=0&cam=330,215,30,40,168,-50",
+             "montage-cote-droit": "step=6.45&cam=400,300,330,60,110,-50", "montage-verin": "step=13.35&cam=520,300,420,40,120,-40"},
     "0017": {"meuble": "q=0&cam=420,310,640,0,105,-20", "retournement": "q=2.9&cam=470,300,660,0,160,30", "borne": "q=5&cam=420,310,670,0,168,0", "bas": "q=5&cam=60,190,520,-20,125,-40", "cote": "q=5&cam=330,215,190,40,178,-5",
              "dessus": "q=5&cam=170,330,90,60,185,-15", "verrou-libre": "q=4&view=lock", "verrou-bloque": "q=5&view=lock", "montage-pupitre": "step=11.42&cam=420,360,700,0,190,20"},
     "0016": {"meuble": "q=0&cam=420,310,640,0,105,-20", "retournement": "q=2.9&cam=470,300,660,0,160,30", "borne": "q=5&cam=420,310,670,0,168,0", "bas": "q=5&cam=60,190,520,-20,125,-40", "ecran": "q=4&view=screen&labels=0&cam=-130,240,-470,0,214,-60", "dessus": "q=5&cam=150,300,60,75,190,-55", "volet": "q=3.05&cam=150,300,60,75,190,-55", "dessous": "q=5&cam=-20,130,20,76,172,-52",
@@ -42,7 +45,7 @@ STILLS = {
     "0010": {"meuble": "q=0&cam=400,300,620,0,105,-20", "plaque": "q=2&cam=400,300,640,0,105,0", "retournement": "q=3&cam=440,290,650,0,160,10", "borne": "q=5&cam=400,300,640,0,165,0",
              "mecanisme": "q=4.03&view=mech&equip=0&cam=380,275,215,30,172,-45", "montage-module": "step=1.4&cam=540,320,560,240,85,-20", "montage-cote": "step=6.45&cam=520,330,620,10,95,-50",
              "montage-pupitre": "step=9.45&cam=420,360,700,0,170,20"}}[ITER]
-GIFS = {"0017": {"sequence": "cam=440,300,680,0,170,5"}, "0016": {"sequence": "cam=440,300,680,0,170,5"}, "0015": {"sequence": "cam=440,300,680,0,170,5", "cables": "view=cables&labels=0&cam=-560,225,60,0,165,-25"}, "0014": {"sequence": "cam=440,300,680,0,170,5", "cables": "view=cables&cam=-560,225,60,0,165,-25"}, "0013": {"sequence": "cam=440,290,650,0,166,5"}, "0009": {"sequence": "cam=440,290,650,0,166,5", "mecanisme": "view=mech&labels=0&cam=700,250,330,10,152,10"}, "0010": {"sequence": "cam=440,290,650,0,166,5"}}[ITER]
+GIFS = {"0018": {"sequence": "cam=440,300,680,0,170,5", "verin": "view=mech&labels=0&cam=430,235,60,20,165,-35"}, "0017": {"sequence": "cam=440,300,680,0,170,5"}, "0016": {"sequence": "cam=440,300,680,0,170,5"}, "0015": {"sequence": "cam=440,300,680,0,170,5", "cables": "view=cables&labels=0&cam=-560,225,60,0,165,-25"}, "0014": {"sequence": "cam=440,300,680,0,170,5", "cables": "view=cables&cam=-560,225,60,0,165,-25"}, "0013": {"sequence": "cam=440,290,650,0,166,5"}, "0009": {"sequence": "cam=440,290,650,0,166,5", "mecanisme": "view=mech&labels=0&cam=700,250,330,10,152,10"}, "0010": {"sequence": "cam=440,290,650,0,166,5"}}[ITER]
 FRAMES, LOTS = 72, 4
 
 

@@ -73,6 +73,7 @@ nav:
       - journal/0015-hidden-mechanism.md
       - journal/0016-samsung-monitor.md
       - journal/0017-hidden-lock.md
+      - journal/0018-no-flap.md
   - Design study: study-hybrid-concept.md
   - Legal: legal.md
   - Build guide: build-guide/index.md

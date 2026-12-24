@@ -62,15 +62,17 @@ chaque version dans l'[évolution du projet](evolution.fr.md).
 | D46 | Côtés doubles en sandwich : deux panneaux de 10 mm sur des lattes, sans rien creuser | Cacher le mécanisme avec des coupes simples | IA, validée par le porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur, remplace D42 |
 | D47 | **Les câbles passent dans l'axe, un tube creux** | Ils ne se voient plus et bougent très peu | Porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur, remplace D44 |
 | D48 | Un tube court à gauche, et non d'un côté à l'autre | Le tiroir du pupitre coulisse à la hauteur de l'axe | IA, validée par le porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur |
-| D49 | Un seul vérin de 800 N, caché à droite, au lieu de deux de 250 N | Un côté pour la force, un côté pour les câbles | IA, validée par le porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur |
-| D50 | Un volet et un joint brosse cachent la fente et le jeu, vus de dessus ; le demi-anneau reste derrière le flanc | On voyait encore le demi-anneau, borne dépliée | Demande du porteur, solution de l'IA | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur |
+| D49 | Un seul vérin de 800 N, caché à droite, au lieu de deux de 250 N | Un côté pour la force, un côté pour les câbles | IA, validée par le porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur, course de 80 mm depuis D58 |
+| D50 | Un volet et un joint brosse cachent la fente et le jeu, vus de dessus ; le demi-anneau reste derrière le flanc | On voyait encore le demi-anneau, borne dépliée | Demande du porteur, solution de l'IA | [0015](journal/0015-hidden-mechanism.fr.md) | Volet écarté par D58 ; joint brosse gardé |
 | D51 | **Écran Samsung Odyssey G5 S32FG506EU** | Plat, 715 mm de large, 3,6 kg, alimentation externe, en vente en France | Porteur, parmi quatre modèles proposés par l'IA | [0016](journal/0016-samsung-monitor.fr.md) | En vigueur |
 | D52 | Le PC et la console restent branchés ensemble : DisplayPort et HDMI, donc six câbles dans l'axe | L'écran n'a qu'une prise de chaque ; rien à rebrancher | IA, validée par le porteur | [0016](journal/0016-samsung-monitor.fr.md) | En vigueur |
 | D53 | Le son part de la prise casque de l'écran vers l'ampli | Il marche pour le PC et la console, sans câble de plus dans l'axe | IA | [0016](journal/0016-samsung-monitor.fr.md) | Proposée |
 | D54 | **Des verrous cachés dans la borne, commandés par le pupitre** | Les deux broches se voyaient sur les côtés, et on pouvait les oublier | Demande du porteur, solution de l'IA | [0017](journal/0017-hidden-lock.fr.md) | En vigueur, remplace les broches |
 | D55 | Une joue de 3 mm, un joint brosse et un fond cachent les glissières et les fils du pupitre | Du métal se voyait de côté et d'en haut | Proposée par l'IA, validée par le porteur | [0017](journal/0017-hidden-lock.fr.md) | En vigueur |
 | D56 | Les portes se bloquent avec deux vis cachées dans leur chant, levées par une clé aimantée | Sans broches, seules les portes retiennent la borne rangée | Principe validé par le porteur, solution de l'IA | [0017](journal/0017-hidden-lock.fr.md) | En vigueur, à essayer |
-| D57 | Un bouton orange au milieu de la bande libère le pupitre ; la prise USB se décale de 11 cm | L'ancienne targette était inaccessible | IA | [0017](journal/0017-hidden-lock.fr.md) | Proposée |
+| D57 | Un bouton orange au milieu de la bande libère le pupitre ; la prise USB se décale de 11 cm | L'ancienne targette était inaccessible | IA, validée par le porteur | [0017](journal/0017-hidden-lock.fr.md) | En vigueur |
+| D58 | **Rien ne s'ouvre ni ne bouge sur le dessus pendant la rotation** : le vérin est vissé sur un disque qui sert d'axe, à 30 mm du centre | Le volet avait un mouvement bizarre et compliquait l'ensemble | Demande du porteur, solution de l'IA | [0018](journal/0018-no-flap.fr.md) | En vigueur, remplace le volet de D50 |
+| D59 | Un vérin à embouts plats, tenu par deux vis M8 ; le côté droit se ferme en dernier, sans trappe | Moins de pièces ; la trappe ne permettait pas d'atteindre le haut du vérin | IA | [0018](journal/0018-no-flap.fr.md) | En vigueur |
 
 ## Remises en question
 
@@ -98,6 +100,8 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0017 | Deux broches à enfiler par les côtés (D26), **proposées par l'IA** pour simplifier | Le porteur trouve dommage de les voir | Retour au verrou par le pupitre de l'étape 0008, simplifié (D54) |
 | 0017 | Une targette derrière la bande des boutons, **erreur de l'IA** depuis l'étape 0010 | On ne pouvait pas l'attraper, et elle touchait la prise USB | Un loquet imprimé, avec un bouton (D57) |
 | 0017 | Un loquet magnétique du commerce sur les portes, **proposé par l'IA** | Il se visse sur la face intérieure, qui se retrouve dehors quand la porte est rabattue | Des vis cachées dans le chant (D56) |
+| 0018 | Un volet qui se soulève pendant la rotation (D50), **proposé par l'IA** | Le porteur trouve ce mouvement bizarre, et de trop | Le vérin se rapproche de l'axe : plus de fente à cacher (D58) |
+| 0018 | Le vérin posé par une trappe, **erreur de l'IA** depuis l'étape 0015 | Il aurait fallu le comprimer de 16 mm à la main, alors qu'il pousse avec 70 kg | Trou percé à la place réelle du vérin détendu, côté ouvert (D59) |
 
 ## Ce que l'IA a proposé
 
@@ -116,6 +120,7 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0015 | Axe creux de 80 mm, un vérin court dans le côté droit, côtés en sandwich | Validés : « ok, je valide » |
 | 0016 | Quatre écrans de 32 pouces : Samsung S32FG506EU, LG 32G620B, LG 32GS75Q, iiyama GB3272QSU | Samsung retenu |
 | 0017 | Verrou commandé par le pupitre, sécurité magnétique sur les portes, glissières cachées | Validés : « oui je valide » |
+| 0018 | Attache du vérin sur un disque, sans fente ni volet, pour 1,2 kg d'effort de plus | Validée : « oui, vas-y » |
 
 ## Questions ouvertes
 
@@ -123,4 +128,4 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 - 6 ou 8 boutons par joueur ?
 - Son par la prise casque de l'écran (D53) ?
 - L'écran passe-t-il seul du PC à la console ? À essayer avant de fermer le dos
-- Le bouton orange du pupitre (D57) convient-il ?
+- Le vérin choisi laisse-t-il assez de place dans le creux de 20 mm ? À mesurer avant de fermer le côté

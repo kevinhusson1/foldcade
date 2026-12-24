@@ -11,11 +11,11 @@ How to build the 32-inch arcade for real, with wood, a 3D printer and off-the-sh
 
 | Function | To make in wood | To print | To buy |
 |---|---|---|---|
-| Axle | | Two hubs, one of them hollow for the cables | Wood screws, one M10 screw |
+| Axle | | A hollow hub for the cables, a disc | Wood screws |
 | Screen | Crossbar and battens | | Four M4 screws |
 | Shelves | Two boards | | Wood screws |
 | Cabinet sides | Two panels on strips | | Wood screws |
-| Lifting aid | | One spacer | One gas strut and its ball studs |
+| Lifting aid | | One nut cap | One gas strut, two M8 screws |
 | Cables | A channel in the flank | Cover and outlet | Clip, braided sleeve |
 | Stops | Rail and pads | | Wood screws, felt |
 | Floor plate | Plywood plate and levers | Rollers | Screws used as pivots |
@@ -67,34 +67,35 @@ run through the axle, where they move the least.
 
 ## The sides hide everything
 
-![What happens inside the sides, skin removed](viewer/iter-0015/renders/dans-les-cotes.jpg)
+![The strut inside the right side, halfway, skin removed](viewer/iter-0018/renders/verin-mi-course.jpg)
 
 Once the arcade is open, no cable and no strut may show. Each side of the cabinet is therefore a 40 mm
 sandwich: a lining, strips, a skin. The mechanism lives in the 20 mm hollow.
 
 - **On the left, the cables.** The axle is an 80 mm printed tube. The cables run through it and swing in
   the hollow during the flip. At the tightest they turn with a 6 cm radius.
-- **On the right, the lifting aid.** A single short gas strut, whose ball stud stays below the cabinet
-  edge. A small flap closes the slot it passes through.
+- **On the right, the lifting aid.** A single short gas strut, screwed to the printed disc that serves as the
+  axle. It never comes out of the cabinet: no slot, no flap, nothing that moves on top.
 
 ## The lifting aid
 
 | | No help | With the strut |
 |---|---|---|
-| Highest force at the marquee | 97 N, about 10 kgf | **52 N, about 5.3 kgf** |
-| Arcade upright | Stays up by itself | Stays up by itself, but a 1 kgf pull brings it down: the panel, once out, locks it |
+| Highest force at the marquee | 97 N, about 10 kgf | **64 N, about 6.5 kgf** |
+| Arcade upright | Stays up by itself | Stays up by itself, but a pull of less than 2 kgf brings it down: the panel, once out, locks it |
 | Arcade stowed | Stays down | Stays down, held by the doors |
 
-- **Strut**: 700 N, 120 mm stroke, about 326 mm between ball centres, tube 18 mm at most.
-- **On the arcade**: ball stud 38 mm behind the axle and 30 mm above it.
-- **On the cabinet**: ball stud 185 mm in front of the axle and 185 mm below it.
+- **Strut**: 800 N, 80 mm stroke, 245 mm between eyes, tube 18 mm at most, flat ends with holes.
+- **On the arcade**: M8 screw 25 mm behind the axle and 17 mm above it.
+- **On the cabinet**: M8 screw 185 mm in front of the axle and 107 mm below it.
+- Closer to the axle, the strut helps a little less: 1.2 kgf more by hand, for a top that does not move.
 - The full calculation is in `hardware/cad/wood-prototype/check.py`: weighed masses go there. The first
   one, with two struts, stays in `hardware/cad/lift-assist/`.
 
 ### Precautions
 - Weigh the flipping part, then choose the force: a strut that is too strong would raise the arcade by
   itself.
-- Panel out before fitting or removing the strut: the arcade is then locked. It pushes with 70 kgf.
+- Panel out before fitting or removing the strut: the arcade is then locked. It pushes with 80 kgf.
 - A strut wears out. Without it, the force goes back to 10 kgf: two people must still be able to move the
   arcade.
 

@@ -77,6 +77,7 @@ folder and a logbook entry.
 
 | Iteration | Date | Level | Content | Logbook |
 |---|---|---|---|---|
+| [0018](viewer/iter-0018/index.html) | 2026-12-24 | Drawings, 1:1 | 32-inch [wooden prototype](wood-prototype.md): flap removed, strut on a disc | [0018](journal/0018-no-flap.md) |
 | [0017](viewer/iter-0017/index.html) | 2026-12-24 | Drawings, 1:1 | 32-inch [wooden prototype](wood-prototype.md): locks, slides and latches hidden | [0017](journal/0017-hidden-lock.md) |
 | [0016](viewer/iter-0016/index.html) | 2026-12-24 | Drawings, 1:1 | 32-inch [wooden prototype](wood-prototype.md), drawn around the Samsung S32FG506EU | [0016](journal/0016-samsung-monitor.md) |
 | [0015](viewer/iter-0015/index.html) | 2026-12-24 | Drawings, 1:1 | 32-inch [wooden prototype](wood-prototype.md): cables and strut hidden inside the sides | [0015](journal/0015-hidden-mechanism.md) |

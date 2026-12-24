@@ -106,6 +106,9 @@ def pages(lang):
         g.poly([W(q) for q in P.FLANK], "k")
         A = (z(P.AXZ + P.STRUT_A[0]), P.AXY + P.STRUT_A[1])
         if strut:
+            if strut == "disque":
+                x0, y0 = g.p(z(P.AXZ), P.AXY)
+                g.e.append(f'<circle class="g" cx="{x0:.2f}" cy="{y0:.2f}" r="{P.HUB_R / 2 * g.k:.2f}"/>')
             b = W(P.STRUT_B)
             (x0, y0), (x1, y1) = g.p(*A), g.p(*b)
             m = (P.STRUT_IN - 14) / np.hypot(b[0] - A[0], b[1] - A[1])
@@ -214,7 +217,12 @@ def pages(lang):
                 X, Yy = g.p(f((a0 + a1) / 2 if "haut-1-G" not in x else a0 * 0.8 + a1 * 0.2), (b0 + b1) / 2)
                 tall = b1 - b0 > a1 - a0
                 g.text(X + (1 if tall else 0), Yy + (0 if tall else 0.9), C[q["ref"]], 2.6, "middle", True, rot=-90 if tall else 0)
-        ax, py = c["holes"]
+        if right:
+            q = [(f(a), b) for a, b in P.on_side(P.box(-175, P.LID, 197, 45))]
+            g.poly(q, "g")
+            X, Yy = g.p(f(P.side(120, 0)[0]), h)
+            g.text(X, Yy - 1.2, C["baguette"], 2.6, "middle", True)
+        ax, py = c["holes"][:2]
         for y in P.SHELF_TOP:
             g.rect(f(w), y - 18 - P.FOOT, f(w - P.SHELF_D), y - P.FOOT, "b")
         g.rect(0, P.FLOOR0 - P.FOOT, w, P.FLOOR1 - P.FOOT, "b")
@@ -231,18 +239,16 @@ def pages(lang):
             g.dim((0, 0), (0, y - P.FOOT), 4 + 4.4 * j, size=2.7)
         tx = 172
         if right:
-            hx = [min(a for a, _ in c["windows"][1]), max(a for a, _ in c["windows"][1])]
-            hy = [min(b for _, b in c["windows"][1]), max(b for _, b in c["windows"][1])]
+            sa = P.side(*P.STRUT_A)
+            g.hole(f(sa[0]), sa[1], 10)
             lines(g, tx, 40, L([f"Trou d'axe : Ø {num(ax[2])}, dans la joue seulement.", f"Trou du verrou : Ø {num(py[2])}, 17 mm de profondeur. Percez-le de", "l'intérieur, borne en place : page 13. Jamais à travers la peau.", "",
-                                "Demi-anneau autour de l'axe : passage de la rotule.", f"Rayons {num(P.RB - 12.5)} et {num(P.RB + 12.5)} mm. Tracez-le avec le gabarit", "à l'échelle 1, page 17, et coupez à la scie sauteuse.", "",
-                                f"Trappe du vérin : ouverture de {num(hx[1] - hx[0])} × {num(hy[1] - hy[0])},", f"de {num(hx[0])} à {num(hx[1])} mm du chant avant,", f"de {num(h - hy[1])} à {num(h - hy[0])} mm du haut. Gardez la chute :", "c'est la trappe. Elle se visse sur les lattes derrière elle.",
-                                f"Trou de rotule Ø 10, à {num(P.side(*P.STRUT_A)[0])} mm de l'avant et {num(h - P.side(*P.STRUT_A)[1])} mm du haut,", "avec un écrou à griffes M8, caché par une pastille imprimée.", "",
-                                f"En haut, une encoche de {num(P.MOUTH[1] - P.MOUTH[0])} × 12 mm reçoit le volet imprimé :", "la rotule le soulève en passant, il retombe tout seul.", "Un joint brosse de 5 mm ferme le jeu, en haut des deux joues."],
+                                "Rien d'autre à découper autour de l'axe : un trou rond suffit.", "Le disque imprimé y tourne. Le vérin est vissé dessus.", "",
+                                "Bout bas du vérin : un trou de Ø 10, vers", f"{num(sa[0])} mm de l'avant et {num(h - sa[1])} mm du haut. Percez-le en dernier,", "à la place réelle du vérin détendu : page 14. Un écrou à griffes", "M8 s'y loge, côté intérieur, sous une pastille imprimée.", "",
+                                f"{C['baguette']} : baguette de {num(PT["baguette"]["poly"][2][1])} × {num(2 * P.t)}, en 3 mm. Collée entre la joue et la peau,", "elle ferme le dessus du creux. Les lattes du haut s'arrêtent", "3 mm plus bas que la joue, et laissent 90 mm libres au milieu.", "Un joint brosse de 5 mm ferme le jeu, en haut des deux joues."],
                                [f"Axle hole: Ø {num(ax[2])}, in the lining only.", f"Bolt hole: Ø {num(py[2])}, 17 mm deep. Drill it from inside, with the", "arcade in place: page 13. Never through the skin.", "",
-                                "Half ring around the axle: passage for the ball stud.", f"Radii {num(P.RB - 12.5)} and {num(P.RB + 12.5)} mm. Mark it with the full-size", "template, page 17, and cut it with a jigsaw.", "",
-                                f"Strut hatch: {num(hx[1] - hx[0])} × {num(hy[1] - hy[0])} opening,", f"{num(hx[0])} to {num(hx[1])} mm from the front edge,", f"{num(h - hy[1])} to {num(h - hy[0])} mm from the top. Keep the offcut:", "it is the hatch. It screws onto the strips behind it.",
-                                f"Ø 10 ball stud hole, {num(P.side(*P.STRUT_A)[0])} mm from the front and {num(h - P.side(*P.STRUT_A)[1])} mm down,", "with an M8 tee nut, hidden by a printed cap.", "",
-                                f"At the top, a {num(P.MOUTH[1] - P.MOUTH[0])} × 12 mm notch holds the printed flap:", "the ball stud lifts it on its way, it drops back by itself.", "A 5 mm brush seal closes the gap, at the top of both linings."]), 5.7, 3.4)
+                                "Nothing else to cut around the axle: a round hole will do.", "The printed disc turns in it. The strut is screwed to it.", "",
+                                "Lower end of the strut: a Ø 10 hole, about", f"{num(sa[0])} mm from the front and {num(h - sa[1])} mm down. Drill it last, at the", "actual place of the extended strut: page 14. An M8 tee nut sits", "in it, on the inner side, under a printed cap.", "",
+                                f"{C['baguette']}: {num(PT["baguette"]["poly"][2][1])} × {num(2 * P.t)} strip, 3 mm thick. Glued between lining and skin,", "it closes the top of the hollow. The top strips stop 3 mm", "lower than the lining, and leave 90 mm free in the middle.", "A 5 mm brush seal closes the gap, at the top of both linings."]), 5.7, 3.4)
         else:
             q = c["windows"][0]
             ox, oy = [min(a for a, _ in q), max(a for a, _ in q)], [min(b for _, b in q), max(b for _, b in q)]
@@ -325,13 +331,13 @@ def pages(lang):
         fl0 = PT["flanc-D" if right else "flanc-G"]
         if not right:
             g.poly([q(a + P.UB, b + P.VB) for a, b in fl0["windows"][0]], "h")
-            g.poly([q(u, v) for u, v in P.box(P.CU - P.CW2, 46, P.CU + P.CW2, P.CTOP)], "g")
-        g.poly([q(b, a) for a, b in (P.circ(72) if right else P.FLANGE_POLY)], "g")
-        g.hole(0, 0, 10 if right else P.HUB_BORE)
+            g.poly([q(u, v) for u, v in P.CANAL_LID], "g")
+        g.poly([q(b, a) for a, b in (P.circ(P.HUB_R - 0.5) if right else P.FLANGE_POLY)], "g")
+        g.hole(0, 0, 4 if right else P.HUB_BORE)
         for v, u in (P.HUB_SCREWS_D if right else P.HUB_SCREWS_G):
             g.hole(*q(u, v), 4.5)
         if right:
-            g.hole(*q(*P.STRUT_B), 8)
+            g.hole(*q(*P.STRUT_B), 10)
             g.dim((0, P.VB), q(P.STRUT_B[0], P.VB), -5)
             g.dim(q(P.STRUT_B[0], 0), q(*P.STRUT_B), -14)
         else:
@@ -342,14 +348,14 @@ def pages(lang):
         g.text(X, 32, (nm("flanc-D") if right else nm("flanc-G")), 4, "middle", True)
         X, Yy = g.p(q(-170, 0)[0], P.VB)
         g.text(X, Yy + 5, L("arrière", "back"), 2.9, "end" if right else "start", color="#59646b")
-    lines(g, 14, 146, L([f"Trou d'axe Ø {num(P.HUB_BORE)}, canal de {num(2 * P.CW2)} mm de large, à {num(-P.CU)} mm derrière l'axe.", f"Il monte à {num(P.CTOP)} mm au-dessus de l'axe et tourne avec un rayon de {num(P.CR)} mm.", "Tracez-le avec le gabarit de la page 18, coupez à la scie sauteuse,", "arrondissez les bords : six câbles y passent, à plat.", "",
-                         f"Moyeu creux : Ø {num(P.HUB_D - 0.5)}, passage Ø {num(P.HUB_BORE)}, cinq vis 4 × 16.", "Ses deux méplats sont en haut et en bas : sinon il dépasse du meuble.", "Le couvercle imprimé (3 mm) se colle dans le haut du canal, à fleur."],
-                        [f"Ø {num(P.HUB_BORE)} axle hole, {num(2 * P.CW2)} mm wide channel, {num(-P.CU)} mm behind the axle.", f"It rises {num(P.CTOP)} mm above the axle and turns with a {num(P.CR)} mm radius.", "Mark it with the template on page 18, cut it with a jigsaw,", "round the edges: six cables run through it, side by side.", "",
-                         f"Hollow hub: Ø {num(P.HUB_D - 0.5)}, Ø {num(P.HUB_BORE)} passage, five 4 × 16 screws.", "Its two flats go at the top and bottom, or it sticks out of the cabinet.", "The printed cover (3 mm) is glued into the top of the channel, flush."]), 5.8, 3.3)
-    lines(g, 156, 146, L(["Trou d'axe Ø 10, fraisé côté intérieur : la vis M10 doit affleurer,", "car une coulisse passe devant.", f"Moyeu plein : Ø {num(P.HUB_R - 0.5)}, quatre vis 4 × 16 et la vis M10.", "",
-                          f"Rotule du vérin : Ø 8, {num(-P.STRUT_B[0])} mm derrière l'axe, {num(P.STRUT_B[1])} mm plus haut.", "Une entretoise imprimée de 15 mm la porte jusque dans le creux.", "Écrou et rondelle de 20 mm au plus, à l'intérieur.", "Les deux moyeux doivent tourner librement, sans jeu : ajustez au papier de verre."],
-                         ["Ø 10 axle hole, countersunk on the inner face: the M10 screw must be", "flush, because a slide runs in front of it.", f"Solid hub: Ø {num(P.HUB_R - 0.5)}, four 4 × 16 screws and the M10 screw.", "",
-                          f"Strut ball stud: Ø 8, {num(-P.STRUT_B[0])} mm behind the axle, {num(P.STRUT_B[1])} mm higher.", "A 15 mm printed spacer carries it into the hollow.", "Nut and washer no wider than 20 mm, inside.", "Both hubs must turn freely, without play: adjust with sandpaper."]), 5.8, 3.3)
+    lines(g, 14, 146, L([f"Trou d'axe Ø {num(P.HUB_BORE)}, canal de {num(2 * P.CW2)} mm de large, à {num(-P.CU)} mm derrière l'axe.", f"Il monte à {num(P.CTOP)} mm au-dessus de l'axe et tourne avec un rayon de {num(P.CR)} mm.", "Tracez-le avec le gabarit de la page 17, coupez à la scie sauteuse,", "arrondissez les bords : six câbles y passent, à plat.", "",
+                         f"Moyeu creux : Ø {num(P.HUB_D - 0.5)}, passage Ø {num(P.HUB_BORE)}, cinq vis 4 × 16.", "Ses deux méplats sont en haut et en bas : sinon il dépasse du meuble.", "Le couvercle imprimé (3 mm) ferme tout le canal, collé à fleur."],
+                        [f"Ø {num(P.HUB_BORE)} axle hole, {num(2 * P.CW2)} mm wide channel, {num(-P.CU)} mm behind the axle.", f"It rises {num(P.CTOP)} mm above the axle and turns with a {num(P.CR)} mm radius.", "Mark it with the template on page 17, cut it with a jigsaw,", "round the edges: six cables run through it, side by side.", "",
+                         f"Hollow hub: Ø {num(P.HUB_D - 0.5)}, Ø {num(P.HUB_BORE)} passage, five 4 × 16 screws.", "Its two flats go at the top and bottom, or it sticks out of the cabinet.", "The printed cover (3 mm) closes the whole channel, glued in flush."]), 5.8, 3.3)
+    lines(g, 156, 146, L([f"Percez l'axe à Ø 4 : un clou y centre le disque de Ø {num(P.HUB_R - 0.5)}.", "Le disque sert de gabarit pour ses cinq vis 4 × 16.", "",
+                          f"Vis du vérin : Ø 10 dans le flanc, à {num(-P.STRUT_B[0])} mm derrière l'axe", f"et {num(P.STRUT_B[1])} mm plus haut. Un écrou à griffes M8 s'y loge, côté", "intérieur. La vis M8 traversera le disque et le flanc.", "Collez le disque à l'époxy avant de serrer ses vis.", "Les deux moyeux doivent tourner librement, sans jeu : ajustez", "au papier de verre."],
+                         [f"Drill the axle at Ø 4: a nail centres the Ø {num(P.HUB_R - 0.5)} disc in it.", "The disc is the template for its five 4 × 16 screws.", "",
+                          f"Strut screw: Ø 10 in the flank, {num(-P.STRUT_B[0])} mm behind the axle and", f"{num(P.STRUT_B[1])} mm higher. An M8 tee nut sits in it, on the inner side.", "The M8 screw will go through the disc and the flank.", "Glue the disc with epoxy before tightening its screws.", "Both hubs must turn freely, without play: adjust with", "sandpaper."]), 5.6, 3.3)
     out.append(g)
 
     def board(g, ref, x, y, k, dims=True):
@@ -513,7 +519,8 @@ def pages(lang):
         rx = lambda x0, x1, y0, y1, cl="o": g.rect(*((X0 + x0, y0, X0 + x1, y1) if s_ > 0 else (X0 - x1, y0, X0 - x0, y1)), cl)
         rx(P.DX - P.T, P.DX, 18, yy(P.DB))
         rx(P.SX - 12.7, P.SX, yy(P.SLIDE_U + 300), yy(P.SLIDE_U), "k")
-        rx(P.SX, P.MI, yy(-8), yy(P.SLIDE_U), "g")
+        rx(P.SX, P.MI, yy(P.SLIDE_U + P.WEDGE), yy(P.SLIDE_U), "g")
+        rx(P.MI - 1.9, P.MI, yy(P.UF - 1), yy(P.UF - 10), "h")
         rx(P.CHEEK[0], P.CHEEK[0] + 3, 0, yy(2), "g")
         rx(P.HEAD, P.HEAD + P.PIN_L - P.PIN_IN, yy(-P.PIN_U) - 6, yy(-P.PIN_U) + 6, "k")
         rx(P.MI, P.MI + 18, 0, yy(P.UB), "b")
@@ -560,12 +567,12 @@ def pages(lang):
     lines(g, 246, 105, L(["en orange, la joue ; elle", "passe entre la coulisse", "et le flanc, avec 2 mm", "de jeu de chaque côté."], ["orange: the cheek. It runs", "between slide and flank,", "with 2 mm of clearance", "on both sides."]), 4.6, 3)
     lines(g, 26, 158, L([f"La coulisse se pose sur le plateau et se visse au flanc, à l'arrière seulement, à travers une cale imprimée de {num(P.OFF)} mm. Avant de la coulisse à {num(P.UF - P.SLIDE_U - 300)} mm du bord avant du flanc.",
                          "Coulisses à billes de 300 mm, 12,7 mm d'épaisseur, 45 mm de haut, sortie totale. On n'utilise que 200 mm de course : le pupitre reste bien tenu.",
-                         "Joues : collées sur le chant du dessus et de la façade. Rien d'autre ne les tient : pas de vis visible. Collez un feutre mince à l'avant du flanc s'il frotte.",
+                         "Joues : collées sur le chant du dessus et de la façade. Une bande de feutre de 2 mm (9 × 63), au bord avant des flancs, ferme leur jeu : elle cache la coulisse.",
                          "Fond : vissé par-dessous, sur la traverse du milieu et sur deux tasseaux collés derrière la façade. Il cache les fils ; dévissez-le pour y accéder.",
                          "Encoche de 70 × 26 en bas des deux traverses, à 40 mm du bord : passage du câble des commandes. Il se fixe au plateau à 150 mm derrière l'axe,", "fait un U couché vers l'avant et revient se fixer devant la traverse arrière : 30 cm de câble souple, 4 mm au plus, entre les deux points."],
                         [f"The slide sits on the deck and screws to the flank at the rear only, through a {num(P.OFF)} mm printed spacer. Front of the slide {num(P.UF - P.SLIDE_U - 300)} mm from the front edge of the flank.",
                          "300 mm ball-bearing slides, 12.7 mm thick, 45 mm high, full extension. Only 200 mm of travel is used, so the panel stays well supported.",
-                         "Cheeks: glued to the edges of the top and of the front board. Nothing else holds them: no visible screw. Add thin felt at the front of the flank if they rub.",
+                         "Cheeks: glued to the edges of the top and of the front board. A 2 mm felt strip (9 × 63), at the front edge of the flanks, closes their gap: it hides the slide.",
                          "Bottom: screwed from below, to the middle rail and to two battens glued behind the front board. It hides the wires; unscrew it to reach them.",
                          "70 × 26 notch at the bottom of both cross rails, 40 mm from the edge: passage for the controls cable. It is fixed to the deck 150 mm behind the axle,", "makes a U on its side towards the front and comes back to the front of the rear rail: 30 cm of flexible cable, 4 mm at most, between both points."]), 6.2, 3.4)
     out.append(g)
@@ -664,9 +671,9 @@ def pages(lang):
                 g.poly([back(*k_) for k_ in q["poly"]], "o")
         for q in c["windows"]:
             g.poly([back(a_, min(b_, P.SIDE_H)) for a_, b_ in q], "h")
-        W = arcade(g, th, strut=sfx == "-D", loop=sfx == "-G")
-        g.hole(z(P.AXZ), P.AXY, P.HUB_BORE if sfx == "-G" else P.HUB_R)
+        W = arcade(g, th, strut="disque" if sfx == "-D" else False, loop=sfx == "-G")
         if sfx == "-G":
+            g.hole(z(P.AXZ), P.AXY, P.HUB_BORE)
             pts = [W((u, v)) for _, u, v in LOOP["arcade"][:26]]
             g.e.append(f'<path d="M{"L".join("%.2f %.2f" % g.p(*q) for q in pts)}" stroke="#1f6f8b" stroke-opacity=".55" stroke-width="{14 * k:.2f}" fill="none"/>')
             pts = [(z(P.AXZ + u), P.AXY + v) for _, u, v in LOOP["cabinet"]]
@@ -688,10 +695,10 @@ def pages(lang):
     lines(g, 12, 172, L([f"Entre la sortie du moyeu et le collier : {num(cables.LENGTH)} mm, à 2 cm près.", "Repérez ces deux endroits au ruban. Le son reste dans la borne.", f"Rayon le plus serré : {min(LOOP['radius'])} mm ; {lo:.0f} mm avec 2 cm d'erreur.", "Un câble se change sans rien démonter : attachez le neuf à l'ancien,", "tirez par la sortie de l'étagère."],
                         [f"Between the hub exit and the clip: {num(cables.LENGTH)} mm, within 2 cm.", "Mark both places with tape. The sound stays in the arcade.", f"Tightest radius: {min(LOOP['radius'])} mm; {lo:.0f} mm with a 2 cm error.", "A cable can be replaced without taking anything apart: tie the new", "one to the old one and pull from the shelf outlet."]), 5.4, 3.3)
     g.text(152, 132, L("Un seul vérin à gaz", "A single gas strut"), 3.8, bold=True)
-    lines(g, 152, 139, L([f"{num(P.STRUT_F)} N, course 120 mm, tube Ø 18 au plus, tige Ø 8.", f"{num(P.STRUT_OUT)} mm entre rotules sorti, {num(P.STRUT_IN)} mm rentré ; rotules à vis M8.", f"Sur la borne : {num(-P.STRUT_B[0])} mm derrière l'axe, {num(P.STRUT_B[1])} mm plus haut.", f"Sur la trappe : {num(P.STRUT_A[0])} mm devant l'axe, {num(-P.STRUT_A[1])} mm plus bas.", "Tige du côté de la borne, tube du côté de la trappe.", "",
-                           "Sortez toujours le pupitre avant de le poser ou de le retirer :", "la borne est alors bloquée. Il pousse avec 70 kg.", "Pour le changer : borne debout, dévissez la trappe, déclipsez la", "rotule du haut par le volet.", "Pesez la partie qui bascule avant de l'acheter."],
-                          [f"{num(P.STRUT_F)} N, 120 mm stroke, Ø 18 tube at most, Ø 8 rod.", f"{num(P.STRUT_OUT)} mm between balls extended, {num(P.STRUT_IN)} mm compressed; M8 ball studs.", f"On the arcade: {num(-P.STRUT_B[0])} mm behind the axle, {num(P.STRUT_B[1])} mm higher.", f"On the hatch: {num(P.STRUT_A[0])} mm in front of the axle, {num(-P.STRUT_A[1])} mm lower.", "Rod towards the arcade, tube towards the hatch.", "",
-                           "Always pull the panel out before fitting or removing it: the arcade", "is then locked. It pushes with 70 kgf.", "To replace it: arcade upright, unscrew the hatch, unclip the upper", "ball through the flap.", "Weigh the flipping part before buying it."]), 5.4, 3.3)
+    lines(g, 152, 139, L([f"{num(P.STRUT_F)} N, course {num(P.STRUT_OUT - P.STRUT_IN)} mm, {num(P.STRUT_OUT)} mm d'axe en axe sorti, tige Ø 8, tube Ø 18.", "Embouts plats de 5 mm, percés à 8,2 mm (« chapes »).", f"Sur la borne : {num(-P.STRUT_B[0])} mm derrière l'axe, {num(P.STRUT_B[1])} mm plus haut, vis M8 × 50.", f"Sur la joue : vers {num(P.STRUT_A[0])} mm devant l'axe, {num(-P.STRUT_A[1])} mm plus bas, vis M8 × 20.", "Tige du côté de la borne. À chaque bout, dans l'ordre : rondelle,", "écrou serré contre le bois, embout libre, tête de la vis.", "",
+                           "Pose, côté droit sans sa peau, borne debout, pupitre sorti :", "vissez le haut, vérin détendu ; marquez son trou du bas sur la joue ;", "percez 1 mm plus près de l'axe. Il pousse avec 80 kg.", "Il ne doit dépasser ni des lattes, ni du bord du haut."],
+                          [f"{num(P.STRUT_F)} N, {num(P.STRUT_OUT - P.STRUT_IN)} mm stroke, {num(P.STRUT_OUT)} mm between eyes extended, Ø 8 rod, Ø 18 tube.", "Flat 5 mm ends with 8.2 mm holes (eyelets).", f"On the arcade: {num(-P.STRUT_B[0])} mm behind the axle, {num(P.STRUT_B[1])} mm higher, M8 × 50 screw.", f"On the lining: about {num(P.STRUT_A[0])} mm in front of the axle, {num(-P.STRUT_A[1])} mm lower, M8 × 20.", "Rod towards the arcade. At each end, in this order: washer, nut", "tightened against the wood, loose eyelet, screw head.", "",
+                           "Fitting, right side without its skin, arcade upright, panel out:", "screw the top, strut extended; mark its lower hole on the lining;", "drill 1 mm closer to the axle. It pushes with 80 kgf.", "It must stick out neither of the strips nor of the top edge."]), 5.4, 3.3)
     out.append(g)
 
     # 11. socle et plaque
@@ -750,7 +757,7 @@ def pages(lang):
         g.text(152, 60 + j * 6, s, 3.6)
     out.append(g)
 
-    # 17 et 18. gabarits a l'echelle 1
+    # 17. gabarit a l'echelle 1
     def template(title, note, x0, y0, dx, texts, draw):
         g = Page(title, note)
         g.view(x0, y0, 1.0)
@@ -762,17 +769,6 @@ def pages(lang):
         g.text(230, 190.5, L("doit mesurer 100 mm", "must measure 100 mm"), 3.2, "middle")
         lines(g, dx, 40, texts, 6, 3.5)
         out.append(g)
-
-    def notch(g):
-        g.poly(P.NOTCH, "g")
-        g.poly(P.box(P.MOUTH[0], P.FLAP[1] - 9, P.MOUTH[1], 45), "g")
-        g.e.append('<path class="b" d="M%.2f %.2fL%.2f %.2f"/>' % (*g.p(-88, 45), *g.p(84, 45)))
-        X, Yy = g.p(-90, 45)
-        g.text(X, Yy - 1.5, L("haut de la joue", "top of the lining"), 3.2, color="#45598a")
-        g.hole(0, 0, P.HUB_R)
-        g.hole(*P.STRUT_B, 8)
-    template(L("Gabarit à l'échelle 1 : demi-anneau, côté droit", "Full-size template: half ring, right side"), L("Imprimez à 100 %, sans mise à l'échelle, et vérifiez la barre de 100 mm. Vu de l'intérieur du meuble, avant à droite.", "Print at 100%, no scaling, and check the 100 mm bar. Seen from inside the cabinet, front on the right."), 100, 122, 194,
-             L(["À coller sur la joue droite, face intérieure,", "le trait bleu sur le bord du haut.", "", "En orange : ce qui se retire, demi-anneau", "et encoche du volet.", "Le trou d'axe se perce d'abord, Ø 40.", "Le petit cercle montre la rotule,", "borne debout."], ["Stick it on the right lining, inner face,", "with the blue line on the top edge.", "", "Orange: what is cut away, half ring", "and flap notch.", "Drill the Ø 40 axle hole first.", "The small circle shows the ball stud,", "arcade upright."]), notch)
 
     def channel(g):
         w = PT["flanc-G"]["windows"][0]

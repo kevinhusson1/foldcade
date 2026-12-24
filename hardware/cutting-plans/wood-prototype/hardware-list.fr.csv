@@ -1,10 +1,10 @@
 repère,quantité,article,variante
 Q0,1,"Écran Samsung Odyssey G5 S32FG506EU (LS32FG506EUXEN), 32 pouces plat",
-Q1,1,"Vérin à gaz 700 N, course 120 mm, environ 326 mm entre rotules sorti, tube Ø 18 au plus",De 650 à 750 N. Force à choisir après pesée
-Q2,2,"Rotule à vis M8, bille Ø 13, avec écrou et rondelle Ø 20",Souvent vendue avec le vérin
-Q3,1,Écrou à griffes M8 (rotule de la trappe),
-Q4,1,Vis M10 × 30 tête fraisée et écrou (moyeu droit),
-Q5,25,"Vis à bois 4 × 16 tête fraisée (moyeux, boîtiers des verrous, fond du pupitre)",
+Q1,1,"Vérin à gaz 800 N, course 80 mm, 245 mm d'axe en axe sorti, tige Ø 8, tube Ø 18 au plus, embouts plats de 5 mm percés à 8,2 mm (chapes)",Exemple au catalogue Buisard : 787189. À choisir après pesée
+Q2,2,"Vis M8 tête hexagonale : une de 50 mm, une de 20 mm (bouts du vérin)",
+Q3,2,Écrou M8 et rondelle M8 (bouts du vérin),
+Q4,2,Écrou à griffes M8 (bouts du vérin),
+Q5,26,"Vis à bois 4 × 16 tête fraisée (moyeux, boîtiers des verrous, fond du pupitre)",
 Q6,1,"Colle époxy ou polyuréthane (moyeux, couvercle du canal)",
 Q7,2,"Vis M12 × 60 tête hexagonale, acier 8.8 (verrous cachés)",
 Q8,6,"Charnière à ailes plates de 60 mm, ouverture 270°, + vis 3 × 16","Hettich Selekta Pro 2000, version 270°"
@@ -14,9 +14,9 @@ Q11,4,Vis M4 et rondelle de 1 mm pour la fixation VESA : 19 mm plus la profondeu
 Q12,4,Petite équerre 20 × 20 (cadre de l'écran),
 Q13,1,"Collier de câbles à visser, largeur 35 mm, hauteur 14 mm au plus",
 Q14,1,"Gaine tressée souple Ø 14, longueur 1 m",
-Q15,1,"Joint brosse adhésif de 5 mm, brun, 1 m (haut des joues), et une tige ou un clou Ø 3 × 30 (axe du volet)",
+Q15,1,"Joint brosse adhésif de 5 mm, brun, 1 m (haut des joues)",
 Q16,2,Aimant de placard,
-Q17,6,"Feutre ou caoutchouc : quatre de 3 mm (pieds), deux de 2 mm (tampons)",
+Q17,6,"Feutre ou caoutchouc : quatre patins de 3 mm (pieds), deux de 2 mm (tampons) ; et deux bandes de feutre de 2 mm, 9 × 63 (bord avant des flancs)",
 Q18,120,Vis à bois 4 × 50 (assemblages dans le chant du 18),
 Q19,140,"Vis à bois 4 × 25 (panneaux de 10, lattes, peaux)",
 Q20,2,"Colle à bois vinylique, 750 g",
@@ -24,6 +24,6 @@ Q21,2,"Tasseau 20 × 20, longueur de 2 m",
 Q22,3,"Ressort de compression souple : deux de Ø 13 à 16, longs de 45 mm (verrous), un de Ø 8 à 10, long de 35 mm (loquet)",Un assortiment de ressorts suffit
 Q23,2,"Vis M5 × 20 tête hexagonale en acier zingué, surtout pas en inox (loquets des portes)",
 Q24,2,Aimant néodyme rond Ø 20 × 10 (clé des portes),
-Q25,1,"Contreplaqué de 3 mm, 800 × 300 (joues et fond du pupitre)",
+Q25,1,"Contreplaqué de 3 mm, 800 × 300 (joues et fond du pupitre, baguette du côté droit)",
 Q26,1,"Joint brosse adhésif de 10 mm, brun, 0,5 m (dessus du pupitre)",
 Q27,8,"Vis à bois 4 × 20 (coulisses, à travers leur cale)",

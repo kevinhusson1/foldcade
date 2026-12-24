@@ -77,6 +77,7 @@ Chaque itération reste consultable ; une nouvelle itération crée un nouveau d
 
 | Itération | Date | Niveau | Contenu | Journal |
 |---|---|---|---|---|
+| [0018](viewer/iter-0018/index.html) | 2026-12-24 | Plans, 1:1 | [Prototype en bois](wood-prototype.md) 32 pouces : volet supprimé, vérin sur un disque | [0018](journal/0018-no-flap.md) |
 | [0017](viewer/iter-0017/index.html) | 2026-12-24 | Plans, 1:1 | [Prototype en bois](wood-prototype.md) 32 pouces : verrous, glissières et loquets cachés | [0017](journal/0017-hidden-lock.md) |
 | [0016](viewer/iter-0016/index.html) | 2026-12-24 | Plans, 1:1 | [Prototype en bois](wood-prototype.md) 32 pouces, dessiné autour du Samsung S32FG506EU | [0016](journal/0016-samsung-monitor.md) |
 | [0015](viewer/iter-0015/index.html) | 2026-12-24 | Plans, 1:1 | [Prototype en bois](wood-prototype.md) 32 pouces : câbles et vérin cachés dans les côtés | [0015](journal/0015-hidden-mechanism.md) |

@@ -21,7 +21,7 @@ import proto_model as P
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-VIEW = ROOT / "docs" / "viewer" / "iter-0017"
+VIEW = ROOT / "docs" / "viewer" / "iter-0018"
 CUT = ROOT / "hardware" / "cutting-plans" / "wood-prototype"
 PRT = ROOT / "hardware" / "3d-prints" / "wood-prototype"
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
@@ -44,7 +44,7 @@ def do_viewer():
         parts.append(d)
     L = json.loads(cables.OUT.read_text(encoding="utf-8"))
     K = dict(axY=P.AXY, axZ=P.AXZ, travel=P.TRAVEL, plate=P.PLATE_TRAVEL, hx=P.HGX, hz=P.HGZ, scr=[*map(float, np.array(P.K1) + P.sd * P.IMG + P.sn * (P.t + 2.4)), *map(float, P.sd)],
-             bolt=[*map(float, P.BOLT_DIR)], lock=[P.FT, P.FP, P.PIN_IN, P.PIN_U - 7], latch=P.LATCH_DROP + 0.5, spring=[P.SEAT, P.HEAD - 7.5, P.AXY, P.AXZ - P.PIN_U], sa=P.STRUT_A, sb=P.STRUT_B, flap=P.FLAP, xc=cables.X_FREE, rc=cables.HALF, arcade=L["arcade"], cabinet=L["cabinet"], loop=dict(a=L["angles"], r=L["radius"], p=[[round(c, 1) for q in p[::2] for c in q] for p in L["paths"]]))
+             bolt=[*map(float, P.BOLT_DIR)], lock=[P.FT, P.FP, P.PIN_IN, P.PIN_U - 7], latch=P.LATCH_DROP + 0.5, spring=[P.SEAT, P.HEAD - 7.5, P.AXY, P.AXZ - P.PIN_U], sa=P.STRUT_A, sb=P.STRUT_B, xc=cables.X_FREE, rc=cables.HALF, arcade=L["arcade"], cabinet=L["cabinet"], loop=dict(a=L["angles"], r=L["radius"], p=[[round(c, 1) for q in p[::2] for c in q] for p in L["paths"]]))
     (VIEW / "model.js").write_text("/* genere par hardware/cad/wood-prototype/build.py ; CERN-OHL-P-2.0, FoldCade contributors */\n"
                                    f"window.FC_MODEL={json.dumps(dict(k=K, parts=parts), ensure_ascii=False, separators=(',', ':'))};\n", encoding="utf-8", newline="\n")
     print(f"visionneuse : {len(parts)} pièces, {tris} triangles, {(VIEW / 'model.js').stat().st_size / 1e3:.0f} ko")
@@ -53,11 +53,11 @@ def do_viewer():
 HARDWARE = [
     # ref, qte, fr, en, variante fr, variante en
     ("Q0", 1, "Écran Samsung Odyssey G5 S32FG506EU (LS32FG506EUXEN), 32 pouces plat", "Samsung Odyssey G5 S32FG506EU monitor (LS32FG506EUXEN), 32 inches, flat", "", ""),
-    ("Q1", 1, "Vérin à gaz 700 N, course 120 mm, environ 326 mm entre rotules sorti, tube Ø 18 au plus", "700 N gas strut, 120 mm stroke, about 326 mm between ball centres extended, tube Ø 18 at most", "De 650 à 750 N. Force à choisir après pesée", "650 to 750 N. Choose the force after weighing"),
-    ("Q2", 2, "Rotule à vis M8, bille Ø 13, avec écrou et rondelle Ø 20", "M8 ball stud, Ø 13 ball, with nut and Ø 20 washer", "Souvent vendue avec le vérin", "Often sold with the strut"),
-    ("Q3", 1, "Écrou à griffes M8 (rotule de la trappe)", "M8 tee nut (ball stud of the hatch)", "", ""),
-    ("Q4", 1, "Vis M10 × 30 tête fraisée et écrou (moyeu droit)", "M10 × 30 countersunk screw and nut (right hub)", "", ""),
-    ("Q5", 25, "Vis à bois 4 × 16 tête fraisée (moyeux, boîtiers des verrous, fond du pupitre)", "4 × 16 countersunk wood screw (hubs, bolt housings, panel bottom)", "", ""),
+    ("Q1", 1, "Vérin à gaz 800 N, course 80 mm, 245 mm d'axe en axe sorti, tige Ø 8, tube Ø 18 au plus, embouts plats de 5 mm percés à 8,2 mm (chapes)", "800 N gas strut, 80 mm stroke, 245 mm between eyes extended, Ø 8 rod, Ø 18 tube at most, flat 5 mm ends with 8.2 mm holes (eyelets)", "Exemple au catalogue Buisard : 787189. À choisir après pesée", "Example in the Buisard catalogue: 787189. Choose after weighing"),
+    ("Q2", 2, "Vis M8 tête hexagonale : une de 50 mm, une de 20 mm (bouts du vérin)", "M8 hex screw: one 50 mm, one 20 mm long (strut ends)", "", ""),
+    ("Q3", 2, "Écrou M8 et rondelle M8 (bouts du vérin)", "M8 nut and M8 washer (strut ends)", "", ""),
+    ("Q4", 2, "Écrou à griffes M8 (bouts du vérin)", "M8 tee nut (strut ends)", "", ""),
+    ("Q5", 26, "Vis à bois 4 × 16 tête fraisée (moyeux, boîtiers des verrous, fond du pupitre)", "4 × 16 countersunk wood screw (hubs, bolt housings, panel bottom)", "", ""),
     ("Q6", 1, "Colle époxy ou polyuréthane (moyeux, couvercle du canal)", "Epoxy or polyurethane glue (hubs, channel cover)", "", ""),
     ("Q7", 2, "Vis M12 × 60 tête hexagonale, acier 8.8 (verrous cachés)", "M12 × 60 hex screw, 8.8 steel (hidden bolts)", "", ""),
     ("Q8", 6, "Charnière à ailes plates de 60 mm, ouverture 270°, + vis 3 × 16", "60 mm flat hinge, opening to 270°, + 3 × 16 screws", "Hettich Selekta Pro 2000, version 270°", "Hettich Selekta Pro 2000, 270° version"),
@@ -67,9 +67,9 @@ HARDWARE = [
     ("Q12", 4, "Petite équerre 20 × 20 (cadre de l'écran)", "Small 20 × 20 angle bracket (screen frame)", "", ""),
     ("Q13", 1, "Collier de câbles à visser, largeur 35 mm, hauteur 14 mm au plus", "Screw-on cable clip, 35 mm wide, 14 mm high at most", "", ""),
     ("Q14", 1, "Gaine tressée souple Ø 14, longueur 1 m", "Flexible braided sleeve, Ø 14, 1 m", "", ""),
-    ("Q15", 1, "Joint brosse adhésif de 5 mm, brun, 1 m (haut des joues), et une tige ou un clou Ø 3 × 30 (axe du volet)", "5 mm self-adhesive brush seal, brown, 1 m (top of the linings), and a Ø 3 × 30 rod or nail (flap pin)", "", ""),
+    ("Q15", 1, "Joint brosse adhésif de 5 mm, brun, 1 m (haut des joues)", "5 mm self-adhesive brush seal, brown, 1 m (top of the linings)", "", ""),
     ("Q16", 2, "Aimant de placard", "Cupboard magnet", "", ""),
-    ("Q17", 6, "Feutre ou caoutchouc : quatre de 3 mm (pieds), deux de 2 mm (tampons)", "Felt or rubber pads: four 3 mm (feet), two 2 mm (stowed stops)", "", ""),
+    ("Q17", 6, "Feutre ou caoutchouc : quatre patins de 3 mm (pieds), deux de 2 mm (tampons) ; et deux bandes de feutre de 2 mm, 9 × 63 (bord avant des flancs)", "Felt or rubber: four 3 mm pads (feet), two 2 mm pads (stowed stops); and two 2 mm felt strips, 9 × 63 (front edge of the flanks)", "", ""),
     ("Q18", 120, "Vis à bois 4 × 50 (assemblages dans le chant du 18)", "4 × 50 wood screws (joints into 18 mm edges)", "", ""),
     ("Q19", 140, "Vis à bois 4 × 25 (panneaux de 10, lattes, peaux)", "4 × 25 wood screws (10 mm panels, strips, skins)", "", ""),
     ("Q20", 2, "Colle à bois vinylique, 750 g", "PVA wood glue, 750 g", "", ""),
@@ -77,7 +77,7 @@ HARDWARE = [
     ("Q22", 3, "Ressort de compression souple : deux de Ø 13 à 16, longs de 45 mm (verrous), un de Ø 8 à 10, long de 35 mm (loquet)", "Soft compression spring: two Ø 13 to 16, 45 mm long (bolts), one Ø 8 to 10, 35 mm long (latch)", "Un assortiment de ressorts suffit", "An assortment box of springs will do"),
     ("Q23", 2, "Vis M5 × 20 tête hexagonale en acier zingué, surtout pas en inox (loquets des portes)", "M5 × 20 hex screw in zinc-plated steel, never stainless (door latches)", "", ""),
     ("Q24", 2, "Aimant néodyme rond Ø 20 × 10 (clé des portes)", "Round neodymium magnet Ø 20 × 10 (door key)", "", ""),
-    ("Q25", 1, "Contreplaqué de 3 mm, 800 × 300 (joues et fond du pupitre)", "3 mm plywood, 800 × 300 (panel cheeks and bottom)", "", ""),
+    ("Q25", 1, "Contreplaqué de 3 mm, 800 × 300 (joues et fond du pupitre, baguette du côté droit)", "3 mm plywood, 800 × 300 (panel cheeks and bottom, top strip of the right side)", "", ""),
     ("Q26", 1, "Joint brosse adhésif de 10 mm, brun, 0,5 m (dessus du pupitre)", "10 mm self-adhesive brush seal, brown, 0.5 m (panel top)", "", ""),
     ("Q27", 8, "Vis à bois 4 × 20 (coulisses, à travers leur cale)", "4 × 20 wood screw (slides, through their spacer)", "", ""),
 ]
@@ -127,25 +127,14 @@ def printed():
     big -= Pos(0, 0, LG - 3) * Cone(P.HUB_BORE / 2, P.HUB_BORE / 2 + 3, 3, align=C0)
     for a, b in P.HUB_SCREWS_G:
         big -= csk(a, b, P.FLANGE)
-    # moyeu plein : trou M10, logement de l'ecrou au bout
-    small = Cylinder(36, P.FLANGE, align=C0) + Cylinder((P.HUB_R - 0.5) / 2, LG, align=C0) - Cylinder(5.2, 60, align=C0)
-    small -= Pos(0, 0, LG - 8.5) * extrude(RegularPolygon(17.4 / 2, 6, major_radius=False), 20)
+    # disque de l'axe, cote droit : cinq vis a bois, la vis M8 du verin, un clou au centre
+    small = Cylinder((P.HUB_R - 0.5) / 2, LG, align=C0) - Cylinder(2.1, 60, align=C0) - Pos(P.STRUT_B[1], P.STRUT_B[0], 0) * Cylinder(4.2, 60, align=C0)
     for a, b in P.HUB_SCREWS_D:
         small -= csk(a, b, P.FLANGE)
-    spacer = Cylinder(10, 15, align=C0) - Cylinder(4.2, 30, align=C0)
     # couvercle du canal, et cadre de la sortie des cables (il s'emboite dans la joue)
-    lid = Box(2 * P.CW2 - 2, P.CTOP - 46.5, 3, align=C0)
+    lid = extrude(Polygon(*[(-a, b) for a, b in P.CANAL_LID], align=None), 3, dir=(0, 0, 1))      # face visible sur le plateau
     w, h = P.OUTLET[1][0] - P.OUTLET[0][0], P.OUTLET[2][1] - P.OUTLET[0][1]
     out = Box(w + 12, h + 4, 2, align=C0) + Box(w - 0.6, h - 0.6, 11, align=C0) - Box(w - 6, h - 6, 40, align=C0)
-    # volet du cote droit : la plaque se pose face visible sur le plateau ; le support porte l'axe (tige Ø 3)
-    fw, fl = 33.0, P.MOUTH[1] - 0.6 - P.FLAP[0]
-    flap = Pos(fl / 2 + 0.6, 0, 0) * Box(fl - 1.2, fw, 3, align=C0) + Pos(2.5, 1.0, 0) * Box(5, 18.6, 3, align=C0) + Pos(0, 1.0, 3) * Rot(90, 0, 0) * Cylinder(3, 18.6) + Pos(0, 1.0, 0) * Box(3, 18.6, 3, align=C0)
-    flap -= Pos(0, 0, 3) * Rot(90, 0, 0) * Cylinder(1.6, 60)
-    hold = Box(P.FLAP[0] - P.MOUTH[0] + 3 - 0.2, P.CORE + P.LIN - 0.6, 12, align=C0)
-    ox = (P.FLAP[0] - P.MOUTH[0] + 3 - 0.2) / 2 - 3                      # axe a 3 mm du bord avant du support
-    hold -= Pos(ox, 0, 9) * Rot(90, 0, 0) * Cylinder(3.5, 19.4) + Pos(ox + 5, 0, 5.5) * Box(10, 19.4, 20, align=C0)
-    hold -= Pos(ox, 0, 9) * Rot(90, 0, 0) * Cylinder(1.6, 60)
-    rest = Box(6.8, P.CORE - 0.6, 8.8, align=C0)
     # gabarit : se pose sur le bord (haut du cote ou bas du flanc) ; avant-trous a 45 mm du bord
     A0, d = (Align.CENTER, Align.MIN, Align.MIN), P.PIN_U
     gab = Pos(d / 2, -6, 0) * Box(d + 32, 66, 6, align=A0) + Pos(d / 2, -6, 0) * Box(d + 32, 6, 16, align=A0)
@@ -172,7 +161,7 @@ def printed():
         hs -= Pos(x, 3, h) * Rot(90, 0, 0) * (Cylinder(2.2, 10, align=C0) + Cone(4.3, 2.2, 2.4, align=C0))
     sl = Box(34, 20, 3, align=C0) - Pos(0, 3, 0) * Cylinder(6.2, 10, align=C0)
     sl -= Pos(0, 10, 3) * Rot(45, 0, 0) * Box(40, 2.2, 2.2)              # chant avant adouci : la rampe s'y engage
-    wedge = Box(140, 45, P.OFF, align=C0)
+    wedge = Box(P.WEDGE, 45, P.OFF, align=C0)
     # loquet du pupitre : corps couche sur le dos, col vers le haut ; guide ; bouton
     n0, n1, d0, d1 = 10.4, 25.2, 30.2, 58.0
     lat = Box(26, d1 - d0, n1 - n0, align=C0) + Pos(0, P.KNOB - (d0 + d1) / 2, 0) * Box(10, 10, n1 + 4.5, align=C0)
@@ -201,8 +190,8 @@ def printed():
         key -= Pos(k * P.LATCH_X, 0, 6.7) * Cylinder(10.15, 20, align=C0)
     jig = Box(62, 38, 46, align=C0) - Pos(4, 0, 16) * Box(62, 18.3, 40, align=C0)
     jig -= Pos(-23 + P.LATCH_X - 1.5 - 4, 0, 0) * Cylinder(5.1, 60, align=C0)
-    cap = Cylinder(15, 2, align=C0) - Pos(0, 0, 0.7) * Cylinder(9, 5, align=C0)
-    one = {"moyeu-creux": (big, 1), "moyeu-plein": (small, 1), "entretoise-rotule": (spacer, 1), "couvercle-canal": (lid, 1), "sortie-cables": (out, 1), "volet": (flap, 1), "support-volet": (hold, 1), "cale-volet": (rest, 1), "cache-rotule": (cap, 1), "gabarit-percage": (gab, 1)}
+    cap = Cylinder(15, 2.3, align=C0) - Pos(0, 0, 0.7) * Cylinder(11.6, 5, align=C0)
+    one = {"moyeu-creux": (big, 1), "moyeu-plein": (small, 1), "couvercle-canal": (Rot(0, 0, 90) * lid, 1), "sortie-cables": (out, 1), "cache-ecrou": (cap, 1), "gabarit-percage": (gab, 1)}
     two = {"fourchette-verrou": (fork, 2), "boitier-verrou": (hs, 2), "coulisseau-verrou": (sl, 2), "cale-coulisse": (wedge, 2), "loquet-pupitre": (lat, 1), "guide-loquet": (gd, 1), "bouton-loquet": (btn, 1), "gache-portes": (kp, 1), "bague-loquet": (ring, 2), "cle-aimantee": (key, 1), "guide-porte": (jig, 1)}
     return one, two
 
@@ -214,12 +203,12 @@ def weld(p, tol=0.05, ang=0.3):
     return V, F[(F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 0] != F[:, 2])]
 
 
-def fit(two):
-    """Essai virtuel du verrou : les vraies pieces imprimees, remises a leur place, sur toute la course du pupitre."""
+def fit(one, two):
+    """Essai virtuel : les vraies pieces imprimees, remises a leur place. Le verrou sur toute la course du pupitre, le disque de l'axe et le couvercle du canal."""
     import manifold3d as mf
 
     def man(n, A):
-        V, F = weld(two[n][0])
+        V, F = weld({**one, **two}[n][0])
         A = np.array(A, float)
         V = V @ A[:, :3].T + A[:, 3]
         return mf.Manifold(mf.Mesh(V.astype("f4"), (F if np.linalg.det(A[:, :3]) > 0 else F[:, ::-1]).astype("u4")))
@@ -233,13 +222,22 @@ def fit(two):
         f, b, c = fork.translate((0, 0, s)), bolt.translate(k), slider.translate(k)
         for q, r in ((f, house), (f, b), (f, c), (b, house), (c, house)):
             assert (q ^ r).volume() < 1, ("verrou", s, (q ^ r).volume())
+    # disque : ses trous tombent sur la vis du verin et celles du flanc ; couvercle : dans le canal, devant les cables
+    S = {n: P.solid(P.PARTS[n]) for n in ("joue-D", "flanc-D", "flanc-G", "moyeu-creux-bride", "vis-verin-haut", "ecrou-verin-haut")}
+    disc = man("moyeu-plein", [[0, 0, 1, P.MO], [1, 0, 0, P.AXY], [0, 1, 0, P.AXZ]])
+    lid = man("couvercle-canal", [[0, 0, 1, -P.MO], [-1, 0, 0, P.AXY], [0, -1, 0, P.AXZ]])
+    for q, names in ((disc, ("joue-D", "flanc-D", "vis-verin-haut", "ecrou-verin-haut")), (lid, ("flanc-G", "moyeu-creux-bride"))):
+        for n in names:
+            assert (q ^ S[n]).volume() < 1, (n, (q ^ S[n]).volume())
+    assert abs((disc ^ P.solid(P.PARTS["moyeu-plein"])).volume() / disc.volume() - 1) < 0.02 and abs((lid ^ P.solid(P.PARTS["couvercle-canal"])).volume() / lid.volume() - 1) < 0.02
+    print("disque et couvercle : a leur place")
     print("verrou : les pieces imprimees passent sans se toucher, pupitre de 0 a 200 mm")
 
 
-SPOTS = ([(62, 198), (150, 210), (212, 215), (236, 151), (60, 114), (178, 92), (240, 210), (240, 235), (135, 133), (140, 40)],
+SPOTS = ([(62, 198), (170, 205), (176, 120), (52, 114), (232, 200), (140, 40)],
          [(200, 234), (200, 196), (35, 115), (85, 115), (140, 30), (185, 30), (82, 228), (82, 178), (215, 108), (138, 115), (178, 118), (170, 60), (225, 30), (240, 30), (75, 55), (222, 150)])
-LIGHT = ("gabarit-percage", "cale-coulisse", "guide-porte", "guide-loquet", "cle-aimantee", "fourchette-verrou", "couvercle-canal", "volet")      # pieces qui ne portent presque rien
-PLATES = ("1. Moyeux, câbles, volet, gabarit", "2. Verrous, coulisses, loquets, clé")
+LIGHT = ("gabarit-percage", "cale-coulisse", "guide-porte", "guide-loquet", "cle-aimantee", "fourchette-verrou", "couvercle-canal")      # pieces qui ne portent presque rien
+PLATES = ("1. Moyeux, câbles, gabarit", "2. Verrous, coulisses, loquets, clé")
 
 
 def do_prints():
@@ -250,7 +248,7 @@ def do_prints():
     import bambu
     tmp = Path(tempfile.mkdtemp(prefix="foldcade-"))
     sets, plates = printed(), []
-    fit(sets[1])
+    fit(*sets)
     for parts, places, title in zip(sets, SPOTS, PLATES):
         objs, spots = [], iter(places)
         for n, (p, q) in parts.items():

@@ -26,6 +26,7 @@ qui veut nous rejoindre.
 | [0015](0015-hidden-mechanism.md) | 2026-12-24 | Câbles et vérin cachés dans les côtés | v0.0 | Axe creux pour les câbles, un vérin dans le côté droit ; 16 pages de plans, 29 vérifications |
 | [0016](0016-samsung-monitor.md) | 2026-12-24 | Écran choisi : Samsung S32FG506EU | v0.0 | Traverse, cadre et vérin adaptés ; six câbles, PC et console ; 17 pages de plans |
 | [0017](0017-hidden-lock.md) | 2026-12-24 | Verrous, glissières et loquets cachés | v0.0 | Le pupitre verrouille la borne ; joues sur les glissières ; clé aimantée pour les portes ; 18 pages de plans |
+| [0018](0018-no-flap.md) | 2026-12-24 | Le volet supprimé | v0.0 | Le vérin est vissé sur un disque ; plus de fente, de volet ni de trappe ; 17 pages de plans |
 
 ## Règles
 

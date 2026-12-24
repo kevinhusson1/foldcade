@@ -11,11 +11,11 @@ quincaillerie du commerce. **Aucune pièce en métal à fabriquer.**
 
 | Fonction | À faire en bois | À imprimer | À acheter |
 |---|---|---|---|
-| Axe | | Deux moyeux, dont un creux pour les câbles | Vis à bois, une vis M10 |
+| Axe | | Un moyeu creux pour les câbles, un disque | Vis à bois |
 | Écran | Traverse et tasseaux | | Quatre vis M4 |
 | Étagères | Deux planches | | Vis à bois |
 | Côtés du meuble | Deux panneaux sur des lattes | | Vis à bois |
-| Aide au levage | | Une entretoise | Un vérin à gaz et ses rotules |
+| Aide au levage | | Un cache d'écrou | Un vérin à gaz, deux vis M8 |
 | Câbles | Un canal dans le flanc | Couvercle et sortie | Collier, gaine tressée |
 | Butées | Traverse et tampons | | Vis à bois, feutre |
 | Plaque au sol | Plaque et leviers en contreplaqué | Galets | Vis servant d'axes |
@@ -68,34 +68,35 @@ l'écran passent dans l'axe, là où ils bougent le moins.
 
 ## Les côtés cachent tout
 
-![Ce qui se passe dans les côtés, peau retirée](viewer/iter-0015/renders/dans-les-cotes.jpg)
+![Le vérin dans le côté droit, à mi-course, peau retirée](viewer/iter-0018/renders/verin-mi-course.jpg)
 
 Une fois la borne ouverte, on ne doit voir ni câble ni vérin. Chaque côté du meuble est donc un sandwich
 de 40 mm : une joue, des lattes, une peau. Le mécanisme est dans le creux de 20 mm.
 
 - **À gauche, les câbles.** L'axe est un tube imprimé de 80 mm. Les câbles le traversent et se balancent
   dans le creux pendant la rotation. Au plus serré, ils tournent avec un rayon de 6 cm.
-- **À droite, l'aide au levage.** Un seul vérin à gaz, court, dont la rotule reste sous le bord du meuble.
-  Un petit volet ferme la fente par où elle passe.
+- **À droite, l'aide au levage.** Un seul vérin à gaz, court, vissé sur le disque imprimé qui sert d'axe. Il
+  ne sort jamais du meuble : pas de fente, pas de volet, rien qui bouge sur le dessus.
 
 ## L'aide au levage
 
 | | Sans aide | Avec le vérin |
 |---|---|---|
-| Effort maximal à la casquette | 97 N, environ 10 kg | **52 N, environ 5,3 kg** |
-| Borne droite | Tient seule | Tient seule, mais 1 kg de traction la ramène : le pupitre sorti la bloque |
+| Effort maximal à la casquette | 97 N, environ 10 kg | **64 N, environ 6,5 kg** |
+| Borne droite | Tient seule | Tient seule, mais moins de 2 kg de traction la ramènent : le pupitre sorti la bloque |
 | Borne rangée | Reste en bas | Reste en bas, retenue par les portes |
 
-- **Vérin** : 700 N, 120 mm de course, environ 326 mm entre rotules, tube de 18 mm au plus.
-- **Sur la borne** : rotule 38 mm derrière l'axe et 30 mm au-dessus.
-- **Sur le meuble** : rotule 185 mm devant l'axe et 185 mm au-dessous.
+- **Vérin** : 800 N, 80 mm de course, 245 mm d'axe en axe, tube de 18 mm au plus, embouts plats percés.
+- **Sur la borne** : vis M8 à 25 mm derrière l'axe et 17 mm au-dessus.
+- **Sur le meuble** : vis M8 à 185 mm devant l'axe et 107 mm au-dessous.
+- Plus près de l'axe, le vérin aide un peu moins : 1,2 kg de plus à la main, pour un dessus qui ne bouge pas.
 - Le calcul complet est dans `hardware/cad/wood-prototype/check.py` : on y mettra les masses pesées. Le
   premier calcul, avec deux vérins, reste dans `hardware/cad/lift-assist/`.
 
 ### Précautions
 - Pesez la partie qui bascule, puis choisissez la force : un vérin trop fort ferait remonter la borne
   toute seule.
-- Pupitre sorti avant de poser ou de retirer le vérin : la borne est alors bloquée. Il pousse avec 70 kg.
+- Pupitre sorti avant de poser ou de retirer le vérin : la borne est alors bloquée. Il pousse avec 80 kg.
 - Un vérin s'use. Sans lui, l'effort revient à 10 kg : la borne doit rester manœuvrable à deux.
 
 ## Le verrouillage

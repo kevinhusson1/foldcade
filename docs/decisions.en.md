@@ -61,15 +61,17 @@ the [project evolution](evolution.en.md).
 | D46 | Double sandwich sides: two 10 mm panels on strips, with nothing to carve | Hide the mechanism with simple cuts | AI, approved by the owner | [0015](journal/0015-hidden-mechanism.en.md) | In force, replaces D42 |
 | D47 | **The cables run through the axle, a hollow tube** | They no longer show and move very little | Owner | [0015](journal/0015-hidden-mechanism.en.md) | In force, replaces D44 |
 | D48 | A short tube on the left, not one from side to side | The panel drawer slides at axle height | AI, approved by the owner | [0015](journal/0015-hidden-mechanism.en.md) | In force |
-| D49 | A single 800 N strut, hidden on the right, instead of two 250 N ones | One side for the force, one side for the cables | AI, approved by the owner | [0015](journal/0015-hidden-mechanism.en.md) | In force |
-| D50 | A flap and a brush seal hide the slot and the gap from above; the half ring stays behind the flank | The half ring still showed with the arcade open | Owner's request, AI's solution | [0015](journal/0015-hidden-mechanism.en.md) | In force |
+| D49 | A single 800 N strut, hidden on the right, instead of two 250 N ones | One side for the force, one side for the cables | AI, approved by the owner | [0015](journal/0015-hidden-mechanism.en.md) | In force, 80 mm stroke since D58 |
+| D50 | A flap and a brush seal hide the slot and the gap from above; the half ring stays behind the flank | The half ring still showed with the arcade open | Owner's request, AI's solution | [0015](journal/0015-hidden-mechanism.en.md) | Flap dropped by D58; brush seal kept |
 | D51 | **Samsung Odyssey G5 S32FG506EU monitor** | Flat, 715 mm wide, 3.6 kg, external power supply, sold in France | Owner, among four models suggested by the AI | [0016](journal/0016-samsung-monitor.en.md) | In force |
 | D52 | The PC and the console stay plugged in together: DisplayPort and HDMI, so six cables in the axle | The monitor has only one socket of each; nothing to swap | AI, approved by the owner | [0016](journal/0016-samsung-monitor.en.md) | In force |
 | D53 | The sound leaves from the monitor's headphone jack to the amplifier | It works for the PC and the console, with no extra cable in the axle | AI | [0016](journal/0016-samsung-monitor.en.md) | Suggested |
 | D54 | **Bolts hidden in the arcade, driven by the panel** | The two pins showed on the sides, and could be forgotten | Owner's request, AI's solution | [0017](journal/0017-hidden-lock.en.md) | In force, replaces the pins |
 | D55 | A 3 mm cheek, a brush seal and a bottom hide the slides and wires of the panel | Metal showed from the side and from above | Suggested by the AI, approved by the owner | [0017](journal/0017-hidden-lock.en.md) | In force |
 | D56 | The doors lock with two screws hidden in their edge, lifted by a magnetic key | Without pins, only the doors hold the stowed arcade | Principle approved by the owner, AI's solution | [0017](journal/0017-hidden-lock.en.md) | In force, to be tried |
-| D57 | An orange knob in the middle of the strip releases the panel; the USB port moves 11 cm sideways | The former barrel bolt was out of reach | AI | [0017](journal/0017-hidden-lock.en.md) | Suggested |
+| D57 | An orange knob in the middle of the strip releases the panel; the USB port moves 11 cm sideways | The former barrel bolt was out of reach | AI, approved by the owner | [0017](journal/0017-hidden-lock.en.md) | In force |
+| D58 | **Nothing opens or moves on top during the flip**: the strut is screwed to a disc that serves as the axle, 30 mm from the centre | The flap moved oddly and complicated the whole | Owner's request, AI's solution | [0018](journal/0018-no-flap.en.md) | In force, replaces the flap of D50 |
+| D59 | A strut with flat ends, held by two M8 screws; the right side is closed last, with no hatch | Fewer parts; the hatch gave no access to the top of the strut | AI | [0018](journal/0018-no-flap.en.md) | In force |
 
 ## Changes of mind
 
@@ -97,6 +99,8 @@ What changed along the way, and why.
 | 0017 | Two pins pushed in from the sides (D26), **suggested by the AI** for simplicity | The owner finds it a pity to see them | Back to the panel-driven lock of step 0008, simplified (D54) |
 | 0017 | A barrel bolt behind the button strip, **a mistake by the AI** since step 0010 | It could not be reached, and it touched the USB port | A printed latch, with a knob (D57) |
 | 0017 | An off-the-shelf magnetic latch on the doors, **suggested by the AI** | It screws to the inner face, which ends up outside when the door is folded back | Screws hidden in the edge (D56) |
+| 0018 | A flap that lifts during the flip (D50), **suggested by the AI** | The owner finds the motion odd, and one thing too many | The strut moves closer to the axle: no slot left to hide (D58) |
+| 0018 | The strut fitted through a hatch, **a mistake by the AI** since step 0015 | It would have to be compressed by 16 mm by hand, while it pushes with 70 kgf | Hole drilled at the actual place of the extended strut, side open (D59) |
 
 ## What the AI suggested
 
@@ -115,6 +119,7 @@ What changed along the way, and why.
 | 0015 | 80 mm hollow axle, one short strut in the right side, sandwich sides | Approved: "ok, I approve" |
 | 0016 | Four 32-inch monitors: Samsung S32FG506EU, LG 32G620B, LG 32GS75Q, iiyama GB3272QSU | Samsung chosen |
 | 0017 | Panel-driven lock, magnetic child lock on the doors, hidden slides | Approved: "yes, I approve" |
+| 0018 | Strut attached to a disc, no slot and no flap, for 1.2 kgf more effort | Approved: "yes, go ahead" |
 
 ## Open questions
 
@@ -122,4 +127,4 @@ What changed along the way, and why.
 - 6 or 8 buttons per player?
 - Sound from the monitor's headphone jack (D53)?
 - Does the monitor switch from the PC to the console by itself? To be tried before closing the back
-- Is the orange panel knob (D57) all right?
+- Does the chosen strut leave enough room in the 20 mm hollow? To be measured before closing the side

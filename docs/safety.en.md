@@ -16,10 +16,10 @@
 
 - Folding parts are heavy: use damped, rated gas struts/hinges and a mechanical lock.
 - Check for pinch points; no finger gap in the moving range.
-- **Gas strut**: the one of the [prototype](wood-prototype.md) pushes with 70 kgf. Pull the panel out,
+- **Gas strut**: the one of the [prototype](wood-prototype.md) pushes with 80 kgf. Pull the panel out,
   which locks the arcade, before fitting or removing it; never drill or heat it. Do not remove the monitor while it is in
   place: lighter, the arcade can move by itself.
-- **Bolts**: the arcade is only locked with the panel out. Never leave it upright with the panel in: a 1 kgf pull
+- **Bolts**: the arcade is only locked with the panel out. Never leave it upright with the panel in: a pull of less than 2 kgf
   is enough to bring it down. Once stowed, the doors hold it.
 - **Magnets**: those of the key pinch fingers and are dangerous if swallowed. Keep the key out of children's
   reach, away from pacemakers.

@@ -33,20 +33,19 @@ AE,Side strip,10,937,40,4
 AF,Side strip,10,372,60,4
 AG,Side strip,10,372,30,8
 AH,Side strip,10,372,25,2
-AI,Strut hatch,10,67,63,1
-AJ,Door top strip,10,375,10,2
-AK,Foot (10 offcut + felt),10,60,60,4
-AL,Side strip,10,127,25,2
-AM,Plate nose,10,250,12,2
-AN,Side strip,10,107,25,2
-AO,Side strip,10,47,45,2
-AP,Panel bottom,3,647,213.5,1
-AQ,Panel cheek (hides the slide),3,210,68.8,2
-AR,20 × 20 batten,20,617,20,2
-AR,20 × 20 batten,20,305,20,2
-AR,20 × 20 batten,20,300,20,2
-AR,20 × 20 batten,20,242.3,20,2
-AR,20 × 20 batten,20,240,20,2
-AR,20 × 20 batten,20,160,20,2
-AR,20 × 20 batten,20,32,20,2
-AR,20 × 20 batten,20,30,20,2
+AI,Door top strip,10,375,10,2
+AJ,Foot (10 offcut + felt),10,60,60,4
+AK,Side strip,10,152,22,2
+AL,Plate nose,10,250,12,2
+AM,Side strip,10,130,22,2
+AN,Panel bottom,3,647,213.5,1
+AO,Panel cheek (hides the slide),3,210,68.8,2
+AP,"Top strip, right side",3,372,20,1
+AQ,20 × 20 batten,20,617,20,2
+AQ,20 × 20 batten,20,305,20,2
+AQ,20 × 20 batten,20,300,20,2
+AQ,20 × 20 batten,20,242.3,20,2
+AQ,20 × 20 batten,20,240,20,2
+AQ,20 × 20 batten,20,160,20,2
+AQ,20 × 20 batten,20,32,20,2
+AQ,20 × 20 batten,20,30,20,2

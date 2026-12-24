@@ -34,6 +34,7 @@ Who decided what, and what changed minds: the [decision register](decisions.en.m
 | **0015** 32-inch prototype, everything hidden | ![0015, closed cabinet](viewer/iter-0015/renders/meuble.jpg) | ![0015, transformation](viewer/iter-0015/renders/retournement.jpg) | ![0015, in play](viewer/iter-0015/renders/borne.jpg) |
 | **0016** 32-inch prototype, Samsung monitor | ![0016, closed cabinet](viewer/iter-0016/renders/meuble.jpg) | ![0016, transformation](viewer/iter-0016/renders/retournement.jpg) | ![0016, in play](viewer/iter-0016/renders/borne.jpg) |
 | **0017** 32-inch prototype, hidden locks and slides | ![0017, closed cabinet](viewer/iter-0017/renders/meuble.jpg) | ![0017, transformation](viewer/iter-0017/renders/retournement.jpg) | ![0017, in play](viewer/iter-0017/renders/borne.jpg) |
+| **0018** 32-inch prototype, no flap | ![0018, closed cabinet](viewer/iter-0018/renders/meuble.jpg) | ![0018, transformation](viewer/iter-0018/renders/retournement.jpg) | ![0018, in play](viewer/iter-0018/renders/borne.jpg) |
 
 ## Step by step
 
@@ -59,6 +60,7 @@ documentation site; on GitHub, the link shows their code.
 | [0015](journal/0015-hidden-mechanism.en.md) | 32-inch wooden prototype, cables and strut hidden inside the sides | The axle is a tube the cables run through. A single strut is enough | [Open](viewer/iter-0015/index.html) | [iter-0015](https://github.com/kevinhusson1/foldcade/tree/iter-0015) |
 | [0016](journal/0016-samsung-monitor.en.md) | Monitor chosen, drawings adapted to the Samsung S32FG506EU | A light monitor with an external power supply makes everything simpler | [Open](viewer/iter-0016/index.html) | [iter-0016](https://github.com/kevinhusson1/foldcade/tree/iter-0016) |
 | [0017](journal/0017-hidden-lock.en.md) | Locks, slides and latches hidden | The panel locks the arcade by itself; a magnetic key opens the doors | [Open](viewer/iter-0017/index.html) | [iter-0017](https://github.com/kevinhusson1/foldcade/tree/iter-0017) |
+| [0018](journal/0018-no-flap.en.md) | The flap removed, the strut on a disc | Moving the strut closer to the axle removes the slot, the flap and the hatch | [Open](viewer/iter-0018/index.html) | [iter-0018](https://github.com/kevinhusson1/foldcade/tree/iter-0018) |
 
 ## Ideas set aside, but kept
 
@@ -87,11 +89,13 @@ Ready to edit:
 - the animations of steps [0008](viewer/iter-0008/renders/sequence.gif),
   [0009](viewer/iter-0009/renders/sequence.gif), [0010](viewer/iter-0010/renders/sequence.gif),
   [0013](viewer/iter-0013/renders/sequence.gif), [0014](viewer/iter-0014/renders/sequence.gif),
-  [0015](viewer/iter-0015/renders/sequence.gif), [0016](viewer/iter-0016/renders/sequence.gif) and
-  [0017](viewer/iter-0017/renders/sequence.gif), and the cables in motion:
+  [0015](viewer/iter-0015/renders/sequence.gif), [0016](viewer/iter-0016/renders/sequence.gif),
+  [0017](viewer/iter-0017/renders/sequence.gif) and [0018](viewer/iter-0018/renders/sequence.gif), and the cables in motion:
   [before](viewer/iter-0014/renders/cables.gif), [after](viewer/iter-0015/renders/cables.gif);
 - the hidden lock, [before and after](viewer/iter-0017/renders/croquis-dehors.jpg), then
   [in section](viewer/iter-0017/renders/croquis-coupe.jpg) (labels in French);
+- the flap removed, [before and after](viewer/iter-0018/renders/croquis-sans-volet.jpg) (labels in French), and
+  the [strut in motion](viewer/iter-0018/renders/verin.gif);
 - the 3D views, to screen-record: they play the opening, the stowing and the assembly. To open them
   without the site, download the repository and double-click `docs/viewer/iter-NNNN/index.html`
   (internet connection needed);
