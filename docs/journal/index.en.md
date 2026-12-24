@@ -24,6 +24,7 @@ project's memory and the entry point for anyone who wants to join.
 | [0014](0014-32-inch-wood-prototype.md) | 2026-12-24 | 32-inch wooden prototype, exposed mechanism | v0.0 | Full drawings, then **set aside**: cables and struts show when the arcade is open |
 | [0015](0015-hidden-mechanism.md) | 2026-12-24 | Cables and strut hidden inside the sides | v0.0 | Hollow axle for the cables, one strut in the right side; 16 pages of drawings, 29 checks |
 | [0016](0016-samsung-monitor.md) | 2026-12-24 | Monitor chosen: Samsung S32FG506EU | v0.0 | Crossbar, frame and strut adapted; six cables, PC and console; 17 pages of drawings |
+| [0017](0017-hidden-lock.md) | 2026-12-24 | Locks, slides and latches hidden | v0.0 | The panel locks the arcade; cheeks over the slides; magnetic key for the doors; 18 pages of drawings |
 
 ## Rules
 

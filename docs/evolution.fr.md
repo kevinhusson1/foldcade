@@ -11,7 +11,7 @@ quand l'idée a été écartée.
 | 1. Idée et besoin | 0001 à 0003 | Terminée |
 | 2. Conception de la transformation | 0004 à 0007 | Terminée : la borne se retourne par l'avant |
 | 3. Maquette imprimée au 1:5 | 0008 et 0009 | Remplacée par la 0013, jamais imprimée |
-| 4. Prototype en bois, échelle 1 | 0010, 0014 à 0016 | Plans prêts en 32 pouces, mécanisme caché ; à construire |
+| 4. Prototype en bois, échelle 1 | 0010, 0014 à 0017 | Plans prêts en 32 pouces, mécanisme et verrous cachés ; à construire |
 | 5. Nouvelle borne de 32 pouces | 0012 et 0013 | Silhouette choisie, maquette prête à imprimer |
 | 6. Version finale | À venir | Dépend des essais du prototype |
 
@@ -33,6 +33,7 @@ Qui a décidé quoi, et ce qui a fait changer d'avis : le [registre des décisio
 | **0014** Prototype 32 pouces, mécanisme apparent (écarté) | ![0014, meuble fermé](viewer/iter-0014/renders/meuble.jpg) | ![0014, transformation](viewer/iter-0014/renders/retournement.jpg) | ![0014, en jeu](viewer/iter-0014/renders/borne.jpg) |
 | **0015** Prototype 32 pouces, tout est caché | ![0015, meuble fermé](viewer/iter-0015/renders/meuble.jpg) | ![0015, transformation](viewer/iter-0015/renders/retournement.jpg) | ![0015, en jeu](viewer/iter-0015/renders/borne.jpg) |
 | **0016** Prototype 32 pouces, écran Samsung | ![0016, meuble fermé](viewer/iter-0016/renders/meuble.jpg) | ![0016, transformation](viewer/iter-0016/renders/retournement.jpg) | ![0016, en jeu](viewer/iter-0016/renders/borne.jpg) |
+| **0017** Prototype 32 pouces, verrous et glissières cachés | ![0017, meuble fermé](viewer/iter-0017/renders/meuble.jpg) | ![0017, transformation](viewer/iter-0017/renders/retournement.jpg) | ![0017, en jeu](viewer/iter-0017/renders/borne.jpg) |
 
 ## Étape par étape
 
@@ -57,6 +58,7 @@ depuis le site de documentation ; sur GitHub, le lien montre leur code.
 | [0014](journal/0014-32-inch-wood-prototype.fr.md) | Prototype en bois 32 pouces, deux vérins et boucle de câbles apparents | Tout fonctionne par le calcul, mais rien ne doit se voir borne ouverte | [Ouvrir](viewer/iter-0014/index.html) | [iter-0014](https://github.com/kevinhusson1/foldcade/tree/iter-0014) |
 | [0015](journal/0015-hidden-mechanism.fr.md) | Prototype en bois 32 pouces, câbles et vérin cachés dans les côtés | L'axe est un tube : les câbles passent dedans. Un seul vérin suffit | [Ouvrir](viewer/iter-0015/index.html) | [iter-0015](https://github.com/kevinhusson1/foldcade/tree/iter-0015) |
 | [0016](journal/0016-samsung-monitor.fr.md) | Écran choisi, plans adaptés au Samsung S32FG506EU | Un écran léger, à alimentation externe, simplifie tout | [Ouvrir](viewer/iter-0016/index.html) | [iter-0016](https://github.com/kevinhusson1/foldcade/tree/iter-0016) |
+| [0017](journal/0017-hidden-lock.fr.md) | Verrous, glissières et loquets cachés | Le pupitre verrouille la borne tout seul ; une clé aimantée ouvre les portes | [Ouvrir](viewer/iter-0017/index.html) | [iter-0017](https://github.com/kevinhusson1/foldcade/tree/iter-0017) |
 
 ## Idées écartées, mais conservées
 
@@ -85,8 +87,11 @@ Déjà prêts à monter :
 - les animations des étapes [0008](viewer/iter-0008/renders/sequence.gif),
   [0009](viewer/iter-0009/renders/sequence.gif), [0010](viewer/iter-0010/renders/sequence.gif),
   [0013](viewer/iter-0013/renders/sequence.gif), [0014](viewer/iter-0014/renders/sequence.gif),
-  [0015](viewer/iter-0015/renders/sequence.gif) et [0016](viewer/iter-0016/renders/sequence.gif), et les câbles en mouvement :
+  [0015](viewer/iter-0015/renders/sequence.gif), [0016](viewer/iter-0016/renders/sequence.gif) et
+  [0017](viewer/iter-0017/renders/sequence.gif), et les câbles en mouvement :
   [avant](viewer/iter-0014/renders/cables.gif), [après](viewer/iter-0015/renders/cables.gif) ;
+- le verrou caché, [avant et après](viewer/iter-0017/renders/croquis-dehors.jpg), puis
+  [en coupe](viewer/iter-0017/renders/croquis-coupe.jpg) ;
 - les vues 3D, à filmer à l'écran : elles jouent l'ouverture, la fermeture et le montage. Pour les
   ouvrir sans le site, téléchargez le dépôt et double-cliquez sur `docs/viewer/iter-NNNN/index.html`
   (connexion internet nécessaire) ;

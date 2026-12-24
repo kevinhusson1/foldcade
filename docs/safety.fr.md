@@ -20,9 +20,13 @@
 - Les parties repliables sont lourdes : utilisez des vérins/charnières dimensionnés,
   amortis, et un verrouillage mécanique.
 - Vérifiez les points de pincement ; aucun passage de doigt dans la zone de mouvement.
-- **Vérin à gaz** : celui du [prototype](wood-prototype.md) pousse avec 70 kg. Bloquez la borne avec ses
-  deux broches avant de le poser ou de le retirer, ne le percez pas, ne le chauffez pas. Ne démontez pas
+- **Vérin à gaz** : celui du [prototype](wood-prototype.md) pousse avec 70 kg. Sortez le pupitre, qui
+  bloque la borne, avant de le poser ou de le retirer, ne le percez pas, ne le chauffez pas. Ne démontez pas
   l'écran tant qu'il est en place : allégée, la borne peut bouger seule.
+- **Verrous** : la borne n'est bloquée que pupitre sorti. Ne la laissez jamais debout pupitre rentré : 1 kg de
+  traction suffit à la ramener. Rangée, ce sont les portes qui la retiennent.
+- **Aimants** : ceux de la clé pincent les doigts et sont dangereux s'ils sont avalés. Rangez la clé hors de
+  portée des enfants, loin d'un stimulateur cardiaque.
 - **Câbles** : ils traversent l'axe et bougent à chaque ouverture. Câbles souples, sans tension, rayon de
   5 cm au moins ; contrôlez la gaine après vingt retournements, puis chaque année.
 - Stabilité : la borne ne doit basculer ni ouverte, ni fermée, ni quand on s'appuie

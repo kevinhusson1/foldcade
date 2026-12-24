@@ -6,11 +6,11 @@ D,Floor,18,770,472,1
 E,Deck (cabinet top),18,724,437,1
 F,Shelf,18,770,200,2
 G,Screen crossbar (VESA),18,724,200,1
-H,Panel box rail,18,662,59,2
+H,Panel box rail,18,648,56,2
 I,"Rear rail (stop, arcade upright)",18,770,40,1
-J,Panel front,18,716,37,1
-K,Panel box side,18,399,58.9,2
-L,Rail under the floor,18,770,29,2
+J,Panel front,18,714,37,1
+K,Rail under the floor,18,770,29,2
+L,Panel box side,18,344,58.9,2
 M,Plate bar,18,600,30,2
 N,"Pad (stop, arcade stowed)",18,60,40,2
 O,Cabinet back,10,937,850,1
@@ -22,9 +22,9 @@ T,Screen frame,10,724,439,1
 U,Floor plate,10,600,462,1
 V,Marquee top,10,724,361.2,1
 W,Underside of the marquee (speakers),10,724,306.8,1
-X,"Panel top, controls",10,698,213,1
+X,"Panel top, controls",10,714,213,1
 Y,Inner shelf,10,724,204,1
-Z,"Panel top, flat part",10,698,203.5,1
+Z,"Panel top, flat part",10,704,203.5,1
 AA,Light-up marquee,10,724,105.3,1
 AB,Button strip,10,724,101,1
 AC,Side strip,10,937,60,4
@@ -33,17 +33,20 @@ AE,Side strip,10,937,40,4
 AF,Side strip,10,372,60,4
 AG,Side strip,10,372,30,8
 AH,Side strip,10,372,25,2
-AI,Plate nose,10,600,12,1
-AJ,Strut hatch,10,67,63,1
-AK,Door top strip,10,375,10,2
-AL,Foot (10 offcut + felt),10,60,60,4
-AM,Side strip,10,127,25,2
+AI,Strut hatch,10,67,63,1
+AJ,Door top strip,10,375,10,2
+AK,Foot (10 offcut + felt),10,60,60,4
+AL,Side strip,10,127,25,2
+AM,Plate nose,10,250,12,2
 AN,Side strip,10,107,25,2
 AO,Side strip,10,47,45,2
-AP,20 × 20 batten,20,617,20,2
-AP,20 × 20 batten,20,305,20,2
-AP,20 × 20 batten,20,242.3,20,2
-AP,20 × 20 batten,20,240,20,2
-AP,20 × 20 batten,20,160,20,2
-AP,20 × 20 batten,20,32,20,2
-AP,20 × 20 batten,20,30,20,2
+AP,Panel bottom,3,647,213.5,1
+AQ,Panel cheek (hides the slide),3,210,68.8,2
+AR,20 × 20 batten,20,617,20,2
+AR,20 × 20 batten,20,305,20,2
+AR,20 × 20 batten,20,300,20,2
+AR,20 × 20 batten,20,242.3,20,2
+AR,20 × 20 batten,20,240,20,2
+AR,20 × 20 batten,20,160,20,2
+AR,20 × 20 batten,20,32,20,2
+AR,20 × 20 batten,20,30,20,2

@@ -11,7 +11,7 @@ was set aside.
 | 1. Idea and needs | 0001 to 0003 | Done |
 | 2. Designing the transformation | 0004 to 0007 | Done: the arcade flips forward |
 | 3. Printed 1:5 scale model | 0008 and 0009 | Replaced by 0013, never printed |
-| 4. Wooden prototype, full size | 0010, 0014 to 0016 | 32-inch drawings ready, mechanism hidden; to be built |
+| 4. Wooden prototype, full size | 0010, 0014 to 0017 | 32-inch drawings ready, mechanism and locks hidden; to be built |
 | 5. New 32-inch arcade | 0012 and 0013 | Outline chosen, scale model ready to print |
 | 6. Final version | To come | Depends on the prototype tests |
 
@@ -33,6 +33,7 @@ Who decided what, and what changed minds: the [decision register](decisions.en.m
 | **0014** 32-inch prototype, exposed mechanism (set aside) | ![0014, closed cabinet](viewer/iter-0014/renders/meuble.jpg) | ![0014, transformation](viewer/iter-0014/renders/retournement.jpg) | ![0014, in play](viewer/iter-0014/renders/borne.jpg) |
 | **0015** 32-inch prototype, everything hidden | ![0015, closed cabinet](viewer/iter-0015/renders/meuble.jpg) | ![0015, transformation](viewer/iter-0015/renders/retournement.jpg) | ![0015, in play](viewer/iter-0015/renders/borne.jpg) |
 | **0016** 32-inch prototype, Samsung monitor | ![0016, closed cabinet](viewer/iter-0016/renders/meuble.jpg) | ![0016, transformation](viewer/iter-0016/renders/retournement.jpg) | ![0016, in play](viewer/iter-0016/renders/borne.jpg) |
+| **0017** 32-inch prototype, hidden locks and slides | ![0017, closed cabinet](viewer/iter-0017/renders/meuble.jpg) | ![0017, transformation](viewer/iter-0017/renders/retournement.jpg) | ![0017, in play](viewer/iter-0017/renders/borne.jpg) |
 
 ## Step by step
 
@@ -57,6 +58,7 @@ documentation site; on GitHub, the link shows their code.
 | [0014](journal/0014-32-inch-wood-prototype.en.md) | 32-inch wooden prototype with exposed struts and cable loop | It all works on paper, but nothing may show when the arcade is open | [Open](viewer/iter-0014/index.html) | [iter-0014](https://github.com/kevinhusson1/foldcade/tree/iter-0014) |
 | [0015](journal/0015-hidden-mechanism.en.md) | 32-inch wooden prototype, cables and strut hidden inside the sides | The axle is a tube the cables run through. A single strut is enough | [Open](viewer/iter-0015/index.html) | [iter-0015](https://github.com/kevinhusson1/foldcade/tree/iter-0015) |
 | [0016](journal/0016-samsung-monitor.en.md) | Monitor chosen, drawings adapted to the Samsung S32FG506EU | A light monitor with an external power supply makes everything simpler | [Open](viewer/iter-0016/index.html) | [iter-0016](https://github.com/kevinhusson1/foldcade/tree/iter-0016) |
+| [0017](journal/0017-hidden-lock.en.md) | Locks, slides and latches hidden | The panel locks the arcade by itself; a magnetic key opens the doors | [Open](viewer/iter-0017/index.html) | [iter-0017](https://github.com/kevinhusson1/foldcade/tree/iter-0017) |
 
 ## Ideas set aside, but kept
 
@@ -85,8 +87,11 @@ Ready to edit:
 - the animations of steps [0008](viewer/iter-0008/renders/sequence.gif),
   [0009](viewer/iter-0009/renders/sequence.gif), [0010](viewer/iter-0010/renders/sequence.gif),
   [0013](viewer/iter-0013/renders/sequence.gif), [0014](viewer/iter-0014/renders/sequence.gif),
-  [0015](viewer/iter-0015/renders/sequence.gif) and [0016](viewer/iter-0016/renders/sequence.gif), and the cables in motion:
+  [0015](viewer/iter-0015/renders/sequence.gif), [0016](viewer/iter-0016/renders/sequence.gif) and
+  [0017](viewer/iter-0017/renders/sequence.gif), and the cables in motion:
   [before](viewer/iter-0014/renders/cables.gif), [after](viewer/iter-0015/renders/cables.gif);
+- the hidden lock, [before and after](viewer/iter-0017/renders/croquis-dehors.jpg), then
+  [in section](viewer/iter-0017/renders/croquis-coupe.jpg) (labels in French);
 - the 3D views, to screen-record: they play the opening, the stowing and the assembly. To open them
   without the site, download the repository and double-click `docs/viewer/iter-NNNN/index.html`
   (internet connection needed);

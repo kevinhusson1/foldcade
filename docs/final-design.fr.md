@@ -19,7 +19,9 @@ quincaillerie du commerce. **Aucune pièce en métal à fabriquer.**
 | Câbles | Un canal dans le flanc | Couvercle et sortie | Collier, gaine tressée |
 | Butées | Traverse et tampons | | Vis à bois, feutre |
 | Plaque au sol | Plaque et leviers en contreplaqué | Galets | Vis servant d'axes |
-| Loquet | | Loquet et bouton | Un ressort |
+| Verrou caché | | Fourchettes, boîtiers, coulisseaux | Deux vis M12, deux ressorts |
+| Pupitre | Caisson, joues et fond de 3 mm | Loquet, cales | Glissières, une vis M8, un ressort |
+| Portes | | Gâche, bagues, clé | Deux vis M5, deux aimants |
 
 ## Tenir l'écran de 32 pouces
 
@@ -81,8 +83,8 @@ de 40 mm : une joue, des lattes, une peau. Le mécanisme est dans le creux de 20
 | | Sans aide | Avec le vérin |
 |---|---|---|
 | Effort maximal à la casquette | 97 N, environ 10 kg | **52 N, environ 5,3 kg** |
-| Borne droite | Tient seule | Tient seule, mais 1 kg de traction la ramène : les broches la bloquent |
-| Borne rangée | Reste en bas | Reste en bas |
+| Borne droite | Tient seule | Tient seule, mais 1 kg de traction la ramène : le pupitre sorti la bloque |
+| Borne rangée | Reste en bas | Reste en bas, retenue par les portes |
 
 - **Vérin** : 700 N, 120 mm de course, environ 326 mm entre rotules, tube de 18 mm au plus.
 - **Sur la borne** : rotule 38 mm derrière l'axe et 30 mm au-dessus.
@@ -93,10 +95,16 @@ de 40 mm : une joue, des lattes, une peau. Le mécanisme est dans le creux de 20
 ### Précautions
 - Pesez la partie qui bascule, puis choisissez la force : un vérin trop fort ferait remonter la borne
   toute seule.
-- Broches enfilées avant de poser ou de retirer le vérin : il pousse avec 70 kg.
+- Pupitre sorti avant de poser ou de retirer le vérin : la borne est alors bloquée. Il pousse avec 70 kg.
 - Un vérin s'use. Sans lui, l'effort revient à 10 kg : la borne doit rester manœuvrable à deux.
+
+## Le verrouillage
+
+![Le verrou caché, pupitre sorti](viewer/iter-0017/renders/verrou-bloque.jpg)
+
+Le pupitre commande deux verrous cachés dans la borne : il les libère en sortant et les retire en rentrant. Les
+côtés du meuble n'ont ni trou ni poignée. Les portes se bloquent seules et s'ouvrent avec une clé aimantée. Le
+détail est dans le [prototype en bois](wood-prototype.md#le-verrou-cache).
 
 ## Ce qui reste à décider
 - Le bandeau : un logo lumineux fixe, ou un affichage animé.
-- Garder les broches à la main, ou revenir au loquet automatique de la maquette : à voir après les essais
-  du prototype.

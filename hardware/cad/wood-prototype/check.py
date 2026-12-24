@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: MIT
 """Verifications du prototype en bois : trajectoires, butees, cables, verin, ce qui reste cache, efforts, stabilite, debit.
 
-Usage : python check.py            Sortie : docs/viewer/iter-0016/checks.json
+Usage : python check.py            Sortie : docs/viewer/iter-0017/checks.json
 """
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import manifold3d as mf
@@ -14,11 +15,11 @@ import cables
 import nesting
 import proto_model as P
 
-OUT = Path(__file__).resolve().parents[3] / "docs" / "viewer" / "iter-0016" / "checks.json"
+OUT = Path(__file__).resolve().parents[3] / "docs" / "viewer" / "iter-0017" / "checks.json"
 G = 9.81
 S = {n: P.solid(p) for n, p in P.PARTS.items()}
 GRP = {n: p["g"] for n, p in P.PARTS.items()}
-MODG, CABG = ("module", "tiroir", "rail", "verrou"), ("meuble", "volet", "porteD", "porteG", "plaque", "broche")
+MODG, CABG = ("module", "tiroir", "rail", "verrou", "broche"), ("meuble", "volet", "porteD", "porteG", "loquetD", "loquetG", "plaque")
 rows = []
 
 
@@ -46,10 +47,11 @@ def near(a, b, d=0.0):
 
 
 # quincaillerie emboitee par conception
-JOINED = [{"moyeu-creux", "moyeu-creux-bride"}, {"moyeu-plein", "moyeu-plein-bride"}, {"rotule-meuble", "rotule-meuble-bille"}, {"rotule-borne", "rotule-borne-bille"}, {"rotule-borne", "ecrou-rotule"},
-          {"manche", "boule"}, {"targette", "targette-tige"}, {"verin-tube", "verin-tige"}, {"rotule-meuble-bille", "verin-tube"}, {"rotule-borne-bille", "verin-tige"}, {"rotule-meuble", "verin-tube"}, {"rotule-borne", "verin-tige"}]
-SOFT = ("joint-G", "joint-D-1", "joint-D-2")              # poils souples
-base = lambda n: n.rsplit("-", 1)[0] if n[-1] in "DG0123456789" and n not in ("targette-tige",) else n
+JOINED = [{"broche", "coulisseau"}, {"loquet-corps", "loquet-vis"}, {"loquet-porte", "porte"}, {"loquet-porte-tete", "porte"},
+          {"moyeu-creux", "moyeu-creux-bride"}, {"moyeu-plein", "moyeu-plein-bride"}, {"rotule-meuble", "rotule-meuble-bille"}, {"rotule-borne", "rotule-borne-bille"}, {"rotule-borne", "ecrou-rotule"},
+          {"manche", "boule"}, {"verin-tube", "verin-tige"}, {"rotule-meuble-bille", "verin-tube"}, {"rotule-borne-bille", "verin-tige"}, {"rotule-meuble", "verin-tube"}, {"rotule-borne", "verin-tige"}]
+SOFT = ("joint-G", "joint-D-1", "joint-D-2", "joint-pupitre-D", "joint-pupitre-G")              # poils souples
+base = lambda n: n.rsplit("-", 1)[0] if n[-1] in "DG0123456789" else n
 
 
 def hits(M, tol=5.0, other_group=True):
@@ -69,19 +71,69 @@ PLAY = dict(theta=0, doors=270, plate=P.PLATE_TRAVEL, s=P.TRAVEL)
 
 
 def sequence():
-    for d in (0, 1, 2, 4, 7, 12, 20, 35, 55, 80, 110, 140, 170, 200, 230, 250, 262, 270):
+    for d in (0, 1, 2, 4, 5.9, 7, 12, 20, 35, 55, 80, 110, 140, 170, 200, 230, 250, 262, 270):
         yield dict(theta=180, doors=d)
     for p in np.linspace(0, P.PLATE_TRAVEL, 7):
         yield dict(theta=180, doors=270, plate=p)
-    for k in (0, 20, 50, 80):
-        yield dict(theta=180, doors=270, plate=P.PLATE_TRAVEL, pin=k)
     for a in [180, 179, 178, 176, 173, *range(170, 9, -5), 7, 4, 2, 1, 0]:
-        yield dict(theta=a, doors=270, plate=P.PLATE_TRAVEL, pin=80)
-    for k in (50, 20, 0):
-        yield dict(theta=0, doors=270, plate=P.PLATE_TRAVEL, pin=k)
-    for s in np.linspace(0, P.TRAVEL, 11):
+        yield dict(theta=a, doors=270, plate=P.PLATE_TRAVEL)
+    for k in (6, 12, 18):
+        yield dict(theta=0, doors=270, plate=P.PLATE_TRAVEL, bolt=k)
+    for s in (0, 2, 4, 7, 11, 16, 22, 28, 33, 36, 40, 60, 80, 100, 120, 140, 160, 180, 200):
         yield dict(theta=0, doors=270, plate=P.PLATE_TRAVEL, s=s, bolt=18)
     yield PLAY
+
+
+# ce qui ne doit pas se voir, borne ouverte : toute la mecanique
+HIDDEN = ("coulisse", "cale-coulisse", "broche", "coulisseau", "boitier", "fourchette", "guide-loquet", "loquet-corps", "loquet-vis", "loquet-porte", "verin", "rotule", "entretoise", "ecrou-rotule", "moyeu", "collier", "ecran-bosse")
+EYES = {"adulte de face": (0, 1650, 900), "adulte, un pas en arrière": (300, 1650, 1900), "enfant": (-250, 1100, 900), "assis": (500, 1150, 1800), "de côté, à droite": (1500, 1500, 200), "de côté, à gauche": (-1500, 1500, 200),
+        "trois quarts": (1100, 1600, 1100), "trois quarts, enfant": (-1000, 1150, 1000), "au-dessus du pupitre": (330, 1500, 330), "penché": (-420, 1450, 250)}
+
+
+def sweep(k):
+    return [(k, x) for x in hits(pose(**k))]
+
+
+def look(eye):
+    return seen_from(pose(**PLAY), {eye: EYES[eye]})
+
+
+def seen_from(M, eyes, per=60):
+    """Points de la mecanique visibles depuis chaque oeil : lancer de rayons contre toutes les pieces."""
+    rng, T = np.random.default_rng(1), []
+    for n in M:
+        m = M[n].to_mesh()
+        T.append(np.array(m.vert_properties)[:, :3][np.array(m.tri_verts)])
+    A = np.concatenate(T)
+    v0, e1, e2 = A[:, 0], A[:, 1] - A[:, 0], A[:, 2] - A[:, 0]
+    pts, who = [], []
+    for n, t in zip(M, T):
+        if not n.startswith(HIDDEN):
+            continue
+        nn = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+        ar = np.linalg.norm(nn, axis=1)
+        i = rng.choice(len(t), per, p=ar / ar.sum())
+        r = rng.random((per, 2))
+        r = np.where(r.sum(1, keepdims=True) > 1, 1 - r, r)
+        pts.append(t[i, 0] + r[:, :1] * (t[i, 1] - t[i, 0]) + r[:, 1:] * (t[i, 2] - t[i, 0]) + nn[i] / ar[i, None] * 0.05)
+        who += [n] * per
+    pts, out = np.concatenate(pts), {}
+    for lab, eye in eyes.items():
+        for q, n in zip(pts, who):
+            D = np.array(eye, float) - q
+            h = np.cross(D, e2)
+            det = (e1 * h).sum(1)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                f = 1 / det
+                w = q - v0
+                u = f * (w * h).sum(1)
+                k = np.cross(w, e1)
+                v = f * (k @ D)
+                d = f * (e2 * k).sum(1)
+            if not ((np.abs(det) > 1e-9) & (u >= 0) & (v >= 0) & (u + v <= 1) & (d > 1e-6) & (d < 1)).any():
+                out.setdefault(lab, {}).setdefault(n, 0)
+                out[lab][n] += 1
+    return out, len(pts)
 
 
 def main():
@@ -89,19 +141,21 @@ def main():
     A = pose(**CLOSED)
     h = hits(pose(theta=0), other_group=False)
     add(("Planches : aucune ne mord sur une autre", "Boards: none bites into another"), not h, (f"{sum(p['col'] == 'bois' for p in P.PARTS.values())} pièces de bois", f"{sum(p['col'] == 'bois' for p in P.PARTS.values())} wooden parts") if not h else str(h[:6]), "FC8.6")
-    bad, n = [], 0
-    for k in sequence():
-        n += 1
-        bad += [(k, x) for x in hits(pose(**k))]
+    todo = list(sequence())
+    n = len(todo)
+    with ProcessPoolExecutor(4) as ex:                      # les longs calculs, en parallele
+        looks = ex.map(look, EYES)
+        bad = [x for r in ex.map(sweep, todo, chunksize=6) for x in r]
+        looks = list(looks)
     add(("Aucune collision, de la fermeture au jeu", "No collision, from closed to play"), not bad, (f"{n} positions testées", f"{n} positions tested") if not bad else str(bad[:4]), "FC8.6")
 
     # 2. jeu mini pendant le retournement, hors cales et axe
-    skip = ("moyeu", "vis-moyeu", "targette", "rotule", "ecrou-rotule", "entretoise", "verin", "collier", "sortie-cables", "joint", "volet", "support-volet", "traverse-butee", "tampon")
+    skip = ("moyeu", "vis-moyeu", "rotule", "ecrou-rotule", "entretoise", "verin", "collier", "sortie-cables", "cache-rotule", "joint", "gache", "volet", "support-volet", "traverse-butee", "tampon")
     fixed = [x for x in S if GRP[x] in ("meuble", "plaque", "porteD", "porteG") and not x.startswith(skip)]
     mob = [x for x in S if GRP[x] in ("module", "tiroir", "rail") and not x.startswith(skip)]
     g = (99, "", "", 0)
     for a in (175, 160, 140, 120, 100, 80, 60, 40, 20, 5):
-        M = pose(theta=a, doors=270, plate=P.PLATE_TRAVEL, pin=80)
+        M = pose(theta=a, doors=270, plate=P.PLATE_TRAVEL)
         for x in mob:
             for y in fixed:
                 if near(M[x], M[y], 12):
@@ -113,7 +167,7 @@ def main():
     shelf = mf.Manifold.batch_boolean([S[x] for x in S if x.startswith(("etagere", "mini-pc", "hub", "console"))], mf.OpType.Add)
     g = (99, "", 0)
     for a in range(180, -1, -6):
-        M = pose(theta=a, doors=270, plate=P.PLATE_TRAVEL, pin=80)
+        M = pose(theta=a, doors=270, plate=P.PLATE_TRAVEL)
         for x in mob:
             g = min(g, (round(M[x].min_gap(shelf, 60), 1), x, a))
     add(("Étagères : la borne se range sans rien vider", "Shelves: the arcade stows with nothing to empty"), g[0] >= 8, (f"au plus près {g[0]} mm ({g[1]}, à {g[2]}°)", f"closest {g[0]} mm ({g[1]}, at {g[2]}°)"), "FP5.4")
@@ -130,7 +184,7 @@ def main():
     inside, fixed = tube(space(C["arcade"])), tube(space(C["cabinet"]))
     touch, high = [], 0
     for a, path in zip(C["angles"], C["paths"]):
-        M = pose(theta=a, doors=270, plate=P.PLATE_TRAVEL, pin=80)
+        M = pose(theta=a, doors=270, plate=P.PLATE_TRAVEL)
         run = tube(space([(cables.X_FREE, u, v) for u, v in path]))
         high = max(high, run.bounding_box()[4])
         for lab, q in (("libre", run), ("borne", inside.transform(P.group_matrix("module", theta=a)[:3, :4])), ("meuble", fixed)):
@@ -155,7 +209,14 @@ def main():
     low, fl = min(b for _, b in P.NOTCH) - P.VB, [P.flap_angle(a) for a in range(181)]
     add(("Demi-anneau et volet : cachés, borne dépliée", "Half ring and flap: hidden with the arcade open"), low > 1 and fl[0] == fl[180] == 0 and max(fl) < 30, (f"le demi-anneau s'arrête {low:.1f} mm au-dessus du bas du flanc ; le volet, fermé aux deux repos, se lève de {max(fl):.0f}° au passage", f"the half ring stops {low:.1f} mm above the bottom of the flank; the flap, closed in both rest positions, lifts by {max(fl):.0f}° on the way"), "D50")
 
-    # 3. butees, broches, portes
+    vis, n = {k: v for r, _ in looks for k, v in r.items()}, looks[0][1]
+    tot = {}
+    for q in vis.values():
+        for k, v in q.items():
+            tot[k] = tot.get(k, 0) + v
+    add(("Borne ouverte : aucune mécanique visible", "Arcade open: no mechanism in sight"), not tot, (f"{n} points de la mécanique regardés depuis {len(EYES)} places, adulte, enfant, de face, de côté et d'en haut", f"{n} points of the mechanism viewed from {len(EYES)} places: adult, child, front, sides and above") if not tot else str({a: b for a, b in vis.items()})[:900], "D45")
+
+    # 3. butees, verrous, portes
     def first_hit(names_a, names_b, seq, tol=20):
         for k in seq:
             M = pose(**k)
@@ -166,14 +227,25 @@ def main():
     r0 = first_hit(mv, fx, [dict(theta=-a) for a in np.arange(0.1, 3, 0.1)])
     r1 = first_hit(mv, fx, [dict(theta=180 + a) for a in np.arange(0.1, 3, 0.1)])
     add(("Butées : le module s'arrête seul aux deux bouts", "Stops: the module stops by itself at both ends"), r0 is not None and r1 is not None, (f"contact à {abs(r0):.1f}° et {abs(r1 - 180):.1f}° près : traverse arrière, puis tampons", f"contact within {abs(r0):.1f}° and {abs(r1 - 180):.1f}°: rear rail, then pads"), "FP2.8")
-    pins, fl = ["broche-D", "broche-G"], ["flanc-D", "flanc-G"]
-    p0 = first_hit(pins, fl, [dict(theta=a) for a in np.arange(0.1, 4, 0.1)])
-    p1 = first_hit(pins, fl, [dict(theta=180 - a) for a in np.arange(0.1, 4, 0.1)])
-    add(("Broches enfilées : le module ne bouge plus", "Pins in: the module cannot move"), p0 is not None and p1 is not None, (f"bloqué après {p0:.1f}° en borne, {180 - p1:.1f}° rangé", f"held after {p0:.1f}° upright, {180 - p1:.1f}° stowed"), "FP2.8")
+    pins, fl = ["broche-D", "broche-G"], ["joue-D", "joue-G"]
+    p0 = first_hit(pins, fl, [dict(theta=a, s=P.TRAVEL) for a in np.arange(0.1, 4, 0.1)])
+    tip = lambda s: P.HEAD + P.PIN_L - P.pin_back(s)
+    free, full = max(s for s in np.arange(0, 40, 0.5) if tip(s) < P.XI - 0.5), min(s for s in np.arange(0, 60, 0.5) if P.pin_back(s) == 0)
+    inn = P.HEAD + P.PIN_L - P.XI
+    add(("Pupitre sorti : la borne est bloquée des deux côtés", "Panel out: the arcade is locked on both sides"), p0 is not None and inn >= 10, (f"bloquée après {p0:.1f}° ; chaque vis entre de {inn:.0f} mm dans le côté, dès {full:.0f} mm de sortie", f"held after {p0:.1f}°; each screw goes {inn:.0f} mm into the side, from {full:.0f} mm of travel"), "FP2.8")
+    add(("Pupitre rentré : les verrous sont hors du passage", "Panel in: the bolts are out of the way"), tip(0) <= P.MO - 1 and free >= 5, (f"les vis s'arrêtent {P.MO - tip(0):.1f} mm à l'intérieur du flanc ; un pupitre mal rentré de {free:.0f} mm ne gêne pas encore", f"the screws stop {P.MO - tip(0):.1f} mm inside the flank; a panel left {free:.0f} mm out does not matter yet"), "FP2.8")
     mod = [x for x in S if GRP[x] == "module"]
     doors = [x for x in S if GRP[x] in ("porteD", "porteG")]
     d0 = first_hit(mod, doors, [dict(theta=180 - a) for a in np.arange(0.2, 5, 0.2)])
     add(("Portes fermées : le module ne peut pas sortir", "Doors closed: the module cannot come out"), d0 is not None, (f"bloqué après {180 - d0:.1f}°", f"held after {180 - d0:.1f}°") if d0 is not None else "libre", "FP2.8")
+    lift = P.LATCH_DROP
+    hold = None
+    for a in np.arange(0.05, 2, 0.05):                      # vis baissees : la porte ne s'ouvre pas
+        M = pose(theta=180, doors=float(a))
+        if any((M[n].translate((0, -lift - 0.5, 0)) ^ M["gache-portes"]).volume() > 1 for n in ("loquet-porte-D", "loquet-porte-G")):
+            hold = a
+            break
+    add(("Portes fermées : deux vis cachées les tiennent", "Doors closed: two hidden screws hold them"), hold is not None, (f"bloquées après {hold:.2f}° ; il faut un aimant pour les lever de {lift:.0f} mm", f"held after {hold:.2f}°; a magnet is needed to lift them {lift:.0f} mm") if hold is not None else "libre", "FC8.6")
     bb = lambda M, n: np.array(M[n].bounding_box())
     top = bb(A, "porte-D")[4]
     PL = pose(**PLAY)
@@ -239,7 +311,7 @@ def main():
     add(("Vérin : il reste dans sa course", "Strut: it stays within its stroke"), P.STRUT_IN + 4 < min(ln) and max(ln) < P.STRUT_OUT - 5, (f"de {min(ln):.0f} à {max(ln):.0f} mm, pour un vérin de {P.STRUT_IN:.0f} à {P.STRUT_OUT:.0f}", f"from {min(ln):.0f} to {max(ln):.0f} mm, for a {P.STRUT_IN:.0f} to {P.STRUT_OUT:.0f} mm strut"), "FP2.6")
     add(("Effort à la casquette, avec le vérin", "Force at the marquee, with the strut"), abs(lift).max() <= 60, (f"{abs(lift).max():.0f} N au plus ({abs(lift).max() / G:.1f} kg), au lieu de {abs(bare).max():.0f} N ({abs(bare).max() / G:.0f} kg)", f"{abs(lift).max():.0f} N at most ({abs(lift).max() / G:.1f} kgf), instead of {abs(bare).max():.0f} N ({abs(bare).max() / G:.0f} kgf)"), "FP2.6")
     add(("Avec le vérin : la borne reste où on la pose", "With the strut: the arcade stays where it is put"), lift[0] < -10 and lift[-1] > 3, (f"debout, il faut {-lift[0]:.0f} N pour l'amener vers soi ; rangée, {lift[-1]:.0f} N pour la lever", f"upright, it takes {-lift[0]:.0f} N to pull it over; stowed, {lift[-1]:.0f} N to lift it"), "FP2.7")
-    add(("Borne à vide, sans écran : le vérin l'équilibre presque", "Empty arcade, no monitor: the strut almost balances it"), True, (f"de {void.min():.0f} à {void.max():.0f} N à la casquette : elle peut bouger seule, gardez les broches", f"from {void.min():.0f} to {void.max():.0f} N at the marquee: it may move by itself, keep the pins in"), "FC1.2", info=True)
+    add(("Borne à vide, sans écran : le vérin l'équilibre presque", "Empty arcade, no monitor: the strut almost balances it"), True, (f"de {void.min():.0f} à {void.max():.0f} N à la casquette : elle peut bouger seule tant que le pupitre n'est pas sorti", f"from {void.min():.0f} to {void.max():.0f} N at the marquee: it may move by itself until the panel is out"), "FC1.2", info=True)
 
     # 5. stabilite : marge de moment autour du bord avant de l'appui (N.m), par rapport au bord des patins ou de la plaque
     front = {False: -30.0, True: P.PZ1 + P.PLATE_TRAVEL}
@@ -270,8 +342,10 @@ def main():
     Fa = (750 + b["m"] * G) / 2 + Fp
     wr = np.pi * 10.1 ** 3 / 32                              # M12, fond de filet
     sp = Fp * 10 / wr                                        # bras : 5 mm de jeu et l'ecrasement du bois de chaque cote
-    pb = Fp / (12 * P.T)
-    add(("Broches M12 : tiennent 75 kg au bord du pupitre", "M12 pins: hold 75 kg on the panel edge"), sp < 320 and pb < 12, (f"{sp:.0f} MPa pour 640 admis (classe 8.8) ; pression sur le bois {pb:.1f} MPa", f"{sp:.0f} MPa against 640 allowed (class 8.8); pressure on wood {pb:.1f} MPa"), "FP3.6")
+    pb = Fp / (12 * P.LIN)                                   # sur la joue de 10 seule, sans compter la latte
+    add(("Verrous M12 : tiennent 75 kg au bord du pupitre", "M12 bolts: hold 75 kg on the panel edge"), sp < 320 and pb < 12, (f"{sp:.0f} MPa pour 640 admis (classe 8.8) ; pression sur le bois {pb:.1f} MPa", f"{sp:.0f} MPa against 640 allowed (class 8.8); pressure on the wood {pb:.1f} MPa"), "FP3.6")
+    up = 375 * (P.UF + P.TRAVEL + 78) / (P.SLIDE_U + 280 + 78)      # par cote : appui avant de la coulisse sur le plateau, bras compte depuis le milieu de la cale (u = -78)
+    add(("Coulisses : elles reposent sur le plateau, à l'avant", "Slides: they rest on the deck at the front"), up / (12.7 * 40) < 3, (f"{up / (12.7 * 40):.1f} MPa sur le bois sous 75 kg ; la joue de 3 mm passe derrière avec 2 mm de jeu", f"{up / (12.7 * 40):.1f} MPa on the wood under 75 kg; the 3 mm cheek runs behind with 2 mm of clearance"), "FP3.6")
     push = P.STRUT_F * 1.25
     arm, d, D = P.GAP + P.LIN / 2, P.HUB_BORE, P.HUB_D - 0.5
     sl, sr = Fa * arm / (np.pi * (D ** 4 - d ** 4) / D / 32), (Fa + push) * arm / (np.pi * (P.HUB_R - 0.5) ** 3 / 32)

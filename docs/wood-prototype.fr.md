@@ -1,20 +1,20 @@
 # Prototype en bois, 32 pouces
 
-La borne à l'échelle 1, à construire avec des planches, des vis, une douzaine de petites pièces imprimées
+La borne à l'échelle 1, à construire avec des planches, des vis, une vingtaine de petites pièces imprimées
 et de la quincaillerie du commerce. **Aucune pièce en métal à fabriquer.** Une fois la borne ouverte, ni
-les câbles ni le vérin ne se voient : ils sont dans l'épaisseur des côtés.
+les câbles, ni le vérin, ni les verrous, ni les glissières ne se voient.
 
 !!! warning "Vérifié par calcul, pas encore construit"
-    Les 29 vérifications passent sur le modèle, mais aucun exemplaire n'existe encore. Essayez
+    Les 33 vérifications passent sur le modèle, mais aucun exemplaire n'existe encore. Essayez
     d'abord **à vide et sans le vérin**, à deux, sans enfant ni animal à proximité. Lisez aussi la
     page [sécurité](safety.md).
 
-![Le meuble s'ouvre, la borne se retourne, puis le pupitre sort](viewer/iter-0016/renders/sequence.gif)
+![Le meuble s'ouvre, la borne se retourne, puis le pupitre sort](viewer/iter-0017/renders/sequence.gif)
 
-<iframe src="../../viewer/iter-0016/index.html?lang=fr" title="Prototype en bois FoldCade, itération 0016" loading="lazy" style="width:100%; height:780px; border:1px solid rgba(0,0,0,.15); border-radius:6px"></iframe>
+<iframe src="../../viewer/iter-0017/index.html?lang=fr" title="Prototype en bois FoldCade, itération 0017" loading="lazy" style="width:100%; height:780px; border:1px solid rgba(0,0,0,.15); border-radius:6px"></iframe>
 
-[Ouvrir la vue 3D en plein écran](viewer/iter-0016/index.html){ target="_blank" } : les boutons
-**Côté droit**, **Côté gauche** et **Écran, de dos** retirent des panneaux, le mode **Montage** montre les
+[Ouvrir la vue 3D en plein écran](viewer/iter-0017/index.html){ target="_blank" } : les boutons
+**Côté droit**, **Côté gauche**, **Écran, de dos** et **Verrou caché** retirent des panneaux, le mode **Montage** montre les
 13 étapes, l'onglet **Débit** repère chaque planche.
 
 | | |
@@ -22,8 +22,8 @@ les câbles ni le vérin ne se voient : ils sont dans l'épaisseur des côtés.
 | Meuble fermé | 850 × 950 × 500 mm (largeur × hauteur × profondeur) |
 | Borne ouverte | 1697 mm de haut, commandes à 927 mm |
 | Place pour les portes | 42 cm de chaque côté |
-| Poids à vide | Environ 50 kg |
-| Partie qui bascule | 19 kg à vide, 27 kg avec l'écran et les enceintes |
+| Poids à vide | Environ 51 kg |
+| Partie qui bascule | 20 kg à vide, 28 kg avec l'écran et les enceintes |
 | Effort pour la lever | Environ 5 kg avec le vérin, 10 kg sans |
 
 ## Où sont passés les câbles et le vérin
@@ -77,19 +77,59 @@ La rotule du vérin passe par une fente de 14 cm en haut du côté droit. Un pet
 rotule le soulève en passant, il retombe tout seul. Un **joint brosse** brun de 5 mm, collé en haut des
 deux joues, ferme le jeu autour de la borne. Le demi-anneau découpé dans la joue reste derrière le flanc.
 
+## Le verrou caché
+
+![Pupitre rentré : la fourchette orange retient la vis](viewer/iter-0017/renders/verrou-libre.jpg)
+
+![Pupitre sorti : le ressort a poussé la vis dans le côté du meuble](viewer/iter-0017/renders/verrou-bloque.jpg)
+
+Rien à enfiler, rien à perdre. **C'est le pupitre qui verrouille la borne.**
+
+- **Vous sortez le pupitre** : de chaque côté, un ressort pousse une vis M12 à travers le flanc, jusque
+  dans le côté du meuble. La borne est bloquée après 4 cm de sortie.
+- **Vous le rentrez à fond** : une fourchette imprimée, vissée au pupitre, retire les deux vis. La borne
+  peut tourner.
+- **Les vis portent la charge**, pas le plastique : elles tiennent 75 kg appuyés au bord du pupitre.
+- **De l'extérieur**, aucun trou : le perçage s'arrête dans l'épaisseur du côté.
+
+!!! warning "Pupitre rentré, la borne n'est pas bloquée"
+    Debout, 1 kg de traction sur la casquette suffit alors à la ramener. Sortez le pupitre dès qu'elle est
+    droite, et ne la laissez pas debout pupitre rentré.
+
+### Le loquet du pupitre
+
+Le bouton orange, au milieu de la bande sous l'écran, libère le pupitre. Il tient aussi le pupitre rentré
+pendant que la borne se retourne.
+
+### Les glissières
+
+![Le pupitre sorti, vu de côté : les glissières sont cachées](viewer/iter-0017/renders/cote.jpg)
+
+Une **joue** de 3 mm est collée de chaque côté du pupitre. Elle sort avec lui et cache la glissière. Un
+joint brosse de 10 mm ferme la fente, vue de dessus, et un fond de 3 mm cache les fils, vus de dessous. En
+s'accroupissant, on aperçoit encore le bas des glissières.
+
+### Les portes
+
+Deux petites vis en acier sont cachées dans le chant du bas des portes, près du milieu. Porte fermée, elles
+tombent dans une gâche vissée au socle. Pour ouvrir, on monte devant les portes une **clé** qui contient deux
+aimants : elle soulève les vis à travers le bois. Rien ne se voit, et un enfant ne peut pas ouvrir sans la clé.
+
 ## Plans et fichiers
 
 | Fichier, dans le dépôt | Usage |
 |---|---|
-| `hardware/cutting-plans/wood-prototype/foldcade-wood-prototype-plans.fr.pdf` | **À imprimer pour l'atelier** : 17 pages cotées, dont deux gabarits à l'échelle 1 |
+| `hardware/cutting-plans/wood-prototype/foldcade-wood-prototype-plans.fr.pdf` | **À imprimer pour l'atelier** : 18 pages cotées, dont deux gabarits à l'échelle 1 |
 | `hardware/cutting-plans/wood-prototype/cut-list.fr.csv` | Liste de débit, pour la découpe en magasin |
 | `hardware/cutting-plans/wood-prototype/hardware-list.fr.csv` | Liste de quincaillerie |
 | `hardware/3d-prints/wood-prototype/` | Projet Bambu Lab A1 et STL des pièces imprimées |
 | `hardware/cad/wood-prototype/foldcade-wood-prototype.step` | L'assemblage pour FreeCAD, Fusion ou SolidCraft |
 
-![Câbles et vérin dans les côtés](viewer/iter-0016/plans/plan-13.fr.svg)
+![Verrou caché, loquet du pupitre et loquets des portes](viewer/iter-0017/plans/plan-13.fr.svg)
 
-![Plan de débit](viewer/iter-0016/plans/plan-02.fr.svg)
+![Câbles et vérin dans les côtés](viewer/iter-0017/plans/plan-14.fr.svg)
+
+![Plan de débit](viewer/iter-0017/plans/plan-02.fr.svg)
 
 ## Acheter
 
@@ -102,7 +142,8 @@ fin 2026. Vérifiez la référence : d'autres Odyssey G5 sont courbes.
     contrôler.
 
 **Bois.** Contreplaqué peuplier en panneaux de 2500 × 1220 : deux de 10 mm, bien remplis, et un de
-18 mm. Il faut en plus une planche de 724 × 437 en 18 mm. Deux tasseaux 20 × 20 de 2 m.
+18 mm. Il faut en plus une planche de 724 × 437 en 18 mm, et un petit panneau de
+800 × 300 en 3 mm. Deux tasseaux 20 × 20 de 2 m.
 
 **Quincaillerie.**
 
@@ -111,14 +152,17 @@ fin 2026. Vérifiez la référence : d'autres Odyssey G5 sont courbes.
 | 1 | Vérin à gaz 700 N (de 650 à 750), course 120 mm, environ 326 mm entre rotules, tube de 18 mm au plus |
 | 2 | Rotule à vis M8 et écrou, plus un écrou à griffes M8 pour la trappe |
 | 1 | Vis M10 × 30 à tête fraisée et écrou |
-| 2 | Boulon M12 × 80 à tête hexagonale : les broches |
+| 2 | Vis M12 × 60 à tête hexagonale, acier 8.8 : les verrous |
+| 3 | Ressort souple : deux de Ø 13 à 16 et 45 mm de long, un de Ø 8 à 10 et 35 mm. Un assortiment suffit |
+| 1 | Vis M8 × 60 à tête hexagonale : le loquet du pupitre |
+| 2 | Vis M5 × 20 à tête hexagonale en acier zingué, **pas en inox** : les loquets des portes |
+| 2 | Aimant néodyme rond de 20 × 10 mm : la clé |
 | 6 | Charnière à ailes plates de 60 mm **ouvrant à 270°** |
-| 1 | Paire de coulisses à billes de 300 mm, 12,7 mm d'épaisseur, sortie totale |
-| 1 | Targette plate, tige de 8 mm |
-| 1 | Collier de câbles, gaine tressée de 14 mm (1 m), joint brosse adhésif brun de 5 mm (1 m), clou ou tige Ø 3 × 30 |
+| 1 | Paire de coulisses à billes de 300 mm, 12,7 mm d'épaisseur, **45 mm de haut**, sortie totale |
+| 1 | Collier de câbles, gaine tressée de 14 mm (1 m), joint brosse adhésif brun de 5 mm (1 m) et de 10 mm (0,5 m), clou ou tige Ø 3 × 30 |
 | 4 | Vis M4 et rondelle de 1 mm pour l'écran, souvent de 25 à 30 mm |
 | 4 | Petite équerre 20 × 20 ; 2 aimants de placard ; patins de feutre de 2 et 3 mm |
-| | 120 vis à bois 4 × 50, 140 vis 4 × 25, 9 vis 4 × 16 ; colle à bois ; colle époxy pour les moyeux |
+| | 120 vis à bois 4 × 50, 140 vis 4 × 25, 25 vis 4 × 16, 8 vis 4 × 20, 4 vis 3 × 12 ; colle à bois ; colle époxy pour les moyeux |
 
 !!! tip "N'achetez pas le vérin tout de suite"
     Sa force dépend du poids réel. Construisez, équipez, puis pesez l'effort à la casquette avec un
@@ -126,11 +170,16 @@ fin 2026. Vérifiez la référence : d'autres Odyssey G5 sont courbes.
 
 Pour les charnières, pliez-en une à fond en magasin et vérifiez qu'elle s'ouvre jusqu'à 270°.
 
-**À imprimer** en PETG, 6 h 15 et 198 g : le moyeu creux, le moyeu plein, l'entretoise de rotule,
-deux poignées de broche, le couvercle du canal, le cadre de sortie des câbles, le volet et ses deux
-supports, un gabarit de perçage. Le volet et le couvercle se peignent ou se plaquent couleur bois.
+**À imprimer** en PETG, 10 h 30 et 345 g, sur deux plateaux :
 
-**Outils.** Scie sauteuse, perceuse-visseuse, serre-joints, équerre, papier de verre. Mèches de 8, 10
+1. les deux moyeux, l'entretoise et le cache de la rotule, le couvercle du canal, la sortie des câbles, le
+   volet et ses deux supports, le gabarit de perçage ;
+2. pour chaque verrou, une fourchette, un boîtier et un coulisseau ; deux cales de coulisse ; le loquet du
+   pupitre, son guide et son bouton ; pour les portes, la gâche, deux bagues, la clé et un guide de perçage.
+
+Le volet, le couvercle, le cache et la gâche se peignent ou se plaquent couleur bois.
+
+**Outils.** Scie sauteuse, perceuse-visseuse, serre-joints, équerre, lime, papier de verre. Mèches de 8, 10
 et 13 mm, scies cloches de 40, 70 et 80 mm (ou la scie sauteuse, avec soin), fraise conique.
 
 ## Débiter et percer
@@ -140,15 +189,17 @@ et 13 mm, scies cloches de 40, 70 et 80 mm (ou la scie sauteuse, avec soin), fra
 2. Tracez un flanc avec les neuf points du plan, coupez-le à la scie sauteuse, et servez-vous-en comme
    modèle pour l'autre.
 3. Sur les deux joues et les deux flancs, tracez **une ligne à 45 mm du bord** : le haut pour les
-   joues, le bas pour les flancs. L'axe et les broches sont dessus. Le gabarit imprimé se cale sur ce
-   bord et donne les avant-trous.
+   joues, le bas pour les flancs. L'axe et le verrou sont dessus. Le gabarit imprimé se cale sur ce
+   bord et donne les avant-trous, à 185 mm l'un de l'autre.
 4. **Joues** : trou de 80 mm à gauche, de 40 mm à droite. Imprimez les moyeux avant, et ajustez les
    trous dessus : ils doivent tourner librement, sans jeu.
-5. **Découpes arrondies** : collez les gabarits des pages 16 et 17, imprimés à 100 %. Le canal des
+5. **Découpes arrondies** : collez les gabarits des pages 17 et 18, imprimés à 100 %. Le canal des
    câbles se découpe dans le flanc gauche, le demi-anneau de la rotule et l'encoche du volet dans la joue
    droite.
    Arrondissez les bords du canal.
-6. Ne percez **pas encore** les trous de broche.
+6. **Trou du verrou** : 13 mm, dans les deux flancs seulement. Ne percez **pas encore** les joues.
+7. **Portes** : un trou de 10 mm, profond de 30 mm, dans le chant du bas, avec le guide imprimé. Essayez
+   d'abord dans une chute, avec la vis M5 et la clé aimantée.
 
 ## Monter
 
@@ -159,9 +210,10 @@ et 13 mm, scies cloches de 40, 70 et 80 mm (ou la scie sauteuse, avec soin), fra
    rotule sur son entretoise.
 2. **Caisse de la borne.** Vissez le plateau, la tablette et la traverse de l'écran entre les flancs,
    puis les panneaux de 10 mm sur les tasseaux. Laissez le dos pour plus tard.
-3. **Plaque au sol.** Collez et vissez ses deux barres et son nez, posez-la à terre. Elle doit être là
+3. **Plaque au sol.** Collez et vissez ses deux barres et les deux morceaux de son nez, posez-la à terre. Elle doit être là
    avant le socle.
-4. **Socle.** Vissez les deux traverses sous le fond et les quatre patins. Posez-le sur la plaque.
+4. **Socle.** Vissez les deux traverses sous le fond, les quatre patins, et la gâche des portes devant, au
+   milieu. Posez-le sur la plaque.
 5. **Côté gauche, sans sa peau.** Collez les lattes sur la joue, en deux couches. Emboîtez la sortie
    des câbles, vissez le collier. Vissez la joue sur le fond, depuis le creux.
 6. **Borne en place, à deux.** Posez-la tête en bas sur des cales de **53 mm** et engagez son moyeu
@@ -174,13 +226,17 @@ et 13 mm, scies cloches de 40, 70 et 80 mm (ou la scie sauteuse, avec soin), fra
 9. **Câbles.** Passez-les dans le canal, le tube, le collier et la sortie. Retournez la borne à la
    main, lentement, en les regardant bouger. Puis vissez le dos de la borne et collez le couvercle du
    canal.
-10. **Peaux et broches.** Vissez les peaux, sans les coller. Percez les trous de broche de 13 mm **à
-    travers tout, en une seule fois**, borne rangée puis borne droite. Posez le volet et le joint
-    brosse.
-11. **Portes.** Collez le couvre-joint au dos, tout en haut. Vissez trois charnières par porte.
-12. **Pupitre.** Borne droite et bloquée, vissez les coulisses, posez le caisson, puis la targette
-    derrière la bande des boutons.
-13. **Écran, appareils, puis vérin.** Le vérin vient en tout dernier : broches enfilées, passez-le par
+10. **Peaux.** Vissez les peaux, sans les coller. Posez le volet et le joint brosse.
+11. **Portes.** Glissez la vis M5 dans son trou, tête en haut, et collez la bague. Collez le couvre-joint au
+    dos, tout en haut. Vissez trois charnières par porte.
+12. **Verrous.** Borne droite, bien appuyée sur sa butée, une personne la tient. Depuis l'intérieur, passez
+    la mèche de 13 mm dans le trou du flanc et percez la joue. **Repère au ruban à 40 mm** : la mèche
+    s'arrête dans la latte, jamais dans la peau. Montez la vis, le coulisseau, le ressort et le boîtier.
+    Sans pupitre, la borne se bloque alors toute seule.
+13. **Pupitre.** Vissez les coulisses à l'arrière, à travers leur cale. Assemblez le caisson, les joues, le
+    fond et les deux fourchettes. Posez-le, puis le loquet derrière la bande des boutons. Rentrez-le
+    doucement : les deux vis doivent reculer ensemble.
+14. **Écran, appareils, puis vérin.** Le vérin vient en tout dernier : pupitre sorti, passez-le par
     la trappe, clipsez la rotule du haut, puis celle de la trappe, et revissez la trappe.
 
 **Monter l'écran.** Couchez-le sur une couverture et retirez son pied. Posez la traverse dessus, marquez les
@@ -197,34 +253,42 @@ dans l'axe. Rien ne change dans le bois.
 
 ![L'écran vu de dos : la traverse laisse libres le bouton et les prises](viewer/iter-0016/renders/ecran.jpg)
 
+![Le pupitre : joues, fond, fourchettes et verrous](viewer/iter-0017/renders/montage-pupitre.jpg)
+
 ![Passage des câbles, dos de la borne ouvert](viewer/iter-0015/renders/montage-cables.jpg)
 
 ## Essayer
 
-**Ouvrir** : ouvrez les portes et rabattez-les, tirez la plaque du pied jusqu'à la butée, retirez les
-deux broches, tirez la casquette vers vous puis vers le haut. Remettez les broches **avant de
-lâcher**, puis sortez le pupitre.
+**Ouvrir** : montez la clé aimantée devant le bas des portes et tirez-les par leur chant du bas. Rabattez-les,
+tirez la plaque du pied jusqu'à la butée, tirez la casquette vers vous puis vers le haut. **Sans la lâcher**,
+levez le bouton orange et sortez le pupitre jusqu'au clic. Tirez un peu la casquette : elle ne doit pas
+bouger.
 
-**Ranger** : rentrez le pupitre et laissez tomber la targette, retirez les broches, accompagnez la
-borne jusqu'en bas, remettez les broches, rentrez la plaque, fermez.
+**Ranger** : une main sur la casquette, levez le bouton orange et rentrez le pupitre à fond, jusqu'au clic.
+Accompagnez la borne jusqu'en bas, rentrez la plaque, fermez les portes : elles se bloquent seules.
 
 | À mesurer | Comment | Attendu |
 |---|---|---|
 | Effort à la casquette, sans vérin | Pèse-bagage | 6 à 7 kg à vide, 10 kg équipée |
 | Le même, avec le vérin | Pèse-bagage | Environ 5 kg |
 | Câbles | Vingt retournements, puis tout tester | Aucun faux contact, gaine intacte |
-| Ce qui se voit | Photo de face, borne ouverte | Ni câble, ni vérin |
+| Verrous | Vingt sorties du pupitre, puis tirer la casquette | Deux clics à chaque fois, aucun mouvement |
+| Effort pour rentrer le pupitre | Pèse-bagage | 2 kg au plus sur les derniers centimètres |
+| Clé des portes | Vingt ouvertures | Les deux vis se lèvent à chaque fois |
+| Ce qui se voit | Photos de face, de côté et d'en haut, borne ouverte | Ni câble, ni vérin, ni verrou, ni glissière |
 | Durée | Chronomètre, de fermé à prêt à jouer | 60 s au plus (FP2.5) |
 | Jeu | Cale entre la borne et les joues | 5 mm |
 
 ## Limites à respecter
 
 - **À deux** tant que le mouvement n'est pas maîtrisé. Lâchée à mi-course, la borne retombe.
-- **Le vérin pousse avec 70 kg.** Broches enfilées avant de le poser ou de le retirer, et jamais
+- **Le vérin pousse avec 70 kg.** Pupitre sorti avant de le poser ou de le retirer, et jamais
   d'écran démonté tant qu'il est en place : la borne pourrait bouger seule.
 - **Un vérin s'use.** S'il faiblit, l'effort remonte vers 10 kg : la borne reste manœuvrable à deux.
-- **Jamais sans broches** en jeu : sans elles, 1 kg de traction sur la casquette suffit à la ramener.
-  Un enfant peut le faire. Jamais non plus sans broches une fois rangée, et jamais pupitre sorti pendant la manœuvre.
+- **Jamais debout pupitre rentré** : la borne n'est pas bloquée, et 1 kg de traction sur la casquette suffit à
+  la ramener. Un enfant peut le faire.
+- **Rangée, seules les portes la retiennent.** Gardez-les fermées et rangez la clé aimantée hors de portée,
+  loin des cartes bancaires et des stimulateurs cardiaques. Pour déplacer le meuble, ajoutez une sangle.
 - **Doigts** : tenez la casquette, pas les bords. Ne glissez rien sous le volet.
 - **Pupitre** : les coulisses portent 35 à 45 kg par paire, ne vous y appuyez pas de tout votre poids.
 - **Tout éteindre** avant de refermer. Le câblage 230 V est l'affaire d'une personne compétente.
@@ -236,6 +300,7 @@ Tout sort de `hardware/cad/wood-prototype/proto_model.py` : changez une cote, re
 CERN-OHL-P-2.0 ; code : MIT.
 
 Pour un autre écran, changez les cotes de `MON` : il doit faire 718 mm de large au plus, et 46 mm
-d'épaisseur pour garder la même traverse. La version avant le choix de l'écran est à
+d'épaisseur pour garder la même traverse. La version avec deux broches à la main
+est à l'[étape 0016](journal/0016-samsung-monitor.md), celle d'avant le choix de l'écran à
 l'[étape 0015](journal/0015-hidden-mechanism.md). Celle avec deux vérins et des câbles apparents est gardée à
 l'[étape 0014](journal/0014-32-inch-wood-prototype.md).

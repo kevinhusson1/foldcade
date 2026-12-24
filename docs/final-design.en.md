@@ -19,7 +19,9 @@ How to build the 32-inch arcade for real, with wood, a 3D printer and off-the-sh
 | Cables | A channel in the flank | Cover and outlet | Clip, braided sleeve |
 | Stops | Rail and pads | | Wood screws, felt |
 | Floor plate | Plywood plate and levers | Rollers | Screws used as pivots |
-| Latch | | Latch and button | One spring |
+| Hidden lock | | Forks, housings, sliders | Two M12 screws, two springs |
+| Panel | Box, 3 mm cheeks and bottom | Latch, spacers | Slides, one M8 screw, one spring |
+| Doors | | Keeper, rings, key | Two M5 screws, two magnets |
 
 ## Holding the 32-inch screen
 
@@ -80,8 +82,8 @@ sandwich: a lining, strips, a skin. The mechanism lives in the 20 mm hollow.
 | | No help | With the strut |
 |---|---|---|
 | Highest force at the marquee | 97 N, about 10 kgf | **52 N, about 5.3 kgf** |
-| Arcade upright | Stays up by itself | Stays up by itself, but a 1 kgf pull brings it down: the pins lock it |
-| Arcade stowed | Stays down | Stays down |
+| Arcade upright | Stays up by itself | Stays up by itself, but a 1 kgf pull brings it down: the panel, once out, locks it |
+| Arcade stowed | Stays down | Stays down, held by the doors |
 
 - **Strut**: 700 N, 120 mm stroke, about 326 mm between ball centres, tube 18 mm at most.
 - **On the arcade**: ball stud 38 mm behind the axle and 30 mm above it.
@@ -92,11 +94,17 @@ sandwich: a lining, strips, a skin. The mechanism lives in the 20 mm hollow.
 ### Precautions
 - Weigh the flipping part, then choose the force: a strut that is too strong would raise the arcade by
   itself.
-- Pins in before fitting or removing the strut: it pushes with 70 kgf.
+- Panel out before fitting or removing the strut: the arcade is then locked. It pushes with 70 kgf.
 - A strut wears out. Without it, the force goes back to 10 kgf: two people must still be able to move the
   arcade.
 
+## Locking
+
+![The hidden lock, panel out](viewer/iter-0017/renders/verrou-bloque.jpg)
+
+The panel drives two bolts hidden in the arcade: it releases them on its way out and pulls them back on its way
+in. The sides of the cabinet have no hole and no handle. The doors lock by themselves and open with a magnetic
+key. Details are in the [wooden prototype](wood-prototype.md#the-hidden-lock).
+
 ## Still to decide
 - The marquee: a fixed light-up logo, or an animated display.
-- Keep the hand pins, or go back to the automatic latch of the scale model: to be seen after the prototype
-  tests.

@@ -6,11 +6,11 @@ D,Fond,18,770,472,1
 E,Plateau (dessus du meuble),18,724,437,1
 F,Étagère,18,770,200,2
 G,Traverse de l'écran (VESA),18,724,200,1
-H,Traverse du pupitre,18,662,59,2
+H,Traverse du pupitre,18,648,56,2
 I,"Traverse arrière (butée, borne droite)",18,770,40,1
-J,Façade du pupitre,18,716,37,1
-K,Côté du pupitre,18,399,58.9,2
-L,Traverse sous le fond,18,770,29,2
+J,Façade du pupitre,18,714,37,1
+K,Traverse sous le fond,18,770,29,2
+L,Côté du pupitre,18,344,58.9,2
 M,Barre de plaque,18,600,30,2
 N,"Tampon (butée, borne rangée)",18,60,40,2
 O,Dos du meuble,10,937,850,1
@@ -22,9 +22,9 @@ T,Cadre de l'écran,10,724,439,1
 U,Plaque au sol,10,600,462,1
 V,Dessus de la casquette,10,724,361.2,1
 W,Dessous de la casquette (enceintes),10,724,306.8,1
-X,"Dessus du pupitre, commandes",10,698,213,1
+X,"Dessus du pupitre, commandes",10,714,213,1
 Y,Tablette,10,724,204,1
-Z,"Dessus du pupitre, partie plate",10,698,203.5,1
+Z,"Dessus du pupitre, partie plate",10,704,203.5,1
 AA,Bandeau lumineux,10,724,105.3,1
 AB,Bande des boutons,10,724,101,1
 AC,Latte du côté,10,937,60,4
@@ -33,17 +33,20 @@ AE,Latte du côté,10,937,40,4
 AF,Latte du côté,10,372,60,4
 AG,Latte du côté,10,372,30,8
 AH,Latte du côté,10,372,25,2
-AI,Nez de plaque,10,600,12,1
-AJ,Trappe du vérin,10,67,63,1
-AK,Couvre-joint de porte,10,375,10,2
-AL,Patin (chute de 10 + feutre),10,60,60,4
-AM,Latte du côté,10,127,25,2
+AI,Trappe du vérin,10,67,63,1
+AJ,Couvre-joint de porte,10,375,10,2
+AK,Patin (chute de 10 + feutre),10,60,60,4
+AL,Latte du côté,10,127,25,2
+AM,Nez de plaque,10,250,12,2
 AN,Latte du côté,10,107,25,2
 AO,Latte du côté,10,47,45,2
-AP,Tasseau 20 × 20,20,617,20,2
-AP,Tasseau 20 × 20,20,305,20,2
-AP,Tasseau 20 × 20,20,242.3,20,2
-AP,Tasseau 20 × 20,20,240,20,2
-AP,Tasseau 20 × 20,20,160,20,2
-AP,Tasseau 20 × 20,20,32,20,2
-AP,Tasseau 20 × 20,20,30,20,2
+AP,Fond du pupitre,3,647,213.5,1
+AQ,Joue du pupitre (cache la coulisse),3,210,68.8,2
+AR,Tasseau 20 × 20,20,617,20,2
+AR,Tasseau 20 × 20,20,305,20,2
+AR,Tasseau 20 × 20,20,300,20,2
+AR,Tasseau 20 × 20,20,242.3,20,2
+AR,Tasseau 20 × 20,20,240,20,2
+AR,Tasseau 20 × 20,20,160,20,2
+AR,Tasseau 20 × 20,20,32,20,2
+AR,Tasseau 20 × 20,20,30,20,2

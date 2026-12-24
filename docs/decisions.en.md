@@ -66,6 +66,10 @@ the [project evolution](evolution.en.md).
 | D51 | **Samsung Odyssey G5 S32FG506EU monitor** | Flat, 715 mm wide, 3.6 kg, external power supply, sold in France | Owner, among four models suggested by the AI | [0016](journal/0016-samsung-monitor.en.md) | In force |
 | D52 | The PC and the console stay plugged in together: DisplayPort and HDMI, so six cables in the axle | The monitor has only one socket of each; nothing to swap | AI, approved by the owner | [0016](journal/0016-samsung-monitor.en.md) | In force |
 | D53 | The sound leaves from the monitor's headphone jack to the amplifier | It works for the PC and the console, with no extra cable in the axle | AI | [0016](journal/0016-samsung-monitor.en.md) | Suggested |
+| D54 | **Bolts hidden in the arcade, driven by the panel** | The two pins showed on the sides, and could be forgotten | Owner's request, AI's solution | [0017](journal/0017-hidden-lock.en.md) | In force, replaces the pins |
+| D55 | A 3 mm cheek, a brush seal and a bottom hide the slides and wires of the panel | Metal showed from the side and from above | Suggested by the AI, approved by the owner | [0017](journal/0017-hidden-lock.en.md) | In force |
+| D56 | The doors lock with two screws hidden in their edge, lifted by a magnetic key | Without pins, only the doors hold the stowed arcade | Principle approved by the owner, AI's solution | [0017](journal/0017-hidden-lock.en.md) | In force, to be tried |
+| D57 | An orange knob in the middle of the strip releases the panel; the USB port moves 11 cm sideways | The former barrel bolt was out of reach | AI | [0017](journal/0017-hidden-lock.en.md) | Suggested |
 
 ## Changes of mind
 
@@ -90,6 +94,9 @@ What changed along the way, and why.
 | 0014 | Struts and cables in an open 22 mm gap (D42, D44), **suggested by the AI** and first approved | Seen in 3D, they are ugly with the arcade open. The AI had checked the forces, not the looks | Hide everything in the sides, back to the idea of a tube for the cables (D45) |
 | 0015 | Single-board sides, for simplicity (D42) | Without thickness, nothing can be hidden | Back to double sides, but assembled flat with strips (D46) |
 | 0015 | A black brush strip to close the strut slot, **suggested by the AI** | The owner still sees the half ring with the arcade open | Wood-coloured flap, brush seal, shorter cut (D50) |
+| 0017 | Two pins pushed in from the sides (D26), **suggested by the AI** for simplicity | The owner finds it a pity to see them | Back to the panel-driven lock of step 0008, simplified (D54) |
+| 0017 | A barrel bolt behind the button strip, **a mistake by the AI** since step 0010 | It could not be reached, and it touched the USB port | A printed latch, with a knob (D57) |
+| 0017 | An off-the-shelf magnetic latch on the doors, **suggested by the AI** | It screws to the inner face, which ends up outside when the door is folded back | Screws hidden in the edge (D56) |
 
 ## What the AI suggested
 
@@ -107,6 +114,7 @@ What changed along the way, and why.
 | 0014 | Cable loop in the open, with a divider | Set aside: "it's ugly" |
 | 0015 | 80 mm hollow axle, one short strut in the right side, sandwich sides | Approved: "ok, I approve" |
 | 0016 | Four 32-inch monitors: Samsung S32FG506EU, LG 32G620B, LG 32GS75Q, iiyama GB3272QSU | Samsung chosen |
+| 0017 | Panel-driven lock, magnetic child lock on the doors, hidden slides | Approved: "yes, I approve" |
 
 ## Open questions
 
@@ -114,3 +122,4 @@ What changed along the way, and why.
 - 6 or 8 buttons per player?
 - Sound from the monitor's headphone jack (D53)?
 - Does the monitor switch from the PC to the console by itself? To be tried before closing the back
+- Is the orange panel knob (D57) all right?

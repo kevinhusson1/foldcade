@@ -67,6 +67,10 @@ chaque version dans l'[évolution du projet](evolution.fr.md).
 | D51 | **Écran Samsung Odyssey G5 S32FG506EU** | Plat, 715 mm de large, 3,6 kg, alimentation externe, en vente en France | Porteur, parmi quatre modèles proposés par l'IA | [0016](journal/0016-samsung-monitor.fr.md) | En vigueur |
 | D52 | Le PC et la console restent branchés ensemble : DisplayPort et HDMI, donc six câbles dans l'axe | L'écran n'a qu'une prise de chaque ; rien à rebrancher | IA, validée par le porteur | [0016](journal/0016-samsung-monitor.fr.md) | En vigueur |
 | D53 | Le son part de la prise casque de l'écran vers l'ampli | Il marche pour le PC et la console, sans câble de plus dans l'axe | IA | [0016](journal/0016-samsung-monitor.fr.md) | Proposée |
+| D54 | **Des verrous cachés dans la borne, commandés par le pupitre** | Les deux broches se voyaient sur les côtés, et on pouvait les oublier | Demande du porteur, solution de l'IA | [0017](journal/0017-hidden-lock.fr.md) | En vigueur, remplace les broches |
+| D55 | Une joue de 3 mm, un joint brosse et un fond cachent les glissières et les fils du pupitre | Du métal se voyait de côté et d'en haut | Proposée par l'IA, validée par le porteur | [0017](journal/0017-hidden-lock.fr.md) | En vigueur |
+| D56 | Les portes se bloquent avec deux vis cachées dans leur chant, levées par une clé aimantée | Sans broches, seules les portes retiennent la borne rangée | Principe validé par le porteur, solution de l'IA | [0017](journal/0017-hidden-lock.fr.md) | En vigueur, à essayer |
+| D57 | Un bouton orange au milieu de la bande libère le pupitre ; la prise USB se décale de 11 cm | L'ancienne targette était inaccessible | IA | [0017](journal/0017-hidden-lock.fr.md) | Proposée |
 
 ## Remises en question
 
@@ -91,6 +95,9 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0014 | Vérins et câbles dans un espace ouvert de 22 mm (D42, D44), **proposés par l'IA** et d'abord validés | Vus en 3D, ils sont laids borne ouverte. L'IA avait vérifié les efforts, pas l'aspect | Tout cacher dans les côtés, retour à l'idée d'un tube pour les câbles (D45) |
 | 0015 | Des côtés en une seule planche, pour simplifier (D42) | Sans épaisseur, rien ne peut être caché | Retour à des côtés doubles, mais assemblés à plat avec des lattes (D46) |
 | 0015 | Un joint balai noir pour fermer la fente du vérin, **proposé par l'IA** | Le porteur voit encore le demi-anneau, borne dépliée | Volet couleur bois, joint brosse, découpe raccourcie (D50) |
+| 0017 | Deux broches à enfiler par les côtés (D26), **proposées par l'IA** pour simplifier | Le porteur trouve dommage de les voir | Retour au verrou par le pupitre de l'étape 0008, simplifié (D54) |
+| 0017 | Une targette derrière la bande des boutons, **erreur de l'IA** depuis l'étape 0010 | On ne pouvait pas l'attraper, et elle touchait la prise USB | Un loquet imprimé, avec un bouton (D57) |
+| 0017 | Un loquet magnétique du commerce sur les portes, **proposé par l'IA** | Il se visse sur la face intérieure, qui se retrouve dehors quand la porte est rabattue | Des vis cachées dans le chant (D56) |
 
 ## Ce que l'IA a proposé
 
@@ -108,6 +115,7 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0014 | Boucle de câbles à l'air libre, avec cloison | Écartée : « c'est moche » |
 | 0015 | Axe creux de 80 mm, un vérin court dans le côté droit, côtés en sandwich | Validés : « ok, je valide » |
 | 0016 | Quatre écrans de 32 pouces : Samsung S32FG506EU, LG 32G620B, LG 32GS75Q, iiyama GB3272QSU | Samsung retenu |
+| 0017 | Verrou commandé par le pupitre, sécurité magnétique sur les portes, glissières cachées | Validés : « oui je valide » |
 
 ## Questions ouvertes
 
@@ -115,3 +123,4 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 - 6 ou 8 boutons par joueur ?
 - Son par la prise casque de l'écran (D53) ?
 - L'écran passe-t-il seul du PC à la console ? À essayer avant de fermer le dos
+- Le bouton orange du pupitre (D57) convient-il ?
