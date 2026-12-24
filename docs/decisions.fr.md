@@ -65,7 +65,7 @@ chaque version dans l'[évolution du projet](evolution.fr.md).
 | D49 | Un seul vérin de 800 N, caché à droite, au lieu de deux de 250 N | Un côté pour la force, un côté pour les câbles | IA, validée par le porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur |
 | D50 | Un volet et un joint brosse cachent la fente et le jeu, vus de dessus ; le demi-anneau reste derrière le flanc | On voyait encore le demi-anneau, borne dépliée | Demande du porteur, solution de l'IA | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur |
 | D51 | **Écran Samsung Odyssey G5 S32FG506EU** | Plat, 715 mm de large, 3,6 kg, alimentation externe, en vente en France | Porteur, parmi quatre modèles proposés par l'IA | [0016](journal/0016-samsung-monitor.fr.md) | En vigueur |
-| D52 | Le PC et la console restent branchés ensemble : DisplayPort et HDMI, donc six câbles dans l'axe | L'écran n'a qu'une prise de chaque ; rien à rebrancher | IA | [0016](journal/0016-samsung-monitor.fr.md) | Proposée |
+| D52 | Le PC et la console restent branchés ensemble : DisplayPort et HDMI, donc six câbles dans l'axe | L'écran n'a qu'une prise de chaque ; rien à rebrancher | IA, validée par le porteur | [0016](journal/0016-samsung-monitor.fr.md) | En vigueur |
 | D53 | Le son part de la prise casque de l'écran vers l'ampli | Il marche pour le PC et la console, sans câble de plus dans l'axe | IA | [0016](journal/0016-samsung-monitor.fr.md) | Proposée |
 
 ## Remises en question
@@ -113,4 +113,5 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 
 - Bandeau LED : un logo lumineux fixe, ou un affichage animé ?
 - 6 ou 8 boutons par joueur ?
-- PC et console branchés ensemble (D52), son par la prise casque (D53) ?
+- Son par la prise casque de l'écran (D53) ?
+- L'écran passe-t-il seul du PC à la console ? À essayer avant de fermer le dos

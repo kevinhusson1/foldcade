@@ -64,7 +64,7 @@ the [project evolution](evolution.en.md).
 | D49 | A single 800 N strut, hidden on the right, instead of two 250 N ones | One side for the force, one side for the cables | AI, approved by the owner | [0015](journal/0015-hidden-mechanism.en.md) | In force |
 | D50 | A flap and a brush seal hide the slot and the gap from above; the half ring stays behind the flank | The half ring still showed with the arcade open | Owner's request, AI's solution | [0015](journal/0015-hidden-mechanism.en.md) | In force |
 | D51 | **Samsung Odyssey G5 S32FG506EU monitor** | Flat, 715 mm wide, 3.6 kg, external power supply, sold in France | Owner, among four models suggested by the AI | [0016](journal/0016-samsung-monitor.en.md) | In force |
-| D52 | The PC and the console stay plugged in together: DisplayPort and HDMI, so six cables in the axle | The monitor has only one socket of each; nothing to swap | AI | [0016](journal/0016-samsung-monitor.en.md) | Suggested |
+| D52 | The PC and the console stay plugged in together: DisplayPort and HDMI, so six cables in the axle | The monitor has only one socket of each; nothing to swap | AI, approved by the owner | [0016](journal/0016-samsung-monitor.en.md) | In force |
 | D53 | The sound leaves from the monitor's headphone jack to the amplifier | It works for the PC and the console, with no extra cable in the axle | AI | [0016](journal/0016-samsung-monitor.en.md) | Suggested |
 
 ## Changes of mind
@@ -112,4 +112,5 @@ What changed along the way, and why.
 
 - LED marquee: a fixed light-up logo, or an animated display?
 - 6 or 8 buttons per player?
-- PC and console plugged in together (D52), sound from the headphone jack (D53)?
+- Sound from the monitor's headphone jack (D53)?
+- Does the monitor switch from the PC to the console by itself? To be tried before closing the back

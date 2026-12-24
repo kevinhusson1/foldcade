@@ -181,6 +181,12 @@ holes, drill them at 5 mm. Screw the monitor to the crossbar, then the crossbar 
 set 2 cm higher or lower. Plug everything in, then do the settings **before closing the back**: automatic
 input, and standby when the PC turns off. The monitor button is out of reach afterwards.
 
+**Going from the PC to the console.** Both stay plugged in. Samsung says this monitor changes input by
+itself ("Auto Source Switch+"), but users of similar models report failures. Try it with the back open, both
+ways: turn the console on, then off. If it does not follow, put a small HDMI switch with a button on the
+shelf: the PC and the console plug into it, and a single picture cable runs through the axle. Nothing changes
+in the wood.
+
 ![The monitor from behind: the crossbar leaves the button and the sockets free](viewer/iter-0016/renders/ecran.jpg)
 
 ![Running the cables, arcade back removed](viewer/iter-0015/renders/montage-cables.jpg)

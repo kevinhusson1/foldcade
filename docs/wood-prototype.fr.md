@@ -189,6 +189,12 @@ règle de 2 cm vers le haut ou le bas. Branchez, puis faites les réglages **ava
 entrée automatique, et mise en veille quand le PC s'éteint. Le bouton de l'écran n'est plus accessible
 ensuite.
 
+**Passer du PC à la console.** Les deux restent branchés. Samsung annonce que cet écran change d'entrée tout
+seul (« Auto Source Switch+ »), mais des utilisateurs de modèles proches signalent des ratés. Essayez-le
+dos ouvert, dans les deux sens : allumez la console, puis éteignez-la. S'il ne suit pas, posez un petit
+commutateur HDMI à bouton sur l'étagère : le PC et la console s'y branchent, et un seul câble d'image passe
+dans l'axe. Rien ne change dans le bois.
+
 ![L'écran vu de dos : la traverse laisse libres le bouton et les prises](viewer/iter-0016/renders/ecran.jpg)
 
 ![Passage des câbles, dos de la borne ouvert](viewer/iter-0015/renders/montage-cables.jpg)
