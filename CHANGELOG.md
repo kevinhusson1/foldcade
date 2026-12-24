@@ -31,6 +31,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/) · Versioning: [SemVer](
 - Croquis de la borne 32 pouces, itération 0012 (`docs/viewer/iter-0012/`) : trois silhouettes comparées, C retenue (grande casquette, enceintes et LED au-dessus d'un écran plus bas) ; registre des décisions (`docs/decisions`) ; cahier des charges v0.2 ; entrée de journal 0012.
 - Printable 1:5 model of the 32-inch arcade, iteration 0013 (`docs/viewer/iter-0013/`): 58 parts, 11 sliced plates, shelves behind the stowed screen, VESA crossbar, sloped controls, 26 checks; final version page (`docs/final-design`) with a gas strut study; logbook entry 0013. Not printed yet.
 - Maquette imprimable au 1:5 de la borne 32 pouces, itération 0013 (`docs/viewer/iter-0013/`) : 58 pièces, 11 plateaux tranchés, étagères derrière l'écran rangé, traverse VESA, commandes inclinées, 26 vérifications ; page version finale (`docs/final-design`) avec étude de vérins à gaz ; entrée de journal 0013. Pas encore imprimée.
+- 32-inch wooden prototype, iteration 0014 (`docs/viewer/iter-0014/`), set aside by the owner: two gas struts and a simulated cable loop in an open 22 mm gap, 144 parts, 12 pages of drawings, 26 checks; logbook entry 0014.
+- Prototype en bois 32 pouces, itération 0014 (`docs/viewer/iter-0014/`), écarté par le porteur : deux vérins à gaz et une boucle de câbles simulée dans un espace ouvert de 22 mm, 144 pièces, 12 pages de plans, 26 vérifications ; entrée de journal 0014.
 
 ### Changed / Modifié
 - Concept: Swap Arcade public specs, decisions D1–D8, requirements R1–R14 (floor-standing movable cabinet, powerful PC, motion controls, basic tools + 3D printing).

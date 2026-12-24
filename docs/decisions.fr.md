@@ -55,7 +55,10 @@ chaque version dans l'[évolution du projet](evolution.fr.md).
 | D39 | Aucune pièce en métal à fabriquer | Le porteur travaille le bois, pas l'acier | Porteur | [0013](journal/0013-32-inch-scale-model.fr.md) | En vigueur |
 | D40 | L'ordinateur va sur une étagère, il ne se retourne plus avec la borne | Moins lourd à lever, plus facile d'accès | IA | [0013](journal/0013-32-inch-scale-model.fr.md) | Proposée |
 | D41 | L'écran est vissé sur une traverse en bois entre les deux flancs | Fixation VESA standard, sans métal à fabriquer | IA | [0013](journal/0013-32-inch-scale-model.fr.md) | Proposée, faite sur la maquette |
-| D42 | Deux vérins à gaz du commerce, et des côtés en une seule planche avec 22 mm d'espace | Effort divisé par deux et demi, plus de double côté à creuser | IA | [0013](journal/0013-32-inch-scale-model.fr.md) | **À valider par le porteur** |
+| D42 | Deux vérins à gaz du commerce, et des côtés en une seule planche avec 22 mm d'espace | Effort divisé par deux et demi, plus de double côté à creuser | IA | [0013](journal/0013-32-inch-scale-model.fr.md) | Validée le 2026-12-24, puis abandonnée le même jour : voir D45 |
+| D43 | Prévoir le passage des câbles entre la partie qui bascule et le meuble | Les câbles doivent travailler sans souffrir pendant la rotation | Porteur | [0014](journal/0014-32-inch-wood-prototype.fr.md) | En vigueur |
+| D44 | Une boucle de câbles libre dans l'espace de 22 mm, derrière une cloison | Rayon de 7 cm, loin du vérin | IA | [0014](journal/0014-32-inch-wood-prototype.fr.md) | Écartée |
+| D45 | **Borne ouverte, ni câble ni vérin ne doit se voir** | Les pièces techniques apparentes sont laides | Porteur | [0014](journal/0014-32-inch-wood-prototype.fr.md) | En vigueur |
 
 ## Remises en question
 
@@ -77,6 +80,7 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0012 | Garder le mécanisme final tel quel (D27) | Aucune pièce en acier ne peut être fabriquée | Mécanisme final à repenser en bois, impression 3D et quincaillerie du commerce (D39) |
 | 0013 | Le PC logé dans la borne, derrière l'écran | Des étagères sont possibles dans le bas du meuble | Le PC va sur une étagère (D40) |
 | 0013 | Des vérins qui ramènent l'effort à 11 N, **premier calcul de l'IA** | Le vérin traversait la vis d'axe : le calcul était faux | Vérins écartés de l'axe, effort réaliste de 44 N (D42) |
+| 0014 | Vérins et câbles dans un espace ouvert de 22 mm (D42, D44), **proposés par l'IA** et d'abord validés | Vus en 3D, ils sont laids borne ouverte. L'IA avait vérifié les efforts, pas l'aspect | Tout cacher dans les côtés, retour à l'idée d'un tube pour les câbles (D45) |
 
 ## Ce que l'IA a proposé
 
@@ -90,11 +94,11 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0010 | Côtés en une planche, axe en vis M12, cales et broches | Plans faits, pas encore construits |
 | 0012 | Trois silhouettes : A Classique, B Famille, C Grande casquette | C retenue |
 | 0012 | Deux prises USB sous l'écran, reset à tenir 3 secondes | En attente |
-| 0013 | PC sur une étagère, traverse d'écran en bois, vérins à gaz avec côtés simples | En attente |
+| 0013 | PC sur une étagère, traverse d'écran en bois, vérins à gaz avec côtés simples | Validés, puis côtés simples abandonnés à l'étape 0014 |
+| 0014 | Boucle de câbles à l'air libre, avec cloison | Écartée : « c'est moche » |
 
 ## Questions ouvertes
 
-- Côtés simples et vérins à gaz pour la version finale (D42) ?
 - Bandeau LED : un logo lumineux fixe, ou un affichage animé ?
 - 6 ou 8 boutons par joueur ?
 - Quel modèle exact d'écran de 32 pouces ?

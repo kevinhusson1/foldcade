@@ -4,9 +4,9 @@ Une version à l'échelle 1, avec un mécanisme volontairement simple, pour vér
 retournement avant de construire la version finale. Des planches droites, des vis, et trois
 petites pièces imprimées.
 
-!!! danger "Version 27 pouces, à ne pas construire"
-    La borne passe à un écran de 32 pouces ([étape 0012](journal/0012-32-inch-sketches.md)). Le prototype sera refait à ces
-    cotes ; cette page décrit encore la version précédente.
+!!! danger "Rien à construire pour l'instant"
+    Cette page décrit encore la version 27 pouces. Les plans rangés dans `hardware/` sont ceux de la première
+    version 32 pouces, [écartée à l'étape 0014](journal/0014-32-inch-wood-prototype.md). La suivante cache le mécanisme.
 
 !!! warning "Vérifié par calcul, pas encore construit"
     Les vérifications passent sur le modèle, mais aucun exemplaire n'existe encore.

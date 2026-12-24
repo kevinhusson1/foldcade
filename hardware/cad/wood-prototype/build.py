@@ -14,13 +14,14 @@ from pathlib import Path
 
 import numpy as np
 
+import cables
 import nesting
 import plans
 import proto_model as P
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-VIEW = ROOT / "docs" / "viewer" / "iter-0010"
+VIEW = ROOT / "docs" / "viewer" / "iter-0014"
 CUT = ROOT / "hardware" / "cutting-plans" / "wood-prototype"
 PRT = ROOT / "hardware" / "3d-prints" / "wood-prototype"
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
@@ -41,7 +42,9 @@ def do_viewer():
         if p["equip"]:
             d["q"] = 1
         parts.append(d)
-    K = dict(axY=P.AXY, axZ=P.AXZ, travel=P.TRAVEL, plate=P.PLATE_TRAVEL, hx=P.HGX, hz=P.HGZ, scr=[*map(float, np.array([0, 295]) + P.sd * 180 + P.sn * (P.t - 0.6)), *map(float, P.sd)])
+    L = json.loads(cables.OUT.read_text(encoding="utf-8"))
+    K = dict(axY=P.AXY, axZ=P.AXZ, travel=P.TRAVEL, plate=P.PLATE_TRAVEL, hx=P.HGX, hz=P.HGZ, scr=[*map(float, np.array(P.K1) + P.sd * 220 + P.sn * (P.t + 2.4)), *map(float, P.sd)],
+             bolt=[*map(float, P.BOLT_DIR)], sa=P.STRUT_A, sb=P.STRUT_B, xg=P.XG, slot=P.SLOT, loop=dict(a=L["angles"], r=L["radius"], p=[[round(c) for q in p[::2] for c in q] for p in L["paths"]]))
     (VIEW / "model.js").write_text("/* genere par hardware/cad/wood-prototype/build.py ; CERN-OHL-P-2.0, FoldCade contributors */\n"
                                    f"window.FC_MODEL={json.dumps(dict(k=K, parts=parts), ensure_ascii=False, separators=(',', ':'))};\n", encoding="utf-8", newline="\n")
     print(f"visionneuse : {len(parts)} pièces, {tris} triangles, {(VIEW / 'model.js').stat().st_size / 1e3:.0f} ko")
@@ -49,18 +52,25 @@ def do_viewer():
 
 HARDWARE = [
     # ref, qte, fr, en, variante fr, variante en
-    ("Q1", 4, "Vis M12 × 50 tête fraisée, classe 8.8 ou 10.9 : 2 posées, 2 de rechange", "M12 × 50 countersunk screws, class 8.8 or 10.9: 2 fitted, 2 spare", "", ""),
+    ("Q1", 4, "Vis M12 × 55 tête fraisée, classe 8.8 ou 10.9 : 2 posées, 2 de rechange", "M12 × 55 countersunk screws, class 8.8 or 10.9: 2 fitted, 2 spare", "", ""),
     ("Q2", 2, "Écrou bas M12 (6 mm) + rondelle plate, frein-filet", "M12 thin nut (6 mm) + flat washer, threadlocker", "", ""),
-    ("Q3", 2, "Boulon M12 × 60 tête hexagonale (broche de blocage)", "M12 × 60 hex bolt (locking pin)", "Tige acier Ø 12", "Ø 12 steel rod"),
-    ("Q4", 6, "Charnière à ailes plates de 60 mm, ouverture 270°, + vis 3 × 16", "60 mm flat hinge, opening to 270°, + 3 × 16 screws", "Hettich Selekta Pro 2000, version 270°", "Hettich Selekta Pro 2000, 270° version"),
-    ("Q5", 1, "Paire de coulisses à billes 300 mm, épaisseur 12,7 mm, sortie totale", "Pair of 300 mm ball-bearing slides, 12.7 mm thick, full extension", "Modèle 45 kg si disponible", "45 kg model if available"),
-    ("Q6", 1, "Targette plate de 55 à 60 mm, tige Ø 8", "Flat barrel bolt, 55 to 60 mm, Ø 8 rod", "", ""),
-    ("Q7", 2, "Aimant de placard", "Cupboard magnet", "", ""),
-    ("Q8", 4, "Patin feutre ou caoutchouc de 3 mm", "3 mm felt or rubber pad", "", ""),
-    ("Q9", 100, "Vis à bois 4 × 50 (assemblages dans le chant du 18)", "4 × 50 wood screws (joints into 18 mm edges)", "", ""),
-    ("Q10", 100, "Vis à bois 4 × 25 (panneaux de 10 sur tasseaux)", "4 × 25 wood screws (10 mm panels onto battens)", "", ""),
-    ("Q11", 1, "Colle à bois vinylique", "PVA wood glue", "", ""),
-    ("Q12", 2, "Tasseau 20 × 20, longueur de 2 m", "20 × 20 batten, 2 m length", "", ""),
+    ("Q3", 2, "Boulon M12 × 70 tête hexagonale (broche de blocage)", "M12 × 70 hex bolt (locking pin)", "", ""),
+    ("Q4", 2, "Vérin à gaz 250 N, 585 mm sorti, course 250 mm, embouts à rotule", "250 N gas strut, 585 mm extended, 250 mm stroke, ball socket ends", "Force à choisir après pesée", "Choose the force after weighing"),
+    ("Q5", 4, "Rotule à vis M8 et écrou, centre de la bille à 11 mm au plus de l'appui", "M8 ball stud and nut, ball centre at most 11 mm from its shoulder", "", ""),
+    ("Q6", 6, "Charnière à ailes plates de 60 mm, ouverture 270°, + vis 3 × 16", "60 mm flat hinge, opening to 270°, + 3 × 16 screws", "Hettich Selekta Pro 2000, version 270°", "Hettich Selekta Pro 2000, 270° version"),
+    ("Q7", 1, "Paire de coulisses à billes 300 mm, épaisseur 12,7 mm, sortie totale", "Pair of 300 mm ball-bearing slides, 12.7 mm thick, full extension", "Modèle 45 kg si disponible", "45 kg model if available"),
+    ("Q8", 1, "Targette plate de 55 à 60 mm, tige Ø 8", "Flat barrel bolt, 55 to 60 mm, Ø 8 rod", "", ""),
+    ("Q9", 4, "Vis M4 et rondelle pour la fixation VESA, longueur selon l'écran (souvent 30 mm)", "M4 screw and washer for the VESA mount, length to suit the monitor (often 30 mm)", "", ""),
+    ("Q10", 4, "Petite équerre 20 × 20 (cadre de l'écran)", "Small 20 × 20 angle bracket (screen frame)", "", ""),
+    ("Q11", 2, "Collier de câbles à visser, largeur 40 mm", "Screw-on cable clip, 40 mm wide", "", ""),
+    ("Q12", 1, "Gaine tressée souple Ø 20, longueur 1 m", "Flexible braided sleeve, Ø 20, 1 m", "", ""),
+    ("Q13", 2, "Aimant de placard", "Cupboard magnet", "", ""),
+    ("Q14", 4, "Patin feutre ou caoutchouc de 3 mm", "3 mm felt or rubber pad", "", ""),
+    ("Q15", 120, "Vis à bois 4 × 50 (assemblages dans le chant du 18)", "4 × 50 wood screws (joints into 18 mm edges)", "", ""),
+    ("Q16", 100, "Vis à bois 4 × 25 (panneaux de 10 sur tasseaux)", "4 × 25 wood screws (10 mm panels onto battens)", "", ""),
+    ("Q17", 1, "Colle à bois vinylique", "PVA wood glue", "", ""),
+    ("Q18", 2, "Tasseau 20 × 20, longueur de 2 m", "20 × 20 batten, 2 m length", "", ""),
+    ("Q19", 2, "Joint balai de 20 mm, 50 cm (facultatif : cache l'espace de 22 mm)", "20 mm brush strip, 50 cm (optional: hides the 22 mm gap)", "", ""),
 ]
 
 
@@ -74,7 +84,7 @@ def do_plans():
         for i, s in enumerate(svgs):
             (VIEW / "plans" / f"plan-{i + 1:02d}.{lang}.svg").write_text(s, encoding="utf-8", newline="\n")
         tmp = Path(tempfile.mkdtemp(prefix="foldcade-"))
-        title = "FoldCade, plans du prototype en bois" if lang == "fr" else "FoldCade, wooden prototype drawings"
+        title = "FoldCade, plans du prototype en bois de la borne 32 pouces" if lang == "fr" else "FoldCade, wooden prototype drawings, 32-inch arcade"
         (tmp / "p.html").write_text(f"<!doctype html><html lang={lang}><meta charset=utf-8><title>{title}</title><style>@page{{size:297mm 210mm;margin:0}}*{{margin:0}}svg{{display:block;width:297mm;height:209.8mm;break-after:page}}svg:last-of-type{{break-after:auto}}</style>"
                                     + "".join(svgs), encoding="utf-8")
         dst = CUT / f"foldcade-wood-prototype-plans.{lang}.pdf"
@@ -110,14 +120,30 @@ def printed():
     kn -= Pos(0, 0, 12) * extrude(RegularPolygon(19.3 / 2, 6, major_radius=False), 20)
     # gabarit : se pose sur le bord (haut du cote ou bas du flanc) ; avant-trous a 45 mm du bord
     A0 = (Align.CENTER, Align.MIN, Align.MIN)
-    gab = Pos(65, -6, 0) * Box(180, 66, 6, align=A0) + Pos(65, -6, 0) * Box(180, 6, 16, align=A0)
-    for x in (0, 150):
+    gab = Pos(100, -6, 0) * Box(232, 66, 6, align=A0) + Pos(100, -6, 0) * Box(232, 6, 16, align=A0)
+    for x in (0, 200):
         gab -= Pos(x, 45, 0) * Cylinder(2.1, 6, align=C0)
         gab -= Pos(x, 0, 0) * Rot(0, 0, 45) * Box(3, 3, 40)
         gab -= Pos(x, 60, 0) * Rot(0, 0, 45) * Box(3, 3, 40)
-    for x in (30, 105):
+    for x in (35, 100, 165):
         gab -= Pos(x, 28, 0) * Cylinder(14, 6, align=C0)
-    return {"bague-axe": (bag, 2), "poignee-broche": (kn, 2), "gabarit-percage": (gab, 1)}
+    # goulotte : dans la fente du flanc gauche, elle fait passer les cables de l'interieur a l'espace technique, rayon 50
+    from math import acos, sin
+    from build123d import Polygon
+    w, h = P.SLOT[2] - P.SLOT[0] - 0.6, P.SLOT[3] - P.SLOT[1] - 0.6
+    ph = acos(1 - 37 / 100)
+    arc = [(50 * np.sin(a), -9.5 + 50 * (1 - np.cos(a))) for a in np.linspace(0, ph, 14)]
+    end = arc[-1]
+    arc += [(end[0] + 50 * (np.sin(ph) - np.sin(a)), end[1] + 50 * (np.cos(a) - np.cos(ph))) for a in np.linspace(ph, 0, 14)[1:]]
+    line = np.array([(-30, arc[0][1]), *arc, (arc[-1][0] + 30, arc[-1][1])])             # le long de la fente (haut vers bas), a travers l'epaisseur
+    line[:, 0] += h / 2 - arc[-1][0] / 2
+    tan = np.gradient(line, axis=0)
+    nor = np.stack([-tan[:, 1], tan[:, 0]], 1) / np.hypot(*tan.T)[:, None]
+    ring = [tuple(q) for q in line + 8.5 * nor] + [tuple(q) for q in (line - 8.5 * nor)[::-1]]
+    area = sum(ring[i - 1][0] * ring[i][1] - ring[i][0] * ring[i - 1][1] for i in range(len(ring)))
+    ring = ring if area > 0 else ring[::-1]
+    gou = Pos(h / 2, 9, 0) * Box(h, 18, w, align=C0) - Pos(0, 0, 3.6) * extrude(Polygon(*ring, align=None), w - 7.2)
+    return {"bague-axe": (bag, 2), "poignee-broche": (kn, 2), "gabarit-percage": (gab, 1), "passe-cables": (gou, 1)}
 
 
 def do_prints():
@@ -125,9 +151,9 @@ def do_prints():
     sys.path.insert(0, str(HERE.parent / "scale-model-1-5"))
     import bambu
     tmp = Path(tempfile.mkdtemp(prefix="foldcade-"))
-    objs, spots = [], iter([(30, 130), (80, 130), (30, 190), (90, 190), (110, 50)])
+    objs, spots = [], iter([(30, 130), (80, 130), (30, 190), (90, 190), (125, 50), (160, 140)])
     for n, (p, q) in printed().items():
-        assert p.is_valid and len(p.solids()) == 1, n
+        assert p.is_valid and len(p.solids()) == 1, (n, p.is_valid, len(p.solids()))
         v, f = p.tessellate(0.03, 0.25)
         V = np.array([(a.X, a.Y, a.Z) for a in v], "<f4")
         V -= np.append((V.max(0) + V.min(0))[:2] / 2, V[:, 2].min()).astype("<f4")
@@ -144,7 +170,7 @@ def do_prints():
         for _ in range(q):
             x, y = next(spots)
             objs.append(dict(path=str(PRT / f"{n}.stl"), count=1, filaments=[1], assemble_index=[len(objs) + 1], pos_x=[float(x)], pos_y=[float(y)], pos_z=[0], print_params={"wall_loops": "5", "sparse_infill_density": "40%"}))
-    (tmp / "plates.json").write_text(json.dumps(dict(plates=[dict(plate_name="Prototype en bois : bagues, poignées, gabarit", need_arrange=False, objects=objs)])), encoding="utf-8")
+    (tmp / "plates.json").write_text(json.dumps(dict(plates=[dict(plate_name="Prototype en bois : bagues, poignées, gabarit, goulotte", need_arrange=False, objects=objs)])), encoding="utf-8")
     (m, pr), fil = bambu.write_profiles(tmp / "prof", colours=["#E0601F"], filament="Bambu PETG Basic @BBL A1")
     rc = bambu.run(["--load-settings", f"{m};{pr}", "--load-filaments", ";".join(map(str, fil)), "--load-assemble-list", tmp / "plates.json", "--curr-bed-type", "Textured PEI Plate",
                     "--slice", "0", "--debug", "2", "--outputdir", tmp, "--export-3mf", "out.3mf"], tmp / "log.txt")

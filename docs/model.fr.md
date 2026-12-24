@@ -77,6 +77,7 @@ Chaque itération reste consultable ; une nouvelle itération crée un nouveau d
 
 | Itération | Date | Niveau | Contenu | Journal |
 |---|---|---|---|---|
+| [0014](viewer/iter-0014/index.html) | 2026-12-24 | Plans, 1:1 | Prototype en bois 32 pouces, vérins et câbles apparents (écarté) | [0014](journal/0014-32-inch-wood-prototype.md) |
 | [0013](viewer/iter-0013/index.html) | 2026-12-23 | LOD1, 1:5 | [Maquette imprimable](scale-model.md) de la borne 32 pouces : grande casquette, étagères | [0013](journal/0013-32-inch-scale-model.md) |
 | [0012](viewer/iter-0012/index.html) | 2026-12-23 | Croquis | Trois silhouettes de borne 32 pouces | [0012](journal/0012-32-inch-sketches.md) |
 | [0010](viewer/iter-0010/index.html) | 2026-12-23 | Plans, 1:1 | [Prototype en bois](wood-prototype.md) : mécanisme simplifié, plans cotés, montage pas à pas | [0010](journal/0010-simple-wooden-prototype.md) |

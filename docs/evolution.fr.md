@@ -11,7 +11,7 @@ quand l'idée a été écartée.
 | 1. Idée et besoin | 0001 à 0003 | Terminée |
 | 2. Conception de la transformation | 0004 à 0007 | Terminée : la borne se retourne par l'avant |
 | 3. Maquette imprimée au 1:5 | 0008 et 0009 | Remplacée par la 0013, jamais imprimée |
-| 4. Prototype en bois, échelle 1 | 0010 | Plans à refaire en 32 pouces |
+| 4. Prototype en bois, échelle 1 | 0010 et 0014 | Première version 32 pouces écartée, la suivante cache le mécanisme |
 | 5. Nouvelle borne de 32 pouces | 0012 et 0013 | Silhouette choisie, maquette prête à imprimer |
 | 6. Version finale | À venir | Dépend des essais du prototype |
 
@@ -30,6 +30,7 @@ Qui a décidé quoi, et ce qui a fait changer d'avis : le [registre des décisio
 | **0010** Prototype en bois | ![0010, meuble fermé](viewer/iter-0010/renders/meuble.jpg) | ![0010, transformation](viewer/iter-0010/renders/retournement.jpg) | ![0010, en jeu](viewer/iter-0010/renders/borne.jpg) |
 | **0012** Croquis 32 pouces, grande casquette | ![0012, meuble fermé](viewer/iter-0012/renders/c-ferme.jpg) | ![0012, transformation](viewer/iter-0012/renders/c-retournement.jpg) | ![0012, en jeu](viewer/iter-0012/renders/c-borne.jpg) |
 | **0013** Maquette 32 pouces, étagères | ![0013, meuble fermé](viewer/iter-0013/renders/meuble.jpg) | ![0013, transformation](viewer/iter-0013/renders/retournement.jpg) | ![0013, en jeu](viewer/iter-0013/renders/borne.jpg) |
+| **0014** Prototype 32 pouces, mécanisme apparent (écarté) | ![0014, meuble fermé](viewer/iter-0014/renders/meuble.jpg) | ![0014, transformation](viewer/iter-0014/renders/retournement.jpg) | ![0014, en jeu](viewer/iter-0014/renders/borne.jpg) |
 
 ## Étape par étape
 
@@ -51,6 +52,7 @@ depuis le site de documentation ; sur GitHub, le lien montre leur code.
 | [0011](journal/0011-project-evolution.fr.md) | Cette page et le classement du dépôt | Une étiquette par étape | | [iter-0011](https://github.com/kevinhusson1/foldcade/tree/iter-0011) |
 | [0012](journal/0012-32-inch-sketches.fr.md) | Trois croquis de la borne 32 pouces | Son et LED au-dessus de l'écran, écran plus bas | [Ouvrir](viewer/iter-0012/index.html) | [iter-0012](https://github.com/kevinhusson1/foldcade/tree/iter-0012) |
 | [0013](journal/0013-32-inch-scale-model.fr.md) | Maquette imprimable de la borne 32 pouces, 58 pièces | Des étagères tiennent derrière l'écran rangé ; aucun métal à fabriquer | [Ouvrir](viewer/iter-0013/index.html) | [iter-0013](https://github.com/kevinhusson1/foldcade/tree/iter-0013) |
+| [0014](journal/0014-32-inch-wood-prototype.fr.md) | Prototype en bois 32 pouces, deux vérins et boucle de câbles apparents | Tout fonctionne par le calcul, mais rien ne doit se voir borne ouverte | [Ouvrir](viewer/iter-0014/index.html) | [iter-0014](https://github.com/kevinhusson1/foldcade/tree/iter-0014) |
 
 ## Idées écartées, mais conservées
 
@@ -63,6 +65,7 @@ depuis le site de documentation ; sur GitHub, le lien montre leur code.
 | Portes basses, dos du module visible | Le haut du meuble fermé était disgracieux | [Étape 0008](journal/0008-printed-scale-model.fr.md), [vue 3D](viewer/iter-0008/index.html) |
 | Portes et bandeau assorti | Un trait restait visible sur la façade | [Étape 0009](journal/0009-full-height-doors.fr.md), [vue 3D](viewer/iter-0009/facade-options/b-bandeau-assorti/index.html) |
 | Croquis A, Classique, et B, Famille | Le son serait parti davantage dans la pièce | [Étape 0012](journal/0012-32-inch-sketches.fr.md), [croquis](viewer/iter-0012/index.html) |
+| Vérins et câbles dans un espace ouvert de 22 mm | Visibles et laids une fois la borne ouverte | [Étape 0014](journal/0014-32-inch-wood-prototype.fr.md), [vue 3D](viewer/iter-0014/index.html) |
 
 ![Les trois croquis comparés à l'étape 0012](viewer/iter-0012/renders/comparaison.jpg)
 

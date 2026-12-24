@@ -6,6 +6,7 @@ Guide: [EN](../../../docs/wood-prototype.en.md) · [FR](../../../docs/wood-proto
 | File / Fichier | EN | FR |
 |---|---|---|
 | `proto_model.py` | Every board (outline, holes, position) and the motion, in real mm | Toutes les planches (contour, perçages, position) et le mouvement, en mm réels |
+| `cables.py` | Shape of the cable bundle at every flip angle; about 20 s | Forme du faisceau de câbles à chaque angle ; environ 20 s |
 | `nesting.py` | Cut list and sheet layout | Liste de débit et plan de coupe |
 | `plans.py` | Dimensioned drawings (SVG) | Plans cotés (SVG) |
 | `check.py` | Paths, stops, forces, stability, sheets; about 5 s | Trajectoires, butées, efforts, stabilité, débit ; environ 5 s |

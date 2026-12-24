@@ -54,7 +54,10 @@ the [project evolution](evolution.en.md).
 | D39 | No metal part to make | The owner works with wood, not steel | Owner | [0013](journal/0013-32-inch-scale-model.en.md) | In force |
 | D40 | The computer goes on a shelf and no longer flips with the arcade | Less weight to lift, easier to reach | AI | [0013](journal/0013-32-inch-scale-model.en.md) | Suggested |
 | D41 | The screen is screwed onto a wooden crossbar between the two flanks | Standard VESA mount, no metal to make | AI | [0013](journal/0013-32-inch-scale-model.en.md) | Suggested, done on the scale model |
-| D42 | Two off-the-shelf gas struts, and single-board sides with a 22 mm gap | Force divided by two and a half, no more double side to hollow out | AI | [0013](journal/0013-32-inch-scale-model.en.md) | **To be validated by the owner** |
+| D42 | Two off-the-shelf gas struts, and single-board sides with a 22 mm gap | Force divided by two and a half, no more double side to hollow out | AI | [0013](journal/0013-32-inch-scale-model.en.md) | Approved on 2026-12-24, then dropped the same day: see D45 |
+| D43 | Plan how the cables run between the flipping part and the cabinet | Cables must move without damage during the rotation | Owner | [0014](journal/0014-32-inch-wood-prototype.en.md) | In force |
+| D44 | A free cable loop in the 22 mm gap, behind a divider | 7 cm radius, away from the strut | AI | [0014](journal/0014-32-inch-wood-prototype.en.md) | Set aside |
+| D45 | **With the arcade open, no cable and no strut may show** | Exposed technical parts are ugly | Owner | [0014](journal/0014-32-inch-wood-prototype.en.md) | In force |
 
 ## Changes of mind
 
@@ -76,6 +79,7 @@ What changed along the way, and why.
 | 0012 | Keep the final mechanism as it is (D27) | No steel part can be made | Final mechanism to rethink with wood, 3D printing and off-the-shelf hardware (D39) |
 | 0013 | The PC inside the arcade, behind the screen | Shelves are possible in the lower cabinet | The PC goes on a shelf (D40) |
 | 0013 | Struts bringing the force down to 11 N, **the AI's first calculation** | The strut went through the axle screw: the calculation was wrong | Struts moved away from the axle, realistic force of 44 N (D42) |
+| 0014 | Struts and cables in an open 22 mm gap (D42, D44), **suggested by the AI** and first approved | Seen in 3D, they are ugly with the arcade open. The AI had checked the forces, not the looks | Hide everything in the sides, back to the idea of a tube for the cables (D45) |
 
 ## What the AI suggested
 
@@ -89,11 +93,11 @@ What changed along the way, and why.
 | 0010 | Single-board sides, M12 screw axle, blocks and pins | Drawings done, not built yet |
 | 0012 | Three outlines: A Classic, B Family, C Deep marquee | C chosen |
 | 0012 | Two USB ports below the screen, reset to be held for 3 seconds | Pending |
-| 0013 | PC on a shelf, wooden screen crossbar, gas struts with single-board sides | Pending |
+| 0013 | PC on a shelf, wooden screen crossbar, gas struts with single-board sides | Approved, then single-board sides dropped at step 0014 |
+| 0014 | Cable loop in the open, with a divider | Set aside: "it's ugly" |
 
 ## Open questions
 
-- Single-board sides and gas struts for the final version (D42)?
 - LED marquee: a fixed light-up logo, or an animated display?
 - 6 or 8 buttons per player?
 - Which exact 32-inch screen model?

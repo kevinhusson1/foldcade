@@ -22,6 +22,7 @@ qui veut nous rejoindre.
 | [0011](0011-project-evolution.md) | 2026-12-23 | Retracer l'évolution du projet | v0.0 | Page d'évolution en images, une étiquette par étape, idées écartées conservées |
 | [0012](0012-32-inch-sketches.md) | 2026-12-23 | Croquis de la borne 32 pouces | v0.0 | Trois silhouettes comparées ; C retenue : grande casquette, son et LED au-dessus de l'écran ; registre des décisions |
 | [0013](0013-32-inch-scale-model.md) | 2026-12-23 | Maquette imprimable de la borne 32 pouces | v0.0 | 58 pièces, 11 plateaux ; étagères derrière l'écran rangé, traverse VESA ; vérins à gaz proposés |
+| [0014](0014-32-inch-wood-prototype.md) | 2026-12-24 | Prototype en bois 32 pouces, mécanisme apparent | v0.0 | Plans complets, puis **écarté** : câbles et vérins visibles borne ouverte |
 
 ## Règles
 
