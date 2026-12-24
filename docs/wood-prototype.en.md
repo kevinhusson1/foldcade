@@ -1,147 +1,215 @@
-# Simplified wooden prototype
+# Wooden prototype, 32 inches
 
-A full-size version with a deliberately simple mechanism, to check the flip before building the
-final version. Straight boards, screws, and three small printed parts.
-
-!!! danger "Nothing to build yet"
-    This page still describes the 27-inch version. The drawings in `hardware/` are those of the first 32-inch
-    version, [set aside at step 0014](journal/0014-32-inch-wood-prototype.md). The next one hides the mechanism.
+The full-size arcade, built with boards, screws, a dozen small printed parts and off-the-shelf hardware.
+**No metal part to make.** Once the arcade is open, neither the cables nor the strut show: they are
+inside the thickness of the sides.
 
 !!! warning "Checked by calculation, not built yet"
-    The checks pass on the model, but no prototype exists yet. **Nothing holds the module during
-    the flip**: try it empty first, with two people, and no child or pet nearby. Read the
-    [safety](safety.md) page too.
+    All 29 checks pass on the model, but no prototype exists yet. Try it first **empty and without the
+    strut**, with two people, and no child or pet nearby. Read the [safety](safety.md) page too.
 
-![The prototype flips, then slides its panel out](viewer/iter-0010/renders/sequence.gif)
+![The cabinet opens, the arcade flips, then the panel slides out](viewer/iter-0015/renders/sequence.gif)
 
-<iframe src="../viewer/iter-0010/index.html?lang=en" title="FoldCade wooden prototype, iteration 0010" loading="lazy" style="width:100%; height:780px; border:1px solid rgba(0,0,0,.15); border-radius:6px"></iframe>
+<iframe src="../viewer/iter-0015/index.html?lang=en" title="FoldCade wooden prototype, iteration 0015" loading="lazy" style="width:100%; height:780px; border:1px solid rgba(0,0,0,.15); border-radius:6px"></iframe>
 
-[Open the 3D view full screen](viewer/iter-0010/index.html){ target="_blank" }: **Assembly**
-shows the 11 steps, the **Cut list** tab locates each board.
+[Open the 3D view full screen](viewer/iter-0015/index.html){ target="_blank" }: the **Right side** and
+**Left side** buttons remove the cabinet skin, **Assembly** shows the 13 steps, the **Cut list** tab
+locates each board.
 
-## What differs from the final version
+| | |
+|---|---|
+| Closed cabinet | 850 × 950 × 500 mm (width × height × depth) |
+| Open arcade | 1697 mm high, controls at 927 mm |
+| Room for the doors | 42 cm on each side |
+| Weight, empty | About 50 kg |
+| Flipping part | 19 kg empty, 30 kg with monitor and speakers |
+| Force to lift it | About 6 kgf with the strut, 11 kgf without |
 
-The [final version](scale-model.md) is kept. The prototype has the same height, depth, axle and
-motion; only the mechanism hidden between the two skins is replaced.
+## Where the cables and the strut went
 
-| Function | Final version | Prototype |
+![Before and after: everything is hidden](viewer/iter-0015/renders/avant-apres.jpg)
+
+Each side of the cabinet is a 40 mm **sandwich**: a lining inside, two layers of strips, a skin outside.
+Nothing to carve. Between the strips there is a 20 mm hollow.
+
+| Part | Thickness | Role |
 |---|---|---|
-| Cabinet sides | Hollow double skin | **One 18 mm board** |
-| Axle | Crank journals | **Two M12 screws** in a printed bushing |
-| Stops | Pins in a groove | **Six blocks** cut from offcuts |
-| Locking | Automatic latch and detents | **Two pins** to push in |
-| Floor plate | Pushed by a lever | **Pulled out by foot** |
-| Lift assist | Balancing | None |
-| Panel | Lock tied to the arcade | Off-the-shelf slides and a barrel bolt |
+| Lining, inside | 10 mm | Carries the axle and all the weight |
+| Two layers of strips, glued | 20 mm | Stiffen the side and hold the screws |
+| Skin, outside | 10 mm | Screwed, no glue: unscrew it to reach everything |
 
-![The mechanism, wood shown see-through](viewer/iter-0010/renders/mecanisme.jpg)
+### On the left, the cables
+
+![The cables during the flip, skin removed](viewer/iter-0015/renders/cables.gif)
+
+1. Behind the monitor, the cables enter a **channel** cut in the thickness of the flank.
+2. They run through the axle, which is a hollow 80 mm **printed tube**.
+3. They hang in the hollow of the side. During the flip they swing from front to back, like a pendulum.
+4. They come out level with the shelf, behind the mini PC.
+
+- **Five cables, 5 mm at most**, 2 m long: picture (flexible HDMI or DisplayPort), USB, 12 V for the
+  LEDs and the amplifier, the low-voltage supply of the monitor, and four thin wires for power and
+  reset.
+- **46 cm of cable** between the tube and the fixed clip, within 2 cm. At the tightest they turn with
+  a 6 cm radius.
+- **Nothing to unplug** to stow the arcade. To replace a cable, tie the new one to the old one and pull.
+
+If the monitor has a built-in power supply, it needs a 230 V cord: pick a flexible one, 6 mm at most,
+and have the wiring checked by a competent person.
+
+Why not a tube from one side to the other? The panel drawer slides exactly at axle height: a full tube
+would block it.
+
+### On the right, the strut
+
+![The strut, arcade upright, skin removed](viewer/iter-0015/renders/verin-borne.jpg)
+
+A **single short gas strut**: 800 N, 120 mm stroke. Its ball stud stays below the cabinet edge, both
+stowed and upright. It only shows during the flip.
+
+### And on top
+
+![The top of the right side, arcade open: the flap is closed](viewer/iter-0015/renders/dessus.jpg)
+
+The ball stud passes through a 14 cm slot at the top of the right side. A small **flap** closes it: the ball
+stud lifts it on its way, and it drops back by itself. A brown 5 mm **brush seal**, stuck to the top of both
+linings, closes the gap around the arcade. The half ring cut in the lining stays behind the flank.
 
 ## Drawings and files
 
 | File, in the repository | Use |
 |---|---|
-| `hardware/cutting-plans/wood-prototype/foldcade-wood-prototype-plans.en.pdf` | **Print it for the workshop**: 10 dimensioned pages |
+| `hardware/cutting-plans/wood-prototype/foldcade-wood-prototype-plans.en.pdf` | **Print it for the workshop**: 16 dimensioned pages, including two full-size templates |
 | `hardware/cutting-plans/wood-prototype/cut-list.en.csv` | Cut list, for the store's panel saw |
 | `hardware/cutting-plans/wood-prototype/hardware-list.en.csv` | Hardware list |
-| `hardware/3d-prints/wood-prototype/` | Bambu Lab A1 project and STL of the three printed parts |
+| `hardware/3d-prints/wood-prototype/` | Bambu Lab A1 project and STL of the printed parts |
 | `hardware/cad/wood-prototype/foldcade-wood-prototype.step` | The assembly for FreeCAD, Fusion or SolidCraft |
 
-![Cutting plan](viewer/iter-0010/plans/plan-02.en.svg)
+![Cables and strut inside the sides](viewer/iter-0015/plans/plan-12.en.svg)
+
+![Cutting plan](viewer/iter-0015/plans/plan-02.en.svg)
 
 ## Buy
 
-**Wood.** Poplar plywood, light and easy to cut: 18 mm (one 2500 × 1220 sheet and a half) and
-10 mm (one sheet). Two 2 m lengths of 20 × 20 batten.
+**The monitor first.** 32 inches, **718 mm wide at most**, VESA 100 × 100 mount, removable stand,
+separate power supply if possible. Measure it before cutting any wood.
+
+**Wood.** Poplar plywood in 2500 × 1220 sheets: two of 10 mm, well filled, and one of 18 mm. You also
+need one 724 × 437 board in 18 mm. Two 2 m lengths of 20 × 20 batten.
 
 **Hardware.**
 
 | Qty | Item |
 |---|---|
-| 4 | M12 × 50 countersunk screws, class 8.8 or 10.9 (2 fitted, 2 spare) |
-| 2 | M12 thin nut and flat washer, threadlocker |
-| 2 | M12 × 60 hex bolt: the pins |
+| 1 | 800 N (or 750 N) gas strut, 120 mm stroke, about 326 mm between ball centres, tube 18 mm at most |
+| 2 | M8 ball stud and nut, plus one M8 tee nut for the hatch |
+| 1 | M10 × 30 countersunk screw and nut |
+| 2 | M12 × 80 hex bolt: the pins |
 | 6 | 60 mm flat hinge **opening to 270°** |
 | 1 | Pair of 300 mm ball-bearing slides, 12.7 mm thick, full extension |
 | 1 | Flat barrel bolt, 8 mm rod |
-| 2 | Cupboard magnet |
-| 4 | 3 mm felt or rubber pad |
-| 100 | 4 × 50 wood screws, and 100 4 × 25 screws; wood glue |
+| 1 | Cable clip, 14 mm braided sleeve (1 m), brown 5 mm self-adhesive brush seal (1 m), Ø 3 × 30 nail or rod |
+| 4 | M4 screws for the monitor, length to suit the model |
+| 4 | Small 20 × 20 angle bracket; 2 cupboard magnets; 2 and 3 mm felt pads |
+| | 120 4 × 50 wood screws, 140 4 × 25, 9 4 × 16; wood glue; epoxy for the hubs |
 
-For the hinges, fold one fully in the store and check that it opens well past flat, to 270°.
-More discreet but recessed: the Hettich Selekta Pro 2000 exists in a 270° version.
+!!! tip "Do not buy the strut yet"
+    Its force depends on the real weight. Build, fit everything, then measure the force at the marquee
+    with a luggage scale. If it is far above or below 11 kgf, the strut must be recalculated.
 
-**To print** in PETG, 3 h 30 and 107 g: 2 axle bushings, 2 pin handles, 1 drilling jig.
+For the hinges, fold one fully in the store and check that it opens to 270°.
 
-**Tools.** Jigsaw, drill-driver, clamps, square. 12, 13 and 20 mm bits, and a countersink to
-bury the M12 screw heads.
+**To print** in PETG, 6 h 15 and 198 g: the hollow hub, the solid hub, the ball stud spacer, two pin
+handles, the channel cover, the cable outlet frame, the flap and its two holders, one drilling jig. Paint or
+veneer the flap and the cover to match the wood.
+
+**Tools.** Jigsaw, drill-driver, clamps, square, sandpaper. 8, 10 and 13 mm bits, 40, 70 and 80 mm hole
+saws (or the jigsaw, carefully), a countersink.
 
 ## Cut and drill
 
-1. Have the large rectangles cut at the store. Every cross panel of the module is **664 mm**
-   wide: ask for them on the same setting.
-2. Mark one flank with the 10 points of the drawing, cut it with the jigsaw, and use that first
-   flank as a template for the second.
-3. On both sides and both flanks, mark **a line 45 mm from the edge**: the top for the sides,
-   the bottom for the flanks. The axle, pins and blocks are measured on it. The printed jig
-   hooks onto that edge and gives the pilot holes.
-4. Drill the axle: 20 mm in the sides, 12 mm in the flanks. Do **not** drill the pin holes yet.
+1. Have the large rectangles cut at the store. Every cross panel of the arcade is **724 mm** wide: ask
+   for them on the same setting. The strips are 60, 40, 30 and 25 mm wide.
+2. Mark one flank with the nine points of the drawing, cut it with the jigsaw, and use it as a template
+   for the other.
+3. On both linings and both flanks, mark **a line 45 mm from the edge**: the top for the linings, the
+   bottom for the flanks. The axle and the pins sit on it. The printed jig hooks onto that edge and
+   gives the pilot holes.
+4. **Linings**: an 80 mm hole on the left, a 40 mm one on the right. Print the hubs first and adjust the
+   holes to them: they must turn freely, without play.
+5. **Curved cuts**: stick on the templates of pages 15 and 16, printed at 100%. The cable channel is cut
+   in the left flank, the half ring for the ball stud and the flap notch in the right lining. Round the channel edges.
+6. Do **not** drill the pin holes yet.
 
 ## Assemble
 
-![The right side slides onto the axle screw](viewer/iter-0010/renders/montage-cote.jpg)
+![The left side: lining, strips and cable outlet](viewer/iter-0015/renders/montage-cote.jpg)
 
-1. **Module flanks.** Glue and screw the battens inside, 10 mm from the edge, and the moving
-   block outside. Bury the axle screw head on the inner face; clamp it with its thin nut and
-   threadlocker.
-2. **Module box.** Screw the deck and the shelf between the flanks, then the 10 mm panels onto
-   the battens. Leave the back for last.
-3. **Floor plate.** Glue and screw its two bars and its nose, and lay it on the ground. It must
-   be there before the base: its bars do not fit under the front rail.
+1. **Arcade flanks.** Glue and screw the battens inside. Epoxy and screw one hub outside each flank,
+   with the flats of the hollow hub at the top and bottom. On the right, clamp the ball stud onto its
+   spacer.
+2. **Arcade box.** Screw the deck, the inner shelf and the screen crossbar between the flanks, then the
+   10 mm panels onto the battens. Leave the back for later.
+3. **Floor plate.** Glue and screw its two bars and its nose, and lay it on the ground. It must be there
+   before the base.
 4. **Base.** Screw both rails under the floor board and the four feet. Lower it over the plate.
-5. **Left side.** Glue the two fixed blocks, press the bushing in, screw the side to the floor
-   board.
-6. **Module in place, two people.** Stand it upside down on **33 mm** shims: it is at the right
-   height. Slide its screw into the bushing.
-7. **Right side.** Slide it onto the other screw, then screw it down.
-8. **Cabinet back.** Square it up, screw every 10 cm. Then drill the 13 mm pin holes **through
-   side and flank in one go**, once with the module stowed and once upright.
-9. **Doors.** Glue the top strip to the back, at the very top. Screw three hinges per door.
-10. **Panel.** With the module upright and locked, screw the slides, fit the panel box, then the
-    barrel bolt in the middle of the lower panel.
-11. **Equipment and back**, only after the empty tests.
+5. **Left side, without its skin.** Glue the strips onto the lining, in two layers. Push the cable
+   outlet in, screw the clip. Screw the lining to the floor board, from the hollow.
+6. **Arcade in place, two people.** Stand it upside down on **53 mm** shims and slide its hub into the
+   lining.
+7. **Right side, without its skin.** Same work, with the hatch. Bring the lining over the solid hub,
+   then screw it down.
+8. **Shelves, stops and back.** Screw the shelves from the hollow of the sides, then the stop rail, both
+   pads and the back.
+9. **Cables.** Run them through the channel, the tube, the clip and the outlet. Flip the arcade slowly
+   by hand while watching them move. Then screw the arcade back on and glue the channel cover.
+10. **Skins and pins.** Screw the skins on, without glue. Drill the 13 mm pin holes **through
+    everything, in one go**, once with the arcade stowed and once upright. Fit the flap and the
+    brush seal.
+11. **Doors.** Glue the top strip to the back, at the very top. Screw three hinges per door.
+12. **Panel.** With the arcade upright and locked, screw the slides, fit the panel box, then the barrel
+    bolt behind the button strip.
+13. **Monitor, devices, then strut.** The strut comes last of all: with the pins in, pass it through the
+    hatch, clip the upper ball, then the one on the hatch, and screw the hatch back.
+
+![Running the cables, arcade back removed](viewer/iter-0015/renders/montage-cables.jpg)
 
 ## Try it
 
-**Open**: open the doors and fold them against the sides, pull the plate out with your foot until
-it stops, remove both pins, pull the marquee towards you then up. Put both pins back **before
-letting go**, then pull the panel out.
+**Open**: open the doors and fold them back, pull the plate out with your foot until it stops, remove
+both pins, pull the marquee towards you then up. Put the pins back **before letting go**, then pull the
+panel out.
 
-**Stow**: push the panel in and let the barrel bolt drop, remove the pins, guide the module all
-the way down, put the pins back, push the plate in, close.
-
-For each test, note:
+**Stow**: push the panel in and let the barrel bolt drop, remove the pins, guide the arcade all the way
+down, put the pins back, push the plate in, close.
 
 | Measure | How | Expected |
 |---|---|---|
-| Force at the marquee | Luggage scale hooked to the marquee | About 4 kgf empty, 8 kgf fitted out |
+| Force at the marquee, no strut | Luggage scale | 6 to 7 kgf empty, 11 kgf fitted out |
+| The same, with the strut | Luggage scale | 5 to 6 kgf |
+| Cables | Twenty flips, then test everything | No bad contact, sleeve intact |
+| What shows | Front photo, arcade open | No cable, no strut |
 | Duration | Stopwatch, from closed to ready to play | 60 s at most (FP2.5) |
-| Clearances | Shim between module and cabinet | At least 5 mm during the flip |
-| Control height | Tape measure, then players' opinion | 95 cm |
-| Room | Doors open | 38 cm free on each side |
+| Clearance | Shim between the arcade and the linings | 5 mm |
 
 ## Limits to respect
 
-- **Two people** for every flip until the motion is familiar. Released halfway, the module falls
-  back into the cabinet.
-- **Never without the pins** in arcade position, and never with the panel out while flipping.
-- **Fingers**: the 12 mm gap between the module and the sides pinches. Hold the marquee, not the
-  edges.
-- **Panel**: do not lean on it with your full weight; off-the-shelf slides carry 35 to 45 kg per
-  pair.
-- **Mains unplugged** while flipping. Leave the wiring to a competent person.
+- **Two people** until the motion is familiar. Released halfway, the arcade falls back.
+- **The strut pushes with 80 kgf.** Pins in before fitting or removing it, and never remove the monitor
+  while it is in place: the arcade could move by itself.
+- **Struts wear out.** If it weakens, the force climbs back towards 11 kgf: two people can still handle
+  the arcade.
+- **Never without the pins** during play: without them, pulling the marquee with 1.5 kgf is enough to
+  bring it down. A child can do that. Never without the pins once stowed either, and never with the panel out while flipping.
+- **Fingers**: hold the marquee, not the edges. Slip nothing under the flap.
+- **Panel**: the slides carry 35 to 45 kg per pair, do not lean on it with your full weight.
+- **Switch everything off** before closing. Leave 230 V wiring to a competent person.
 
 ## Change the prototype
 
-Everything comes from `hardware/cad/wood-prototype/proto_model.py`: change a dimension, run
-`check.py` then `build.py`, and the drawings, cut list and 3D view follow. Model licence:
-CERN-OHL-P-2.0; code: MIT.
+Everything comes from `hardware/cad/wood-prototype/proto_model.py`: change a dimension, run `cables.py`,
+`check.py`, then `build.py`, and the drawings, lists and 3D view follow. Model licence: CERN-OHL-P-2.0;
+code: MIT.
+
+The previous version, with two struts and exposed cables, is kept at
+[step 0014](journal/0014-32-inch-wood-prototype.md).

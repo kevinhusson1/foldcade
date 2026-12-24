@@ -14,7 +14,7 @@ un meuble.
 - [Maquette numérique](model.md) — vue 3D animée du concept suivi (C2)
 - [Maquette imprimable](scale-model.md) — la borne de 32 pouces au 1:5, qui fonctionne, pour Bambu Lab A1
 - [Version finale](final-design.md) — écran, étagères et aide au levage, sans métal à fabriquer
-- [Prototype en bois](wood-prototype.md) — version simplifiée à l'échelle 1, plans cotés, pour vérifier le mouvement
+- [Prototype en bois](wood-prototype.md) — la borne de 32 pouces à l'échelle 1, plans cotés, câbles et vérin cachés
 - [Sécurité](safety.md) — à lire en premier
 - [Feuille de route](roadmap.md) — jalons
 - [Journal de bord](journal/index.md) — chaque étape et chaque itération

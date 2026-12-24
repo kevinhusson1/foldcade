@@ -3,20 +3,21 @@
 How to build the 32-inch arcade for real, with wood, a 3D printer and off-the-shelf hardware.
 **No metal part to make.**
 
-!!! warning "Proposal to validate"
-    The screen and the shelves are checked on the [scale model](scale-model.md). The lifting aid is
-    a calculation, not a test yet. Nothing is built: do not buy the struts before weighing the
-    flipping part.
+!!! warning "Calculated, not built yet"
+    These solutions are drawn in detail in the [wooden prototype](wood-prototype.md), to be built first.
+    Do not buy the strut before weighing the flipping part.
 
 ## Who makes what
 
 | Function | To make in wood | To print | To buy |
 |---|---|---|---|
-| Axle | | Two bushings | Two M12 screws |
+| Axle | | Two hubs, one of them hollow for the cables | Wood screws, one M10 screw |
 | Screen | Crossbar and battens | | Four M4 screws |
 | Shelves | Two boards | | Wood screws |
-| Lifting aid | | | Two gas struts and their screw-on brackets |
-| Stops | Blocks | | Wood screws |
+| Cabinet sides | Two panels on strips | | Wood screws |
+| Lifting aid | | One spacer | One gas strut and its ball studs |
+| Cables | A channel in the flank | Cover and outlet | Clip, braided sleeve |
+| Stops | Rail and pads | | Wood screws, felt |
 | Floor plate | Plywood plate and levers | Rollers | Screws used as pivots |
 | Latch | | Latch and button | One spring |
 
@@ -27,7 +28,7 @@ How to build the 32-inch arcade for real, with wood, a 3D printer and off-the-sh
 A 32-inch monitor weighs about 6 kg without its stand and has four threaded holes at the back,
 100 mm apart: the **VESA** mount. It screws onto a board.
 
-1. **The crossbar**: a 734 × 200 × 18 mm plywood board between the two flanks. It also stiffens the
+1. **The crossbar**: a 724 × 200 × 18 mm plywood board between the two flanks. It also stiffens the
    arcade.
 2. **The battens**, glued and screwed to the flanks: one behind the bar, one below, one above. The
    upper one matters as much as the lower one, because **the screen is stowed upside down**.
@@ -37,7 +38,7 @@ A 32-inch monitor weighs about 6 kg without its stand and has four threaded hole
 
 To change the monitor: open the back, remove four screws, take the monitor out from the front.
 
-**Choosing the monitor**: at most 728 mm wide, 100 × 100 VESA mount, removable stand. An IPS panel
+**Choosing the monitor**: at most 718 mm wide, 100 × 100 VESA mount, removable stand. An IPS panel
 keeps its colours seen from above or below, so for an adult and for a child. **Buy it before cutting
 the wood**: its thickness sets the position of the battens.
 
@@ -53,48 +54,50 @@ a hollow that nothing crosses during the movement. The shelves sit in this hollo
 | Upper shelf | 518 mm from the floor | 147 mm | 200 mm |
 | Lower shelf | 343 mm from the floor | 157 mm | 200 mm |
 
-- Two 794 × 200 × 18 mm boards, screwed through the sides and the back: they strengthen the cabinet.
+- Two 770 × 200 × 18 mm boards, screwed through the sides and the back: they strengthen the cabinet.
 - A device may stick out up to 240 mm, plugs included, if it stays more than 4 cm from the sides.
 - A **USB hub** under the upper shelf, to plug in and charge the gamepads.
 - Vents in the back, behind the devices. **Switch everything off before closing.**
 - Leave the space under the lower shelf empty: the marquee passes there.
 
 The mini PC therefore leaves the flipping part: about 2.5 kg less to lift. Its cables to the screen
-run near the axle, where they move the least.
+run through the axle, where they move the least.
+
+## The sides hide everything
+
+![What happens inside the sides, skin removed](viewer/iter-0015/renders/dans-les-cotes.jpg)
+
+Once the arcade is open, no cable and no strut may show. Each side of the cabinet is therefore a 40 mm
+sandwich: a lining, strips, a skin. The mechanism lives in the 20 mm hollow.
+
+- **On the left, the cables.** The axle is an 80 mm printed tube. The cables run through it and swing in
+  the hollow during the flip. At the tightest they turn with a 6 cm radius.
+- **On the right, the lifting aid.** A single short gas strut, whose ball stud stays below the cabinet
+  edge. A small flap closes the slot it passes through.
 
 ## The lifting aid
 
-![Position of the struts and force at the handle](viewer/iter-0013/renders/aide-levage.en.svg)
-
-**Two gas struts**, like those of a car tailgate or a storage bed. They screw onto the wood with
-their brackets.
-
-| | No help | With two struts |
+| | No help | With the strut |
 |---|---|---|
-| Highest force at the handle | 113 N, about 11 kg | **44 N, about 4.5 kg** |
-| Arcade upright | Barely stays up by itself | Firmly stays up by itself |
+| Highest force at the marquee | 110 N, about 11 kgf | **58 N, about 5.9 kgf** |
+| Arcade upright | Stays up by itself | Stays up by itself, but a 1.5 kgf pull brings it down: the pins lock it |
 | Arcade stowed | Stays down | Stays down |
 
-- **Strut**: 250 N, 585 mm extended, 250 mm stroke. One per side.
-- **On the arcade**: ball stud 110 mm above the axle.
-- **On the cabinet**: ball stud 450 mm below the axle and 120 mm in front.
-- Placed this way, the strut passes 23 mm from the axle screw and never touches it.
-- The calculation is in `hardware/cad/lift-assist/lift_assist.py`: weighed masses go there.
-
-### What this changes in the sides
-A strut needs about 22 mm between the arcade and the cabinet side. With this gap, **the hollow
-double side is no longer needed**: a single 18 mm board is enough, and the strut, the blocks, the
-plate lever and the cables are fixed flat on it, with nothing to hollow out. The cabinet would be
-85 cm wide instead of 83.
+- **Strut**: 800 N, 120 mm stroke, about 326 mm between ball centres, tube 18 mm at most.
+- **On the arcade**: ball stud 38 mm behind the axle and 30 mm above it.
+- **On the cabinet**: ball stud 185 mm in front of the axle and 185 mm below it.
+- The full calculation is in `hardware/cad/wood-prototype/check.py`: weighed masses go there. The first
+  one, with two struts, stays in `hardware/cad/lift-assist/`.
 
 ### Precautions
-- Weigh the flipping part, then choose the force: a strut that is too strong would raise the arcade
-  by itself.
-- A strut wears out. Without it, the force goes back to 11 kg: two people must still be able to
-  move the arcade.
-- Block the arcade before removing a strut.
-- A 22 mm gap can pinch a finger: plan a soft seal at the front.
+- Weigh the flipping part, then choose the force: a strut that is too strong would raise the arcade by
+  itself.
+- Pins in before fitting or removing the strut: it pushes with 80 kgf.
+- A strut wears out. Without it, the force goes back to 11 kgf: two people must still be able to move the
+  arcade.
 
-## To decide
-Whether to adopt these single-board sides with a 22 mm gap and two struts. If so, the final mechanism
-and the wooden prototype will be redrawn this way.
+## Still to decide
+- The exact monitor model, its width and its power supply.
+- The marquee: a fixed light-up logo, or an animated display.
+- Keep the hand pins, or go back to the automatic latch of the scale model: to be seen after the prototype
+  tests.

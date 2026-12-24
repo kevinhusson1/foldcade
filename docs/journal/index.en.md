@@ -22,6 +22,7 @@ project's memory and the entry point for anyone who wants to join.
 | [0012](0012-32-inch-sketches.md) | 2026-12-23 | Sketches of the 32-inch arcade | v0.0 | Three outlines compared; C chosen: deep marquee, sound and LEDs above the screen; decision register |
 | [0013](0013-32-inch-scale-model.md) | 2026-12-23 | Printable scale model of the 32-inch arcade | v0.0 | 58 parts, 11 plates; shelves behind the stowed screen, VESA crossbar; gas struts suggested |
 | [0014](0014-32-inch-wood-prototype.md) | 2026-12-24 | 32-inch wooden prototype, exposed mechanism | v0.0 | Full drawings, then **set aside**: cables and struts show when the arcade is open |
+| [0015](0015-hidden-mechanism.md) | 2026-12-24 | Cables and strut hidden inside the sides | v0.0 | Hollow axle for the cables, one strut in the right side; 16 pages of drawings, 29 checks |
 
 ## Rules
 

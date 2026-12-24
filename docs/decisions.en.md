@@ -58,6 +58,11 @@ the [project evolution](evolution.en.md).
 | D43 | Plan how the cables run between the flipping part and the cabinet | Cables must move without damage during the rotation | Owner | [0014](journal/0014-32-inch-wood-prototype.en.md) | In force |
 | D44 | A free cable loop in the 22 mm gap, behind a divider | 7 cm radius, away from the strut | AI | [0014](journal/0014-32-inch-wood-prototype.en.md) | Set aside |
 | D45 | **With the arcade open, no cable and no strut may show** | Exposed technical parts are ugly | Owner | [0014](journal/0014-32-inch-wood-prototype.en.md) | In force |
+| D46 | Double sandwich sides: two 10 mm panels on strips, with nothing to carve | Hide the mechanism with simple cuts | AI, approved by the owner | [0015](journal/0015-hidden-mechanism.en.md) | In force, replaces D42 |
+| D47 | **The cables run through the axle, a hollow tube** | They no longer show and move very little | Owner | [0015](journal/0015-hidden-mechanism.en.md) | In force, replaces D44 |
+| D48 | A short tube on the left, not one from side to side | The panel drawer slides at axle height | AI, approved by the owner | [0015](journal/0015-hidden-mechanism.en.md) | In force |
+| D49 | A single 800 N strut, hidden on the right, instead of two 250 N ones | One side for the force, one side for the cables | AI, approved by the owner | [0015](journal/0015-hidden-mechanism.en.md) | In force |
+| D50 | A flap and a brush seal hide the slot and the gap from above; the half ring stays behind the flank | The half ring still showed with the arcade open | Owner's request, AI's solution | [0015](journal/0015-hidden-mechanism.en.md) | In force |
 
 ## Changes of mind
 
@@ -80,6 +85,8 @@ What changed along the way, and why.
 | 0013 | The PC inside the arcade, behind the screen | Shelves are possible in the lower cabinet | The PC goes on a shelf (D40) |
 | 0013 | Struts bringing the force down to 11 N, **the AI's first calculation** | The strut went through the axle screw: the calculation was wrong | Struts moved away from the axle, realistic force of 44 N (D42) |
 | 0014 | Struts and cables in an open 22 mm gap (D42, D44), **suggested by the AI** and first approved | Seen in 3D, they are ugly with the arcade open. The AI had checked the forces, not the looks | Hide everything in the sides, back to the idea of a tube for the cables (D45) |
+| 0015 | Single-board sides, for simplicity (D42) | Without thickness, nothing can be hidden | Back to double sides, but assembled flat with strips (D46) |
+| 0015 | A black brush strip to close the strut slot, **suggested by the AI** | The owner still sees the half ring with the arcade open | Wood-coloured flap, brush seal, shorter cut (D50) |
 
 ## What the AI suggested
 
@@ -95,6 +102,7 @@ What changed along the way, and why.
 | 0012 | Two USB ports below the screen, reset to be held for 3 seconds | Pending |
 | 0013 | PC on a shelf, wooden screen crossbar, gas struts with single-board sides | Approved, then single-board sides dropped at step 0014 |
 | 0014 | Cable loop in the open, with a divider | Set aside: "it's ugly" |
+| 0015 | 80 mm hollow axle, one short strut in the right side, sandwich sides | Approved: "ok, I approve" |
 
 ## Open questions
 

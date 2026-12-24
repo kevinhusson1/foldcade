@@ -1,20 +1,22 @@
 repère,quantité,article,variante
-Q1,4,"Vis M12 × 55 tête fraisée, classe 8.8 ou 10.9 : 2 posées, 2 de rechange",
-Q2,2,"Écrou bas M12 (6 mm) + rondelle plate, frein-filet",
-Q3,2,Boulon M12 × 70 tête hexagonale (broche de blocage),
-Q4,2,"Vérin à gaz 250 N, 585 mm sorti, course 250 mm, embouts à rotule",Force à choisir après pesée
-Q5,4,"Rotule à vis M8 et écrou, centre de la bille à 11 mm au plus de l'appui",
-Q6,6,"Charnière à ailes plates de 60 mm, ouverture 270°, + vis 3 × 16","Hettich Selekta Pro 2000, version 270°"
-Q7,1,"Paire de coulisses à billes 300 mm, épaisseur 12,7 mm, sortie totale",Modèle 45 kg si disponible
-Q8,1,"Targette plate de 55 à 60 mm, tige Ø 8",
-Q9,4,"Vis M4 et rondelle pour la fixation VESA, longueur selon l'écran (souvent 30 mm)",
-Q10,4,Petite équerre 20 × 20 (cadre de l'écran),
-Q11,2,"Collier de câbles à visser, largeur 40 mm",
-Q12,1,"Gaine tressée souple Ø 20, longueur 1 m",
-Q13,2,Aimant de placard,
-Q14,4,Patin feutre ou caoutchouc de 3 mm,
-Q15,120,Vis à bois 4 × 50 (assemblages dans le chant du 18),
-Q16,100,Vis à bois 4 × 25 (panneaux de 10 sur tasseaux),
-Q17,1,Colle à bois vinylique,
-Q18,2,"Tasseau 20 × 20, longueur de 2 m",
-Q19,2,"Joint balai de 20 mm, 50 cm (facultatif : cache l'espace de 22 mm)",
+Q1,1,"Vérin à gaz 800 N, course 120 mm, environ 326 mm entre rotules sorti, tube Ø 18 au plus",750 N convient aussi. Force à choisir après pesée
+Q2,2,"Rotule à vis M8, bille Ø 13, avec écrou et rondelle Ø 20",Souvent vendue avec le vérin
+Q3,1,Écrou à griffes M8 (rotule de la trappe),
+Q4,1,Vis M10 × 30 tête fraisée et écrou (moyeu droit),
+Q5,9,Vis à bois 4 × 16 tête fraisée (moyeux),
+Q6,1,"Colle époxy ou polyuréthane (moyeux, couvercle du canal)",
+Q7,2,Boulon M12 × 80 tête hexagonale (broche de blocage),
+Q8,6,"Charnière à ailes plates de 60 mm, ouverture 270°, + vis 3 × 16","Hettich Selekta Pro 2000, version 270°"
+Q9,1,"Paire de coulisses à billes 300 mm, épaisseur 12,7 mm, sortie totale",Modèle 45 kg si disponible
+Q10,1,"Targette plate de 55 à 60 mm, tige Ø 8",
+Q11,4,"Vis M4 et rondelle pour la fixation VESA, longueur selon l'écran (souvent 30 mm)",
+Q12,4,Petite équerre 20 × 20 (cadre de l'écran),
+Q13,1,"Collier de câbles à visser, largeur 35 mm, hauteur 14 mm au plus",
+Q14,1,"Gaine tressée souple Ø 14, longueur 1 m",
+Q15,1,"Joint brosse adhésif de 5 mm, brun, 1 m (haut des joues), et une tige ou un clou Ø 3 × 30 (axe du volet)",
+Q16,2,Aimant de placard,
+Q17,6,"Feutre ou caoutchouc : quatre de 3 mm (pieds), deux de 2 mm (tampons)",
+Q18,120,Vis à bois 4 × 50 (assemblages dans le chant du 18),
+Q19,140,"Vis à bois 4 × 25 (panneaux de 10, lattes, peaux)",
+Q20,2,"Colle à bois vinylique, 750 g",
+Q21,2,"Tasseau 20 × 20, longueur de 2 m",

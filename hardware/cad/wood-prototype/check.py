@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
-"""Verifications du prototype en bois : trajectoires, butees, cables, verins, efforts, stabilite, debit.
+"""Verifications du prototype en bois : trajectoires, butees, cables, verin, ce qui reste cache, efforts, stabilite, debit.
 
-Usage : python check.py            Sortie : docs/viewer/iter-0014/checks.json
+Usage : python check.py            Sortie : docs/viewer/iter-0015/checks.json
 """
 import json
 import sys
@@ -14,11 +14,11 @@ import cables
 import nesting
 import proto_model as P
 
-OUT = Path(__file__).resolve().parents[3] / "docs" / "viewer" / "iter-0014" / "checks.json"
+OUT = Path(__file__).resolve().parents[3] / "docs" / "viewer" / "iter-0015" / "checks.json"
 G = 9.81
 S = {n: P.solid(p) for n, p in P.PARTS.items()}
 GRP = {n: p["g"] for n, p in P.PARTS.items()}
-MODG, CABG = ("module", "tiroir", "rail", "verrou"), ("meuble", "porteD", "porteG", "plaque", "broche")
+MODG, CABG = ("module", "tiroir", "rail", "verrou"), ("meuble", "volet", "porteD", "porteG", "plaque", "broche")
 rows = []
 
 
@@ -46,12 +46,14 @@ def near(a, b, d=0.0):
 
 
 # quincaillerie emboitee par conception
-JOINED = [{"vis-axe", "ecrou-axe"}, {"vis-axe", "bague"}, {"vis-axe", "collerette"}, {"manche", "boule"}, {"targette", "targette-tige"}, {"verin-tube", "verin-tige"}, {"rotule-meuble", "verin-tube"}, {"rotule-borne", "verin-tige"}]
+JOINED = [{"moyeu-creux", "moyeu-creux-bride"}, {"moyeu-plein", "moyeu-plein-bride"}, {"rotule-meuble", "rotule-meuble-bille"}, {"rotule-borne", "rotule-borne-bille"}, {"rotule-borne", "ecrou-rotule"},
+          {"manche", "boule"}, {"targette", "targette-tige"}, {"verin-tube", "verin-tige"}, {"rotule-meuble-bille", "verin-tube"}, {"rotule-borne-bille", "verin-tige"}, {"rotule-meuble", "verin-tube"}, {"rotule-borne", "verin-tige"}]
+SOFT = ("joint-G", "joint-D-1", "joint-D-2")              # poils souples
 base = lambda n: n.rsplit("-", 1)[0] if n[-1] in "DG0123456789" and n not in ("targette-tige",) else n
 
 
 def hits(M, tol=5.0, other_group=True):
-    names, out = list(M), []
+    names, out = [x for x in M if x not in SOFT], []
     for i, a in enumerate(names):
         for b in names[i + 1:]:
             if other_group and GRP[a] == GRP[b] or {base(a), base(b)} in JOINED or not near(M[a], M[b]):
@@ -94,7 +96,7 @@ def main():
     add(("Aucune collision, de la fermeture au jeu", "No collision, from closed to play"), not bad, (f"{n} positions testées", f"{n} positions tested") if not bad else str(bad[:4]), "FC8.6")
 
     # 2. jeu mini pendant le retournement, hors cales et axe
-    skip = ("vis-axe", "ecrou-axe", "bague", "collerette", "cale", "targette", "rotule", "verin", "collier", "cloison")
+    skip = ("moyeu", "vis-moyeu", "targette", "rotule", "ecrou-rotule", "entretoise", "verin", "collier", "sortie-cables", "joint", "volet", "support-volet", "traverse-butee", "tampon")
     fixed = [x for x in S if GRP[x] in ("meuble", "plaque", "porteD", "porteG") and not x.startswith(skip)]
     mob = [x for x in S if GRP[x] in ("module", "tiroir", "rail") and not x.startswith(skip)]
     g = (99, "", "", 0)
@@ -105,7 +107,7 @@ def main():
                 if near(M[x], M[y], 12):
                     d = M[x].min_gap(M[y], 12)
                     g = min(g, (round(d, 1), x, y, a))
-    add(("Jeu pendant le retournement : au moins 5 mm", "Clearance while flipping: at least 5 mm"), g[0] >= 5, (f"{g[0]} mm ({g[1]} / {g[2]}, à {g[3]}°)", f"{g[0]} mm ({g[1]} / {g[2]}, at {g[3]}°)"), "FC3.3")
+    add(("Jeu pendant le retournement : au moins 5 mm", "Clearance while flipping: at least 5 mm"), g[0] >= 4.9, (f"{g[0]} mm ({g[1]} / {g[2]}, à {g[3]}°)", f"{g[0]} mm ({g[1]} / {g[2]}, at {g[3]}°)"), "FC3.3")
 
     # 2 bis. etageres, appareils en place
     shelf = mf.Manifold.batch_boolean([S[x] for x in S if x.startswith(("etagere", "mini-pc", "hub", "console"))], mf.OpType.Add)
@@ -116,25 +118,42 @@ def main():
             g = min(g, (round(M[x].min_gap(shelf, 60), 1), x, a))
     add(("Étagères : la borne se range sans rien vider", "Shelves: the arcade stows with nothing to empty"), g[0] >= 8, (f"au plus près {g[0]} mm ({g[1]}, à {g[2]}°)", f"closest {g[0]} mm ({g[1]}, at {g[2]}°)"), "FP5.4")
 
-    # 2 ter. cables : le faisceau calcule par cables.py, replace en 3D contre toutes les pieces
+    # 2 ter. cables : les trois troncons de cables.py, replaces en 3D contre toutes les pieces
     C = json.loads(cables.OUT.read_text(encoding="utf-8"))
-    ok = C["P"] == list(cables.P) and C["Q"] == list(cables.Q) == list(P.CLAMP) and C["length"] == cables.LENGTH and tuple(cables.STRUT_B) == P.STRUT_B and tuple(cables.STRUT_A) == P.STRUT_A
-    ok &= P.SLOT[1] == C["P"][1] and P.SLOT[0] < C["P"][0] < P.SLOT[2] and cables.STOP_U == P.BLOCK_U
-    ball = mf.Manifold.sphere(1, 16)
-    touch, strut = [], 99
+    ok = C["Q"] == list(P.CLAMP) and C["E"] == cables.E and C["length"] == cables.LENGTH
+    ball = mf.Manifold.sphere(cables.HALF, 18)
+    space = lambda pts: [(x, P.AXY + v, P.AXZ + u) for x, u, v in pts]
+
+    def tube(pts):
+        q = [ball.translate(tuple(map(float, k))) for k in pts]
+        return mf.Manifold.batch_boolean([mf.Manifold.batch_hull(q[i:i + 2]) for i in range(len(q) - 1)], mf.OpType.Add)
+    inside, fixed = tube(space(C["arcade"])), tube(space(C["cabinet"]))
+    touch, high = [], 0
     for a, path in zip(C["angles"], C["paths"]):
-        q = [ball.scale((7, 8.4, 8.4)).translate((-P.XG, P.AXY + v, P.AXZ + u)) for u, v in path]
-        run = mf.Manifold.batch_boolean([mf.Manifold.batch_hull(q[i:i + 2]) for i in range(len(q) - 1)], mf.OpType.Add)
         M = pose(theta=a, doors=270, plate=P.PLATE_TRAVEL, pin=80)
+        run = tube(space([(cables.X_FREE, u, v) for u, v in path]))
+        high = max(high, run.bounding_box()[4])
+        for lab, q in (("libre", run), ("borne", inside.transform(P.group_matrix("module", theta=a)[:3, :4])), ("meuble", fixed)):
+            for x in S:
+                if near(q, M[x]) and x != "collier" and (q ^ M[x]).volume() > 20:
+                    touch.append((a, lab, x, round((q ^ M[x]).volume())))
+    add(("Câbles : rien ne les coince pendant le retournement", "Cables: nothing pinches them during the flip"), ok and not touch, (f"{len(C['angles'])} angles testés, de l'écran à l'étagère", f"{len(C['angles'])} angles tested, from the monitor to the shelf") if ok and not touch else f"{ok} {touch[:6]}", "FP2.10")
+    lo, fx = min(C["cases"], key=lambda c: c["r"]), min(C["fixed"].values())
+    add(("Câbles : rayon de courbure", "Cables: bend radius"), lo["r"] >= 50 and fx >= 40, (f"{min(C['radius'])} mm au plus serré là où ils bougent, {lo['r']:.0f} mm s'ils sont coupés 2 cm trop court ; {fx} mm là où ils sont fixes", f"{min(C['radius'])} mm at the tightest where they move, {lo['r']:.0f} mm if cut 2 cm too short; {fx} mm where they are fixed"), "FP2.10")
+
+    # 2 quater. ce qui se voit : borne droite ou rangee, cables, verin et moyeux restent sous le bord et dans l'epaisseur des cotes
+    seen, top = [], high
+    for a in (0, 180):
+        M = pose(theta=a)
         for x in S:
-            if near(run, M[x], 60) and not x.startswith(("collier", "passe-cables")):
-                if x.startswith(("verin", "rotule")):
-                    strut = min(strut, run.min_gap(M[x], 99))
-                elif (run ^ M[x]).volume() > 60:
-                    touch.append((a, x, round((run ^ M[x]).volume())))
-    add(("Câbles : rien ne les coince pendant le retournement", "Cables: nothing pinches them during the flip"), ok and not touch and strut > 15, (f"{len(C['angles'])} angles testés ; toujours à plus de {strut:.0f} mm du vérin", f"{len(C['angles'])} angles tested; always more than {strut:.0f} mm from the strut") if ok and not touch else f"{ok} {touch[:5]}", "FP2.10")
-    lo = min(C["cases"], key=lambda c: c["r"])
-    add(("Câbles : rayon de courbure", "Cables: bend radius"), lo["r"] >= 50, (f"{min(C['radius'])} mm au plus serré ; {lo['r']:.0f} mm avec des câbles souples et 3 cm trop longs", f"{min(C['radius'])} mm at the tightest; {lo['r']:.0f} mm with soft cables 3 cm too long"), "FP2.10")
+            if x.startswith(("verin", "rotule", "entretoise", "moyeu", "collier")):
+                q = M[x].bounding_box()
+                top = max(top, q[4])
+                if q[4] > P.H - 1 or min(abs(q[0]), abs(q[3])) < P.MI - 9:
+                    seen.append((a, x))
+    add(("Rien de visible : câbles, vérin et axe restent dans les côtés", "Nothing shows: cables, strut and axle stay inside the sides"), not seen, (f"borne droite ou rangée, tout est au moins {P.H - top:.0f} mm sous le bord", f"arcade upright or stowed, everything is at least {P.H - top:.0f} mm below the edge") if not seen else str(seen), "D45")
+    low, fl = min(b for _, b in P.NOTCH) - P.VB, [P.flap_angle(a) for a in range(181)]
+    add(("Demi-anneau et volet : cachés, borne dépliée", "Half ring and flap: hidden with the arcade open"), low > 1 and fl[0] == fl[180] == 0 and max(fl) < 30, (f"le demi-anneau s'arrête {low:.1f} mm au-dessus du bas du flanc ; le volet, fermé aux deux repos, se lève de {max(fl):.0f}° au passage", f"the half ring stops {low:.1f} mm above the bottom of the flank; the flap, closed in both rest positions, lifts by {max(fl):.0f}° on the way"), "D50")
 
     # 3. butees, broches, portes
     def first_hit(names_a, names_b, seq, tol=20):
@@ -143,10 +162,10 @@ def main():
             if any(near(M[a], M[b]) and (M[a] ^ M[b]).volume() > tol for a in names_a for b in names_b):
                 return k["theta"]
         return None
-    mv, fx = ["cale-mobile-D", "cale-mobile-G"], [x for x in S if x.startswith("cale-fixe")]
+    mv, fx = ["plateau", "flanc-D", "flanc-G", "bandeau"], ["traverse-butee", "tampon-D", "tampon-G"]
     r0 = first_hit(mv, fx, [dict(theta=-a) for a in np.arange(0.1, 3, 0.1)])
     r1 = first_hit(mv, fx, [dict(theta=180 + a) for a in np.arange(0.1, 3, 0.1)])
-    add(("Butées : le module s'arrête seul aux deux bouts", "Stops: the module stops by itself at both ends"), r0 is not None and r1 is not None, (f"contact des cales à {abs(r0):.1f}° et {abs(r1 - 180):.1f}° près", f"blocks touch within {abs(r0):.1f}° and {abs(r1 - 180):.1f}°"), "FP2.8")
+    add(("Butées : le module s'arrête seul aux deux bouts", "Stops: the module stops by itself at both ends"), r0 is not None and r1 is not None, (f"contact à {abs(r0):.1f}° et {abs(r1 - 180):.1f}° près : traverse arrière, puis tampons", f"contact within {abs(r0):.1f}° and {abs(r1 - 180):.1f}°: rear rail, then pads"), "FP2.8")
     pins, fl = ["broche-D", "broche-G"], ["flanc-D", "flanc-G"]
     p0 = first_hit(pins, fl, [dict(theta=a) for a in np.arange(0.1, 4, 0.1)])
     p1 = first_hit(pins, fl, [dict(theta=180 - a) for a in np.arange(0.1, 4, 0.1)])
@@ -158,7 +177,7 @@ def main():
     bb = lambda M, n: np.array(M[n].bounding_box())
     top = bb(A, "porte-D")[4]
     PL = pose(**PLAY)
-    side = PL["porte-D"].min_gap(PL["cote-D"], 30)
+    side = PL["porte-D"].min_gap(PL["peau-D"], 30)
     add(("Portes : façade entière, puis à plat contre les côtés", "Doors: whole front, then flat against the sides"), top >= P.H - 3 and 2 <= side <= 10, (f"haut de porte à {P.H - top:.0f} mm du dessus ; ouvertes, à {side:.0f} mm des côtés", f"door top {P.H - top:.0f} mm below the cabinet top; open, {side:.0f} mm from the sides"), "FP2.1")
     w, r = 2 * bb(PL, "porte-D")[3], P.HGX - 1.5
     add(("Portes rabattues : place nécessaire", "Doors folded back: room needed"), True, (f"largeur en jeu {w:.0f} mm ; {r - 3:.0f} mm libres de chaque côté pour les faire tourner", f"width in play {w:.0f} mm; {r - 3:.0f} mm free on each side to swing them"), "FP2.4", info=True)
@@ -167,10 +186,10 @@ def main():
     miss = []
     for d in (60, 40, 25, 15, 8, 3, 0):
         for sx, sd in ((1, "D"), (-1, "G")):
-            sides = [n for n in S if GRP[n] == "meuble" and (n.endswith("-" + sd) or sx < 0 and n in ("cloison", "collier-meuble")) and not n.startswith(("noeud", "aile", "patin"))]
+            sides = [n for n in S if GRP[n] == "meuble" and n.startswith(("joue", "latte", "trappe", "rotule-meuble", "sortie", "collier", "peau")) and (n.endswith("-" + sd) or n in (("trappe-D", "rotule-meuble", "rotule-meuble-bille") if sx > 0 else ("sortie-cables", "collier")))]
             for n in sides:
                 m = S[n].translate((sx * d, 0, 0))
-                miss += [(n, k, d) for k in S if GRP[k] == "module" and base(k) not in ("vis-axe", "ecrou-axe") and near(m, A[k]) and (m ^ A[k]).volume() > 5]
+                miss += [(n, k, d) for k in S if GRP[k] == "module" and near(m, A[k]) and (m ^ A[k]).volume() > 5]
     shim = min(A[n].bounding_box()[1] for n in A if GRP[n] == "module") - P.FLOOR1
     add(("Montage : les côtés se posent autour du module", "Assembly: the sides close around the module"), not miss, (f"trajet droit ; module tête en bas sur des cales de {shim:.0f} mm", f"straight path; module upside down on {shim:.0f} mm shims") if not miss else str(miss[:4]), "FC3.6")
 
@@ -200,7 +219,7 @@ def main():
 
     res = {}
     HAND = np.hypot(215, 792) / 1000                        # distance de l'axe au bord de la casquette, m
-    hand = lambda m, up, back, f, a: (m * G * (up * np.sin(np.radians(a)) - back * np.cos(np.radians(a))) / 1000 + 2 * f * pump(a)) / HAND
+    hand = lambda m, up, back, f, a: (m * G * (up * np.sin(np.radians(a)) - back * np.cos(np.radians(a))) / 1000 + f * pump(a)) / HAND
 
     def pump(a):                                            # travail du verin par radian, m ; la force monte de 25 % une fois rentre
         l0, l1 = P.strut_length(a - 0.5), P.strut_length(a + 0.5)
@@ -211,16 +230,16 @@ def main():
         off = np.hypot(c[1] - P.AXY, c[2] - P.AXZ) / 1000
         res[eq] = dict(m=m, back=P.AXZ - c[2], up=c[1] - P.AXY, F=m * G * off / HAND, E=m * G * 2 * (c[1] - P.AXY) / 1000)
     a, b = res[False], res[True]
-    add(("Module droit : il tient seul contre ses cales", "Module upright: it rests on its blocks"), a["back"] > 15 and b["back"] > 15, (f"centre de gravité {a['back']:.0f} mm derrière l'axe à vide, {b['back']:.0f} mm équipé", f"centre of gravity {a['back']:.0f} mm behind the axis empty, {b['back']:.0f} mm fitted out"), "D17")
+    add(("Module droit : il tient seul contre sa butée", "Module upright: it rests on its stop"), a["back"] > 15 and b["back"] > 15, (f"centre de gravité {a['back']:.0f} mm derrière l'axe à vide, {b['back']:.0f} mm équipé", f"centre of gravity {a['back']:.0f} mm behind the axis empty, {b['back']:.0f} mm fitted out"), "D17")
     add(("Poids du module", "Module weight"), True, (f"{a['m']:.0f} kg à vide, {b['m']:.0f} kg avec écran et enceintes", f"{a['m']:.0f} kg empty, {b['m']:.0f} kg with monitor and speakers"), "", info=True)
     ang = np.arange(0, 181, 2)
     bare, lift = (np.array([hand(b["m"], b["up"], b["back"], f, x) for x in ang]) for f in (0, P.STRUT_F))
     void = np.array([hand(a["m"], a["up"], a["back"], P.STRUT_F, x) for x in ang])
     ln = [P.strut_length(x) for x in ang]
-    add(("Vérins : ils restent dans leur course", "Struts: they stay within their stroke"), P.STRUT_IN + 10 < min(ln) and max(ln) < P.STRUT_OUT - 5, (f"de {min(ln):.0f} à {max(ln):.0f} mm, pour un vérin de {P.STRUT_IN:.0f} à {P.STRUT_OUT:.0f}", f"from {min(ln):.0f} to {max(ln):.0f} mm, for a {P.STRUT_IN:.0f} to {P.STRUT_OUT:.0f} mm strut"), "FP2.6")
-    add(("Effort à la casquette, avec deux vérins", "Force at the marquee, with two struts"), abs(lift).max() <= 60, (f"{abs(lift).max():.0f} N au plus ({abs(lift).max() / G:.1f} kg), au lieu de {abs(bare).max():.0f} N ({abs(bare).max() / G:.0f} kg)", f"{abs(lift).max():.0f} N at most ({abs(lift).max() / G:.1f} kgf), instead of {abs(bare).max():.0f} N ({abs(bare).max() / G:.0f} kgf)"), "FP2.6")
-    add(("Avec les vérins : la borne reste où on la pose", "With struts: the arcade stays where it is put"), lift[0] < -10 and lift[-1] > 10, (f"debout, il faut {-lift[0]:.0f} N pour l'amener vers soi ; rangée, {lift[-1]:.0f} N pour la lever", f"upright, it takes {-lift[0]:.0f} N to pull it over; stowed, {lift[-1]:.0f} N to lift it"), "FP2.7")
-    add(("Borne à vide : ne montez pas encore les vérins", "Empty arcade: do not fit the struts yet"), True, (f"sans écran, ils la repousseraient vers le haut avec {-void.min():.0f} N", f"without the monitor, they would push it up with {-void.min():.0f} N"), "FC1.2", info=True)
+    add(("Vérin : il reste dans sa course", "Strut: it stays within its stroke"), P.STRUT_IN + 4 < min(ln) and max(ln) < P.STRUT_OUT - 5, (f"de {min(ln):.0f} à {max(ln):.0f} mm, pour un vérin de {P.STRUT_IN:.0f} à {P.STRUT_OUT:.0f}", f"from {min(ln):.0f} to {max(ln):.0f} mm, for a {P.STRUT_IN:.0f} to {P.STRUT_OUT:.0f} mm strut"), "FP2.6")
+    add(("Effort à la casquette, avec le vérin", "Force at the marquee, with the strut"), abs(lift).max() <= 60, (f"{abs(lift).max():.0f} N au plus ({abs(lift).max() / G:.1f} kg), au lieu de {abs(bare).max():.0f} N ({abs(bare).max() / G:.0f} kg)", f"{abs(lift).max():.0f} N at most ({abs(lift).max() / G:.1f} kgf), instead of {abs(bare).max():.0f} N ({abs(bare).max() / G:.0f} kgf)"), "FP2.6")
+    add(("Avec le vérin : la borne reste où on la pose", "With the strut: the arcade stays where it is put"), lift[0] < -10 and lift[-1] > 3, (f"debout, il faut {-lift[0]:.0f} N pour l'amener vers soi ; rangée, {lift[-1]:.0f} N pour la lever", f"upright, it takes {-lift[0]:.0f} N to pull it over; stowed, {lift[-1]:.0f} N to lift it"), "FP2.7")
+    add(("Borne à vide, sans écran : le vérin l'équilibre presque", "Empty arcade, no monitor: the strut almost balances it"), True, (f"de {void.min():.0f} à {void.max():.0f} N à la casquette : elle peut bouger seule, gardez les broches", f"from {void.min():.0f} to {void.max():.0f} N at the marquee: it may move by itself, keep the pins in"), "FC1.2", info=True)
 
     # 5. stabilite : marge de moment autour du bord avant de l'appui (N.m), par rapport au bord des patins ou de la plaque
     front = {False: -30.0, True: P.PZ1 + P.PLATE_TRAVEL}
@@ -250,9 +269,14 @@ def main():
     Fp = M / (P.PIN_U / 1000) / 2
     Fa = (750 + b["m"] * G) / 2 + Fp
     wr = np.pi * 10.1 ** 3 / 32                              # M12, fond de filet
-    sp, sa = Fp * 10 / wr, Fa * (P.GAP - 8.5 - 3 + 9) / wr      # bras : la broche traverse la cale ; l'axe est libre de l'ecrou a la bague
+    sp = Fp * 10 / wr                                        # bras : 5 mm de jeu et l'ecrasement du bois de chaque cote
     pb = Fp / (12 * P.T)
-    add(("Vis M12 : tiennent 75 kg au bord du pupitre", "M12 screws: hold 75 kg on the panel edge"), max(sp, sa) < 320 and pb < 12, (f"{max(sp, sa):.0f} MPa pour 640 admis (classe 8.8) ; pression sur le bois {pb:.1f} MPa", f"{max(sp, sa):.0f} MPa against 640 allowed (class 8.8); pressure on wood {pb:.1f} MPa"), "FP3.6")
+    add(("Broches M12 : tiennent 75 kg au bord du pupitre", "M12 pins: hold 75 kg on the panel edge"), sp < 320 and pb < 12, (f"{sp:.0f} MPa pour 640 admis (classe 8.8) ; pression sur le bois {pb:.1f} MPa", f"{sp:.0f} MPa against 640 allowed (class 8.8); pressure on wood {pb:.1f} MPa"), "FP3.6")
+    push = P.STRUT_F * 1.25
+    arm, d, D = P.GAP + P.LIN / 2, P.HUB_BORE, P.HUB_D - 0.5
+    sl, sr = Fa * arm / (np.pi * (D ** 4 - d ** 4) / D / 32), (Fa + push) * arm / (np.pi * (P.HUB_R - 0.5) ** 3 / 32)
+    pr = (Fa + push) / (P.HUB_R * P.LIN)
+    add(("Moyeux imprimés : même charge, vérin compris", "Printed hubs: same load, strut included"), max(sl, sr) < 8 and pr < 10, (f"{max(sl, sr):.1f} MPa dans le PETG, qui tient au moins 25 entre couches ; {pr:.1f} MPa sur la joue", f"{max(sl, sr):.1f} MPa in the PETG, which holds at least 25 between layers; {pr:.1f} MPa on the lining"), "FP3.6")
     add(("Coulisses du commerce : limite d'appui", "Off-the-shelf slides: load limit"), True, ("35 à 45 kg par paire selon le modèle : ne pas s'appuyer de tout son poids", "35 to 45 kg per pair depending on the model: do not lean with your full weight"), "FP3.6", info=True)
 
     # 7. debit

@@ -7,7 +7,7 @@ Module (la borne) : u vers l'avant, v vers le haut, comptes depuis l'axe, borne 
 Chaque planche est un contour 2D (a, b) + des percages + une position : la vue 3D, les plans, la liste
 de debit et les verifications sortent tous de cette unique description.
 """
-from math import atan2, cos, degrees, hypot, pi, radians, sin
+from math import asin, atan2, cos, degrees, hypot, pi, radians, sin
 
 import manifold3d as mf
 import numpy as np
@@ -16,33 +16,35 @@ import numpy as np
 W, H, D = 850.0, 950.0, 500.0                 # meuble ferme
 AXY, AXZ = 905.0, -255.0                      # axe de retournement
 T, t = 18.0, 10.0                             # deux epaisseurs de contreplaque, pas une de plus
-GAP = 22.0                                    # espace technique : verins, cables, cales, ecrou d'axe
+SKIN_T, CORE, LIN = 10.0, 20.0, 10.0           # cote du meuble : peau, creux tenu par deux couches de lattes de 10, joue
+SIDE = SKIN_T + CORE + LIN
+GAP = 5.0                                     # jeu entre la joue et le flanc de la borne : trop etroit pour un doigt
 FOOT = 13.0                                   # patin : chute de 10 + feutre de 3
-XI, XO = W / 2 - T, W / 2                     # cote du meuble : faces interieure et exterieure
+XI, XO = W / 2 - SIDE, W / 2                  # cote du meuble : faces interieure et exterieure
 MO, MI = XI - GAP, XI - GAP - T               # flanc de la borne
-XG = XI - GAP / 2                             # milieu de l'espace technique
+XG = XO - SKIN_T - CORE / 2                   # milieu du creux
 CW = 2 * MI                                   # largeur commune de toutes les traverses de la borne
 FLOOR0, FLOOR1 = 42.0, 60.0
-UB, UF, VB = -225.0, 215.0, -45.0             # borne : arriere, avant, dessous
+UB, UF, VB = -225.0, 212.0, -45.0             # borne : arriere, avant, dessous
 TILT, SLOPE = radians(10), radians(6)         # ecran, commandes
 FLANK = [(UB, VB), (UF, VB), (UF, 37), (48, 60), (-30, 560), (215, 676), (215, 792), (-160, 792), (UB, 742)]
 SCREEN_L = 440.0
 K1 = (0.0, 145.0)
 K2 = (-SCREEN_L * sin(TILT), 145 + SCREEN_L * cos(TILT))
 SKIN = [(30.0, 48.0), K1, K2, (215.0, 676.0), (215.0, 792.0), (-160.0, 792.0), (UB, 742.0), (UB, VB)]    # faces exterieures des panneaux
-PIN_U, BLOCK_U = 200.0, 200.0                 # broche et cales : tout est sur la ligne de l'axe
+PIN_U = 194.0                                 # broches, sur la ligne de l'axe
 TRAVEL, PLATE_TRAVEL = 200.0, 240.0
 MON_D = 90.0                                  # place pour l'epaisseur de l'ecran, derriere le cadre
-STRUT_B, STRUT_A = (0.0, 110.0), (120.0, -450.0)      # rotules du verin : borne, meuble (u, v)
-STRUT_OUT, STRUT_IN, STRUT_F = 585.0, 335.0, 250.0    # verin a gaz : sorti, rentre (mm), force (N)
-SLOT = (-108.0, 130.0, -72.0, 210.0)          # fente des cables dans le flanc gauche (u0, v0, u1, v1)
-CLAMP = (-70.0, -350.0)                       # attache des cables sur le cote gauche
+STRUT_B, STRUT_A = (-38.0, 30.0), (185.0, -185.0)     # rotules du verin : borne, meuble (u, v) ; B reste sous le bord du meuble aux deux repos
+STRUT_OUT, STRUT_IN, STRUT_F = 326.0, 206.0, 800.0    # verin a gaz : sorti, rentre (mm), force (N) ; un seul, a droite
+HUB_D, HUB_BORE, HUB_R = 80.0, 70.0, 40.0             # moyeu gauche creux (trou, passage), moyeu droit plein (trou)
+CLAMP, CLAMP_DEG = (-40.0, -358.0), 55.0               # attache des cables dans le creux gauche, et sa pente
 SHELF_TOP, SHELF_D = (343.0, 518.0), 200.0
 DOOR_Y0, DOOR_Y1 = 26.0, 948.0
 HGX, HGZ = XO + 3.0, 3.0                      # noeud de charniere, a l'angle avant exterieur
 RHO = 480.0                                   # peuplier, kg/m3 (fiches vues : 400 a 550)
 
-GROUPS = ("meuble", "porteD", "porteG", "module", "tiroir", "rail", "verrou", "broche", "plaque", "tube", "tige")
+GROUPS = ("volet", "meuble", "porteD", "porteG", "module", "tiroir", "rail", "verrou", "broche", "plaque", "tube", "tige")
 PARTS = {}
 
 
@@ -56,9 +58,24 @@ def rect(a, b):
     return [(0, 0), (a, 0), (a, b), (0, b)]
 
 
-def cut_rect(a, b, c):
-    """Rectangle aux quatre coins abattus de c : les cables glissent dessus sans accrocher."""
-    return [(c, 0), (a - c, 0), (a, c), (a, b - c), (a - c, b), (c, b), (0, b - c), (0, c)]
+def Tm(v):
+    m = np.eye(4)
+    m[:3, 3] = v
+    return m
+
+
+def Rx(deg):
+    c, s = cos(radians(deg)), sin(radians(deg))
+    m = np.eye(4)
+    m[1:3, 1:3] = [[c, -s], [s, c]]
+    return m
+
+
+def Rz(deg):
+    c, s = cos(radians(deg)), sin(radians(deg))
+    m = np.eye(4)
+    m[:2, :2] = [[c, -s], [s, c]]
+    return m
 
 
 X, Y, Z = np.eye(3)
@@ -86,22 +103,54 @@ mod = lambda x, v, u: np.array([x, AXY + v, AXZ + u])
 # ==================================================================== meuble
 SIDE_H = H - FOOT
 side = lambda u, v: (-AXZ - T - u, AXY - FOOT + v)        # point (u, v) dans le repere du cote : depuis le chant avant, depuis le bas
-add("cote", "meuble", rect(D - T - t, SIDE_H), T, frame((XI, FOOT, -T), -Z, Y, X), "Côté du meuble", "Cabinet side", mirror=True,
-    holes=[(*side(0, 0), 20, "axe"), (*side(-PIN_U, 0), 13, "broche"), (*side(*STRUT_A), 8, "verin")], note=("a = depuis le chant avant", "a = from the front edge"))
+UA, UZ, YB = -AXZ - T, -AXZ - D + t, FOOT - AXY           # chants avant (237) et arriere (-235), bas du cote
+
+
+def ccw(q):
+    """Contour remis dans le sens direct."""
+    a = sum(q[i - 1][0] * q[i][1] - q[i][0] * q[i - 1][1] for i in range(len(q)))
+    return [tuple(map(float, k)) for k in (q if a > 0 else q[::-1])]
+
+
+arc = lambda r, a0, a1, n=40, c=(0.0, 0.0): [(c[0] + r * cos(radians(a0 + (a1 - a0) * i / n)), c[1] + r * sin(radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+box = lambda u0, v0, u1, v1: [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+on_side = lambda q: ccw([side(*k) for k in q])
+side_frame = lambda x, s: np.diag([s, 1.0, 1, 1]) @ frame((x, FOOT, -T), -Z, Y, X)       # s = -1 : cote gauche
+
+# chaque cote est un sandwich : joue interieure (elle porte l'axe), deux couches de lattes, peau exterieure vissee en dernier
+add("peau", "meuble", rect(D - T - t, SIDE_H), SKIN_T, frame((XO - SKIN_T, FOOT, -T), -Z, Y, X), "Peau du côté (extérieur)", "Side skin (outside)", mirror=True, holes=[(*side(-PIN_U, 0), 13, "broche")])
+RB, AB = hypot(*STRUT_B), degrees(atan2(STRUT_B[1], STRUT_B[0]))
+# passage de la rotule : un demi-anneau aux bouts arrondis, qui reste cache derriere le flanc quand la borne est droite
+NOTCH = arc(RB + 12.5, AB - 180, AB) + arc(12.5, AB, AB + 180, 16, STRUT_B)[1:-1] + arc(RB - 12.5, AB, AB - 180) + arc(12.5, AB, AB + 180, 16, (-STRUT_B[0], -STRUT_B[1]))[1:-1]
+MOUTH = (-68.0, 70.0)                                     # seule ouverture en haut, cote droit : la rotule y passe pendant la rotation, un volet la ferme
+FLAP = (-60.0, 42.0)                                      # axe du volet (u, v) : son dessous est au niveau de l'axe
+HATCH = box(STRUT_A[0] - 32, STRUT_A[1] - 32, STRUT_A[0] + 36, STRUT_A[1] + 32)
+OUTLET = box(-158, -384, -74, -336)
+for sfx, sgn, wins, dia, fr, en in (("-D", 1, [NOTCH, HATCH, box(MOUTH[0], FLAP[1] - 9, MOUTH[1], 46)], HUB_R, "Joue du côté droit (intérieur)", "Right side lining (inside)"), ("-G", -1, [OUTLET], HUB_D, "Joue du côté gauche (intérieur)", "Left side lining (inside)")):
+    add("joue" + sfx, "meuble", rect(D - T - t, SIDE_H), LIN, side_frame(XI, sgn), fr, en, ref="joue" + sfx, windows=[on_side(w) for w in wins],
+        holes=[(*side(0, 0), dia, "axe"), (*side(-PIN_U, 0), 13, "broche")])
+STRIPS = [("avant", box(197, YB, UA, 45)), ("arriere", box(UZ, YB, -175, 45)), ("bas", box(-175, YB, 197, YB + 60)), ("mi-bas", box(-175, 319 - AXY, 197, 349 - AXY)), ("mi-haut", box(-175, 488 - AXY, 197, 518 - AXY))]
+for sfx, sgn, extra in (("-D", 1, [("haut-1", box(-175, 20, MOUTH[0], 45)), ("haut-2", box(MOUTH[1], 20, 197, 45)), ("trappe", box(150, -250, 197, -205))]), ("-G", -1, [("haut", box(-175, 20, 197, 45))])):
+    for nme, q in STRIPS + extra:
+        a, b = np.ptp(np.array(q), axis=0)
+        for lay in (1, 2):
+            add(f"latte-{nme}-{lay}{sfx}", "meuble", on_side(q), t, side_frame(XI + LIN + (lay - 1) * t, sgn), "Latte du côté", "Side strip", ref=f"latte-{max(a, b):.0f}x{min(a, b):.0f}",
+                holes=[(*side(-PIN_U, 0), 13, "broche")] if nme == "arriere" else [])
+add("trappe-D", "meuble", on_side([(u - np.sign(u - STRUT_A[0]) * 0.5, v - np.sign(v - STRUT_A[1]) * 0.5) for u, v in HATCH]), LIN, side_frame(XI, 1), "Trappe du vérin", "Strut hatch", ref="trappe", holes=[(*side(*STRUT_A), 10, "verin")])
+add("sortie-cables", "meuble", on_side(box(-164, -386, -68, -330)), 2, side_frame(XI - 2, -1), "Sortie des câbles imprimée", "Printed cable outlet", ref="sortie-cables", col="anthracite", kg=0.01, windows=[on_side(box(-154, -383, -78, -340))])
+add("traverse-butee", "meuble", rect(2 * XI, 40), T, frame((-XI, AXY + VB - 40, AXZ + UZ), X, Y, Z), "Traverse arrière (butée, borne droite)", "Rear rail (stop, arcade upright)")
+add("tampon", "meuble", rect(40, 60), T, frame((XI - 42, AXY - 765, AXZ + UZ), X, Y, Z), "Tampon (butée, borne rangée)", "Pad (stop, arcade stowed)", mirror=True)
 add("fond", "meuble", rect(2 * XI, D - T - t), T, frame((-XI, FLOOR0, -T), X, -Z, Y), "Fond", "Floor")
 for k, z in (("avant", -T), ("arriere", -D + t + T)):
     add(f"traverse-{k}", "meuble", rect(2 * XI, FLOOR0 - FOOT), T, frame((-XI, FOOT, z - T), X, Y, Z), "Traverse sous le fond", "Rail under the floor", ref="traverse")
 VENTS = [(W / 2 + x, y - FOOT, 50, "air") for y in (430, 600) for x in (-240, -80, 80, 240)]
 add("dos-meuble", "meuble", rect(W, SIDE_H), t, frame((-XO, FOOT, -D), X, Y, Z), "Dos du meuble", "Cabinet back", holes=[(W / 2, 120, 60, "câble"), *VENTS])
-for i, u in enumerate((-BLOCK_U, BLOCK_U)):
-    add(f"cale-fixe-{i + 1}", "meuble", cut_rect(50, 40, 12), T, frame((XI - T, AXY - 15 - 40, AXZ + u + 25), -Z, Y, X), "Cale de butée, côté", "Stop block, side", ref="cale-fixe", mirror=True)
 for i, (n, fr, en) in enumerate((("etagere-basse", "Étagère", "Shelf"), ("etagere-haute", "Étagère", "Shelf"))):
     add(n, "meuble", rect(2 * XI, SHELF_D), T, frame((-XI, SHELF_TOP[i] - T, -D + t + SHELF_D), X, -Z, Y), fr, en, ref="etagere")
-add("cloison", "meuble", rect(T, 327), t, frame((-XI, AXY - 372, AXZ - 28), X, Y, Z), "Cloison entre vérin et câbles", "Divider between strut and cables")
 for i, z in enumerate((-90.0, -D + 20)):
     add(f"patin-{i + 1}", "meuble", rect(60, 60), FOOT, frame((XO - 65, 0, z + 60), X, -Z, Y), "Patin (chute de 10 + feutre)", "Foot (10 offcut + felt)", ref="patin", mirror=True)
 add("porte", "porteD", rect(XO - 1.5, DOOR_Y1 - DOOR_Y0), T, frame((1.5, DOOR_Y0, -T), X, Y, Z), "Porte", "Door", mirror=True)
-add("couvre-joint", "porteD", rect(395, 10), t, frame((6, DOOR_Y1 - 10, -T - t), X, Y, Z), "Couvre-joint de porte", "Door top strip", mirror=True)
+add("couvre-joint", "porteD", rect(375, 10), t, frame((6, DOOR_Y1 - 10, -T - t), X, Y, Z), "Couvre-joint de porte", "Door top strip", mirror=True)
 HINGE_Y = (95.0, 455.0, 815.0)
 for i, y in enumerate(HINGE_Y):
     rod(f"noeud-{i + 1}", "meuble", (HGX, y, HGZ), "y", 6, 60, "Charnière 270°", "270° hinge", ref="charniere", kg=0.03, mirror=True)
@@ -111,10 +160,16 @@ for i, y in enumerate(HINGE_Y):
 # ==================================================================== borne : deux flancs + des traverses de meme largeur
 fl = lambda u, v: (u - UB, v - VB)                        # point (u, v) dans le repere du flanc
 add("flanc", "module", [fl(u, v) for u, v in FLANK], T, frame(mod(MO, VB, UB), Z, Y, -X), "Flanc de la borne", "Arcade flank", mirror=True,
-    holes=[(*fl(0, 0), 12, "axe"), (*fl(-PIN_U, 0), 13, "broche"), (*fl(PIN_U, 0), 13, "broche"), (*fl(*STRUT_B), 8, "verin")])
-u0, v0, u1, v1 = SLOT
-PARTS["flanc-G"]["windows"] = [[fl(u0, v0), fl(u1, v0), fl(u1, v1), fl(u0, v1)]]         # fente des cables, a gauche seulement
-add("cale-mobile", "module", cut_rect(50, 30, 10), T, frame(mod(MO, -15, -BLOCK_U - 25), Z, Y, -X) @ np.diag([1, 1, -1, 1]), "Cale de butée, borne", "Stop block, arcade", mirror=True, holes=[(25, 15, 13, "broche")])
+    holes=[(*fl(-PIN_U, 0), 13, "broche"), (*fl(PIN_U, 0), 13, "broche")])
+PARTS["flanc-D"]["ref"], PARTS["flanc-G"]["ref"] = "flanc-D", "flanc-G"
+PARTS["flanc-D"].update(fr="Flanc droit de la borne", en="Arcade right flank")
+PARTS["flanc-G"].update(fr="Flanc gauche de la borne", en="Arcade left flank")
+PARTS["flanc-D"]["holes"] += [(*fl(0, 0), 10, "axe"), (*fl(*STRUT_B), 8, "verin")]
+# canal des cables dans l'epaisseur du flanc gauche : il descend a u = CU, puis tourne vers l'axe avec un rayon CR
+CU, CR, CW2, CTOP = -112.0, 58.0, 15.0, 122.0
+PARTS["flanc-G"]["holes"] += [(*fl(0, 0), HUB_BORE, "axe")]
+PARTS["flanc-G"]["windows"] = [ccw([fl(*q) for q in [(CU - CW2, CTOP), *arc(CR + CW2, 180, 270, 20, (CU + CR, CR)), (-28, -CW2), (-28, CW2), *arc(CR - CW2, 270, 180, 20, (CU + CR, CR)), (CU + CW2, CTOP)]])]
+add("couvercle-canal", "module", ccw([fl(*q) for q in box(CU - CW2 + 2, 42, CU + CW2 - 1, CTOP - 0.5)]), 3, frame(mod(-MO, VB, UB), Z, Y, X), "Couvercle du canal, imprimé, affleurant", "Printed channel cover, flush", col="placage", kg=0.01)
 add("plateau", "module", rect(CW, UF - UB), T, frame(mod(-MI, VB, UF), X, -Z, Y), "Plateau (dessus du meuble)", "Deck (cabinet top)")
 add("tablette", "module", rect(CW, 204), t, frame(mod(-MI, 50, 4), X, -Z, Y), "Tablette", "Inner shelf")
 v3 = lambda e: np.array([0, e[1], e[0]])                  # (u, v) -> vecteur du repere
@@ -163,34 +218,48 @@ batten(4, 45, 25)
 batten(5, 22, 28)
 batten(6, 30, 140)
 add("tasseau-7", "module", rect(20, 160), 20, frame(mod(MI - 20, 60, -30), X, -Z, Y), "Tasseau 20 × 20", "20 × 20 batten", ref="tasseau", mirror=True)
+PARTS["tasseau-7-G"]["windows"] = [[(0, -CU - 30 - 18), (20, -CU - 30 - 18), (20, -CU - 30 + 18), (0, -CU - 30 + 18)]]      # laisse entrer les cables
 BAT.append(160)
 
-# axe : vis M12 x 55 a tete fraisee, serree sur le flanc par un ecrou bas ; tourne dans une bague imprimee
-AXLE_L = 55.0
-rod("vis-axe", "module", mod(MI, 0, 0), "x", 12, AXLE_L, "Vis d'axe M12 × 55, tête fraisée", "M12 × 55 countersunk axle screw", kg=0.055, mirror=True)
-rod("ecrou-axe", "module", mod(MO, 0, 0), "x", 21, 8.5, "Écrou bas M12 + rondelle", "M12 thin nut + washer", kg=0.02, mirror=True)
-RING = dict(od=20.0, body=18.0, flange_d=32.0, flange=3.0, bore=12.4)
-rod("bague", "meuble", (XI, AXY, AXZ), "x", RING["od"], RING["body"], "Bague d'axe imprimée", "Printed axle bushing", col="orange", kg=0.007, mirror=True)
-rod("collerette", "meuble", (XI - RING["flange"], AXY, AXZ), "x", RING["flange_d"], RING["flange"], "Bague d'axe imprimée", "Printed axle bushing", ref="bague", col="orange", kg=0.002, mirror=True)
-rod("broche", "broche", (MI, AXY, AXZ - PIN_U), "x", 12, XO - MI, "Broche de blocage M12 × 70", "M12 × 70 locking pin", kg=0.07, mirror=True)
-rod("bouton", "broche", (XO, AXY, AXZ - PIN_U), "x", 42, 22, "Poignée de broche imprimée", "Printed pin handle", col="orange", kg=0.02, mirror=True)
+# axe : deux moyeux imprimes, visses et colles sur les flancs, qui tournent dans les joues ; le gauche est creux, les cables passent dedans
+circ = lambda d, n=64: [(d / 2 * cos(2 * pi * k / n), d / 2 * sin(2 * pi * k / n)) for k in range(n)]
+hub_frame = lambda s: np.diag([s, 1.0, 1, 1]) @ frame(mod(MO, 0, 0), Y, Z, X)
+FLANGE, FLAT = 4.0, 40.0                                  # bride ; meplat, pour qu'elle reste sous le bord du meuble
+FLANGE_POLY = [(max(-FLAT, min(FLAT, a)), b) for a, b in circ(108)]
+HUB_SCREWS_G, HUB_SCREWS_D = [(0, 47), (23, 41), (-23, 41), (23, -41), (-23, -41)], [(27, 11), (11, -27), (-27, -11), (-11, 27)]       # vis (v, u)
+add("moyeu-creux", "module", circ(HUB_D - 0.5), GAP + LIN - 0.5, hub_frame(-1), "Moyeu creux imprimé : les câbles passent dedans", "Printed hollow hub: the cables run through it", ref="moyeu-creux", col="orange", kg=0.06, windows=[circ(HUB_BORE)])
+add("moyeu-creux-bride", "module", FLANGE_POLY, FLANGE, hub_frame(-1), "Moyeu creux imprimé : les câbles passent dedans", "Printed hollow hub: the cables run through it", ref="moyeu-creux", col="orange", kg=0.03, windows=[circ(HUB_D - 0.6)], holes=[(a, b, 4.5, "vis") for a, b in HUB_SCREWS_G])
+add("moyeu-plein", "module", circ(HUB_R - 0.5), GAP + LIN - 0.5, hub_frame(1), "Moyeu plein imprimé", "Printed solid hub", ref="moyeu-plein", col="orange", kg=0.02, windows=[circ(10.4)])
+add("moyeu-plein-bride", "module", circ(72), FLANGE, hub_frame(1), "Moyeu plein imprimé", "Printed solid hub", ref="moyeu-plein", col="orange", kg=0.02, windows=[circ(HUB_R - 0.6)], holes=[(a, b, 4.5, "vis") for a, b in HUB_SCREWS_D])
+rod("vis-moyeu", "module", mod(MI, 0, 0), "x", 10, 30, "Vis M10 × 30 tête fraisée et écrou", "M10 × 30 countersunk screw and nut", kg=0.03)
+rod("broche", "broche", (MI, AXY, AXZ - PIN_U), "x", 12, XO - MI, "Broche de blocage M12 × 80", "M12 × 80 locking pin", kg=0.07, mirror=True)
+rod("bouton", "broche", (XO, AXY, AXZ - PIN_U), "x", 40, 27, "Poignée de broche imprimée", "Printed pin handle", col="orange", kg=0.02, mirror=True)
 
-# verins a gaz, un par cote, au milieu de l'espace technique (dessines le long de +y, rotule a l'origine)
-rod("rotule-meuble", "meuble", (XG - 5, AXY + STRUT_A[1], AXZ + STRUT_A[0]), "x", 14, XI - XG + 5, "Rotule à vis M8", "M8 ball stud", ref="rotule", kg=0.03, mirror=True)
-rod("rotule-borne", "module", mod(MO, STRUT_B[1], STRUT_B[0]), "x", 14, XG + 5 - MO, "Rotule à vis M8", "M8 ball stud", ref="rotule", kg=0.03, mirror=True)
-rod("verin-tube", "tube", (XG, 9, 0), "y", 18, STRUT_IN - 30, "Vérin à gaz", "Gas strut", ref="verin", col="anthracite", kg=0.25, mirror=True)
-rod("verin-tige", "tige", (XG, -(STRUT_OUT - STRUT_IN + 20), 0), "y", 8, STRUT_OUT - STRUT_IN + 11, "Vérin à gaz", "Gas strut", ref="verin", kg=0.1, mirror=True)
-
-# passage des cables, cote gauche : goulotte imprimee dans la fente, deux colliers
-u0, v0, u1, v1 = SLOT
-add("passe-cables", "module", rect(u1 - u0 - 0.6, v1 - v0 - 0.6), T, frame(mod(-MI, v0 + 0.3, u0 + 0.3), Z, Y, -X), "Goulotte de câbles imprimée", "Printed cable chute", col="orange", kg=0.02,
-    windows=[[(4, 4), (u1 - u0 - 4.6, 4), (u1 - u0 - 4.6, v1 - v0 - 4.6), (4, v1 - v0 - 4.6)]])
-add("collier-borne", "module", rect(40, 10), 3, frame(mod(-MO, 114, -110), Z, Y, -X), "Collier de câbles à visser", "Screw-on cable clip", ref="collier", col="anthracite", kg=0.005)
-add("collier-meuble", "meuble", rect(40, 10), 3, frame((-XI, AXY + CLAMP[1] - 5, AXZ + CLAMP[0] - 20), Z, Y, X), "Collier de câbles à visser", "Screw-on cable clip", ref="collier", col="anthracite", kg=0.005)
+# un seul verin a gaz, dans le creux du cote droit (dessine le long de +y, rotule a l'origine)
+rod("rotule-meuble", "meuble", (XI - 1.5, AXY + STRUT_A[1], AXZ + STRUT_A[0]), "x", 8, XG - 5 - XI + 1.5, "Rotule à vis M8", "M8 ball stud", ref="rotule", kg=0.02)
+rod("rotule-meuble-bille", "meuble", (XG - 6, AXY + STRUT_A[1], AXZ + STRUT_A[0]), "x", 13, 12, "Rotule à vis M8", "M8 ball stud", ref="rotule", kg=0.01)
+rod("rotule-borne", "module", mod(MI - 8, STRUT_B[1], STRUT_B[0]), "x", 8, XG - 5 - MI + 8, "Rotule à vis M8", "M8 ball stud", ref="rotule", kg=0.02)
+rod("rotule-borne-bille", "module", mod(XG - 6, STRUT_B[1], STRUT_B[0]), "x", 13, 12, "Rotule à vis M8", "M8 ball stud", ref="rotule", kg=0.01)
+rod("ecrou-rotule", "module", mod(MI - 8, STRUT_B[1], STRUT_B[0]), "x", 20, 8, "Écrou M8 et rondelle", "M8 nut and washer", ref="rotule", kg=0.01)
+add("entretoise", "module", circ(20), 15, frame(mod(MO, STRUT_B[1], STRUT_B[0]), Y, Z, X), "Entretoise de rotule imprimée", "Printed ball stud spacer", col="orange", kg=0.005, windows=[circ(8.4)])
+rod("verin-tube", "tube", (XG, 8, 0), "y", 18, STRUT_IN - 22, "Vérin à gaz", "Gas strut", ref="verin", col="anthracite", kg=0.25)
+rod("verin-tige", "tige", (XG, -(STRUT_OUT - STRUT_IN + 14), 0), "y", 8, STRUT_OUT - STRUT_IN + 6, "Vérin à gaz", "Gas strut", ref="verin", kg=0.1)
+# en haut du cote droit, un volet imprime : la rotule le souleve en passant, il retombe tout seul
+flat = lambda u0, u1, v, w0, w1: (rect(w1 - w0, u1 - u0), frame((w0, AXY + v, AXZ + u1), X, -Z, Y))      # plaque horizontale, dessous a la hauteur v
+q, M = flat(FLAP[0] + 1.2, MOUTH[1] - 0.6, FLAP[1], MO + 1.5, XO - SKIN_T - 0.5)
+add("volet", "volet", q, 3, M, "Volet imprimé", "Printed flap", col="placage", kg=0.015)
+q, M = flat(MOUTH[0] + 0.2, FLAP[0], FLAP[1] - 9, XI + 0.3, XO - SKIN_T - 0.3)
+add("support-volet-1", "meuble", q, 12, M, "Support du volet, imprimé", "Printed flap holder", ref="support-volet", col="placage", kg=0.004)
+q, M = flat(MOUTH[1] - 7, MOUTH[1] - 0.2, FLAP[1] - 9, XI + LIN + 0.3, XO - SKIN_T - 0.3)
+add("support-volet-2", "meuble", q, 8.8, M, "Support du volet, imprimé", "Printed flap holder", ref="support-volet", col="placage", kg=0.003)
+# joint brosse adhesif sur le haut des joues : il ferme le jeu de 5 mm, vu de dessus
+for nme, sgn, u0, u1 in (("joint-G", -1, UZ, UA - 8), ("joint-D-1", 1, UZ, MOUTH[0]), ("joint-D-2", 1, MOUTH[1], UA - 8)):
+    add(nme, "meuble", on_side(box(u0, 40.5, u1, 45)), GAP - 0.4, side_frame(XI - GAP + 0.4, sgn), "Joint brosse adhésif", "Self-adhesive brush seal", ref="joint-brosse", col="brosse", kg=0.005)
+add("collier", "meuble", rect(34, 10), 4, np.diag([-1.0, 1, 1, 1]) @ frame((XI + LIN, AXY + CLAMP[1], AXZ + CLAMP[0]), Z, Y, X) @ Rz(90 - CLAMP_DEG) @ Tm((-17, -5, 0)), "Collier de câbles à visser", "Screw-on cable clip", col="anthracite", kg=0.005)
 
 # ==================================================================== pupitre : partie arriere plate, commandes inclinees
 DX = MI - 12.7 - 0.3                          # demi-largeur du caisson
-DU0, DU1 = -205.0, 197.0
+DU0, DU1 = -205.0, 194.0
 under = lambda u: 45 - max(0.0, u) * np.tan(SLOPE) - (t / cos(SLOPE) if u > 0 else t)      # dessous du dessus
 ds, dn = np.array([0, -sin(SLOPE), cos(SLOPE)]), np.array([0, cos(SLOPE), sin(SLOPE)])     # le long de la pente, et perpendiculaire
 
@@ -207,14 +276,15 @@ SMALL = [(cx + dx, 45.0) for cx in CX for dx in (-8.0, 28.0)]
 BOLT = np.array(SKIN[0]) + axes(SKIN[0], SKIN[1])[2] * -8.5 + axes(SKIN[0], SKIN[1])[3] * 14.5      # pointe de la targette (u, v)
 BOLT_IN = float(BOLT[0]) - 1.4                  # a mi-epaisseur du dessus
 add("dessus-bois", "tiroir", rect(2 * DX, 203.5), t, frame(mod(-DX, 35, DU0), X, Z, Y), "Dessus du pupitre, partie plate", "Panel top, flat part", holes=[(DX, BOLT_IN - TRAVEL - DU0, 13, "targette")])
-add("dessus-commandes", "tiroir", rect(2 * DX, 216), t, frame(on_slope(-DX, 0, -t), X, ds, dn), "Dessus du pupitre, commandes", "Panel top, controls",
+add("dessus-commandes", "tiroir", rect(2 * DX, 213), t, frame(on_slope(-DX, 0, -t), X, ds, dn), "Dessus du pupitre, commandes", "Panel top, controls",
     holes=[(cx + STICK + DX, STICK_D, 24, "joystick") for cx in CX] + [(x + DX, d, 30, "bouton") for x, d in BTN] + [(x + DX, d, 24, "start") for x, d in SMALL] + [(DX, BOLT_IN / cos(SLOPE), 13, "targette")])
 add("cote-pupitre", "tiroir", [(0, 0), (DU1 - DU0, 0), (DU1 - DU0, under(DU1) + 23.9), (-DU0, under(0.001) + 23.9), (0, 58.9)], T, frame(mod(DX, -24, DU0), Z, Y, -X), "Côté du pupitre", "Panel box side", mirror=True)
 for k, u in (("arriere", DU0), ("milieu", -20.0)):
     add(f"traverse-pupitre-{k}", "tiroir", rect(2 * (DX - T), 59), T, frame(mod(-DX + T, -24, u), X, Y, Z), "Traverse du pupitre", "Panel box rail", ref="traverse-pupitre", windows=[[(40, -1), (110, -1), (110, 26), (40, 26)]])
 add("facade-pupitre", "tiroir", rect(CW - 8, 37), T, frame(mod(-CW / 2 + 4, -25, DU1), X, Y, Z), "Façade du pupitre", "Panel front")
+SLIDE_U, SLIDE_V = -114.0, -3.0                                # axe des coulisses : elles laissent la place de l'ecrou de rotule
 for n, g, x0, th in (("fixe", "module", MI - 4.5, 4.5), ("milieu", "rail", MI - 8.5, 3.6), ("mobile", "tiroir", DX + 0.1, 4.0)):
-    add(f"coulisse-{n}", g, rect(300, 45 if n == "fixe" else 34 if n == "milieu" else 24), th, frame(mod(x0, 5 - (22.5 if n == "fixe" else 17 if n == "milieu" else 12), -105), Z, Y, X),
+    add(f"coulisse-{n}", g, rect(300, 45 if n == "fixe" else 34 if n == "milieu" else 24), th, frame(mod(x0, SLIDE_V - (22.5 if n == "fixe" else 17 if n == "milieu" else 12), SLIDE_U), Z, Y, X),
         "Coulisse à billes 300", "300 ball-bearing slide", ref="coulisse", col="acier", kg=0.14, mirror=True)
 
 
@@ -265,7 +335,7 @@ p, L, d, n = axes(SKIN[3], SKIN[4])
 o = p + d * 18 + n * (t + 0.2)
 add("diffuseur", "module", rect(700, 86), 3, frame(mod(-350, o[1], o[0]), X, v3(d), v3(n)), "Plaque diffusante du bandeau", "Marquee diffuser sheet", col="lumiere", kg=0.25, equip=True)
 add("ampli", "module", rect(120, 80), 30, frame(mod(120, 60.1, -60), X, -Z, Y), "Ampli et hub USB de la borne", "Arcade amplifier and USB hub", col="anthracite", kg=0.4, equip=True)
-for nme, x, w0, dp, h0, i, fr, en, kg in (("mini-pc", -330, 180, 180, 45, 1, "Mini-PC", "Mini PC", 1.5), ("hub", 150, 110, 40, 25, 1, "Hub USB", "USB hub", 0.1), ("console", -300, 300, 180, 60, 0, "Console", "Console", 3.0)):
+for nme, x, w0, dp, h0, i, fr, en, kg in (("mini-pc", -290, 180, 180, 45, 1, "Mini-PC", "Mini PC", 1.5), ("hub", 150, 110, 40, 25, 1, "Hub USB", "USB hub", 0.1), ("console", -300, 300, 180, 60, 0, "Console", "Console", 3.0)):
     add(nme, "meuble", rect(w0, dp), h0, frame((x, SHELF_TOP[i] + 0.1, -D + t + dp + 5), X, -Z, Y), fr, en, col="anthracite", kg=kg, equip=True)
 OTHER = 1.5                                   # cables, LED, visserie (kg, au centre de la borne)
 
@@ -284,19 +354,6 @@ def section(p):
 
 def solid(p):
     return section(p).extrude(p["t"]).transform(p["M"][:3, :4])
-
-
-def Tm(v):
-    m = np.eye(4)
-    m[:3, 3] = v
-    return m
-
-
-def Rx(deg):
-    c, s = cos(radians(deg)), sin(radians(deg))
-    m = np.eye(4)
-    m[1:3, 1:3] = [[c, -s], [s, c]]
-    return m
 
 
 def Ry(deg):
@@ -318,6 +375,9 @@ def group_matrix(g, theta=0.0, s=0.0, doors=0.0, plate=0.0, pin=0.0, bolt=0.0, n
         return M @ Tm((0, 0, s / 2))
     if g == "verrou":
         return M @ Tm((0, bolt * BOLT_DIR[1], bolt * BOLT_DIR[0]))
+    if g == "volet":                                      # souleve par l'entretoise de la rotule
+        h = np.array([0, AXY + FLAP[1], AXZ + FLAP[0]])
+        return Tm(h) @ Rx(-flap_angle(theta)) @ Tm(-h)
     if g in ("tube", "tige"):                             # verin : du point fixe du meuble a la rotule de la borne
         b = (M @ np.append(mod(0, STRUT_B[1], STRUT_B[0]), 1))[:3]
         a = np.array([0, AXY + STRUT_A[1], AXZ + STRUT_A[0]])
@@ -332,6 +392,13 @@ def group_matrix(g, theta=0.0, s=0.0, doors=0.0, plate=0.0, pin=0.0, bolt=0.0, n
         h = Tm((k * HGX, 0, HGZ))
         return h @ Ry(k * doors) @ np.linalg.inv(h)
     return np.eye(4)
+
+
+def flap_angle(theta):
+    """Ouverture du volet, en degres : la tangente a l'entretoise (rayon 10) menee depuis l'axe du volet."""
+    a = radians(theta)
+    u, v = STRUT_B[0] * cos(a) + STRUT_B[1] * sin(a) - FLAP[0], -STRUT_B[0] * sin(a) + STRUT_B[1] * cos(a) - FLAP[1]
+    return max(0.0, degrees(atan2(v, u) + asin(min(1.0, 10.3 / hypot(u, v)))))
 
 
 def strut_length(theta):

@@ -21,7 +21,7 @@ import proto_model as P
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-VIEW = ROOT / "docs" / "viewer" / "iter-0014"
+VIEW = ROOT / "docs" / "viewer" / "iter-0015"
 CUT = ROOT / "hardware" / "cutting-plans" / "wood-prototype"
 PRT = ROOT / "hardware" / "3d-prints" / "wood-prototype"
 EDGE = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
@@ -44,7 +44,7 @@ def do_viewer():
         parts.append(d)
     L = json.loads(cables.OUT.read_text(encoding="utf-8"))
     K = dict(axY=P.AXY, axZ=P.AXZ, travel=P.TRAVEL, plate=P.PLATE_TRAVEL, hx=P.HGX, hz=P.HGZ, scr=[*map(float, np.array(P.K1) + P.sd * 220 + P.sn * (P.t + 2.4)), *map(float, P.sd)],
-             bolt=[*map(float, P.BOLT_DIR)], sa=P.STRUT_A, sb=P.STRUT_B, xg=P.XG, slot=P.SLOT, loop=dict(a=L["angles"], r=L["radius"], p=[[round(c) for q in p[::2] for c in q] for p in L["paths"]]))
+             bolt=[*map(float, P.BOLT_DIR)], sa=P.STRUT_A, sb=P.STRUT_B, flap=P.FLAP, xc=cables.X_FREE, rc=cables.HALF, arcade=L["arcade"], cabinet=L["cabinet"], loop=dict(a=L["angles"], r=L["radius"], p=[[round(c, 1) for q in p[::2] for c in q] for p in L["paths"]]))
     (VIEW / "model.js").write_text("/* genere par hardware/cad/wood-prototype/build.py ; CERN-OHL-P-2.0, FoldCade contributors */\n"
                                    f"window.FC_MODEL={json.dumps(dict(k=K, parts=parts), ensure_ascii=False, separators=(',', ':'))};\n", encoding="utf-8", newline="\n")
     print(f"visionneuse : {len(parts)} pièces, {tris} triangles, {(VIEW / 'model.js').stat().st_size / 1e3:.0f} ko")
@@ -52,25 +52,27 @@ def do_viewer():
 
 HARDWARE = [
     # ref, qte, fr, en, variante fr, variante en
-    ("Q1", 4, "Vis M12 × 55 tête fraisée, classe 8.8 ou 10.9 : 2 posées, 2 de rechange", "M12 × 55 countersunk screws, class 8.8 or 10.9: 2 fitted, 2 spare", "", ""),
-    ("Q2", 2, "Écrou bas M12 (6 mm) + rondelle plate, frein-filet", "M12 thin nut (6 mm) + flat washer, threadlocker", "", ""),
-    ("Q3", 2, "Boulon M12 × 70 tête hexagonale (broche de blocage)", "M12 × 70 hex bolt (locking pin)", "", ""),
-    ("Q4", 2, "Vérin à gaz 250 N, 585 mm sorti, course 250 mm, embouts à rotule", "250 N gas strut, 585 mm extended, 250 mm stroke, ball socket ends", "Force à choisir après pesée", "Choose the force after weighing"),
-    ("Q5", 4, "Rotule à vis M8 et écrou, centre de la bille à 11 mm au plus de l'appui", "M8 ball stud and nut, ball centre at most 11 mm from its shoulder", "", ""),
-    ("Q6", 6, "Charnière à ailes plates de 60 mm, ouverture 270°, + vis 3 × 16", "60 mm flat hinge, opening to 270°, + 3 × 16 screws", "Hettich Selekta Pro 2000, version 270°", "Hettich Selekta Pro 2000, 270° version"),
-    ("Q7", 1, "Paire de coulisses à billes 300 mm, épaisseur 12,7 mm, sortie totale", "Pair of 300 mm ball-bearing slides, 12.7 mm thick, full extension", "Modèle 45 kg si disponible", "45 kg model if available"),
-    ("Q8", 1, "Targette plate de 55 à 60 mm, tige Ø 8", "Flat barrel bolt, 55 to 60 mm, Ø 8 rod", "", ""),
-    ("Q9", 4, "Vis M4 et rondelle pour la fixation VESA, longueur selon l'écran (souvent 30 mm)", "M4 screw and washer for the VESA mount, length to suit the monitor (often 30 mm)", "", ""),
-    ("Q10", 4, "Petite équerre 20 × 20 (cadre de l'écran)", "Small 20 × 20 angle bracket (screen frame)", "", ""),
-    ("Q11", 2, "Collier de câbles à visser, largeur 40 mm", "Screw-on cable clip, 40 mm wide", "", ""),
-    ("Q12", 1, "Gaine tressée souple Ø 20, longueur 1 m", "Flexible braided sleeve, Ø 20, 1 m", "", ""),
-    ("Q13", 2, "Aimant de placard", "Cupboard magnet", "", ""),
-    ("Q14", 4, "Patin feutre ou caoutchouc de 3 mm", "3 mm felt or rubber pad", "", ""),
-    ("Q15", 120, "Vis à bois 4 × 50 (assemblages dans le chant du 18)", "4 × 50 wood screws (joints into 18 mm edges)", "", ""),
-    ("Q16", 100, "Vis à bois 4 × 25 (panneaux de 10 sur tasseaux)", "4 × 25 wood screws (10 mm panels onto battens)", "", ""),
-    ("Q17", 1, "Colle à bois vinylique", "PVA wood glue", "", ""),
-    ("Q18", 2, "Tasseau 20 × 20, longueur de 2 m", "20 × 20 batten, 2 m length", "", ""),
-    ("Q19", 2, "Joint balai de 20 mm, 50 cm (facultatif : cache l'espace de 22 mm)", "20 mm brush strip, 50 cm (optional: hides the 22 mm gap)", "", ""),
+    ("Q1", 1, "Vérin à gaz 800 N, course 120 mm, environ 326 mm entre rotules sorti, tube Ø 18 au plus", "800 N gas strut, 120 mm stroke, about 326 mm between ball centres extended, tube Ø 18 at most", "750 N convient aussi. Force à choisir après pesée", "750 N is fine too. Choose the force after weighing"),
+    ("Q2", 2, "Rotule à vis M8, bille Ø 13, avec écrou et rondelle Ø 20", "M8 ball stud, Ø 13 ball, with nut and Ø 20 washer", "Souvent vendue avec le vérin", "Often sold with the strut"),
+    ("Q3", 1, "Écrou à griffes M8 (rotule de la trappe)", "M8 tee nut (ball stud of the hatch)", "", ""),
+    ("Q4", 1, "Vis M10 × 30 tête fraisée et écrou (moyeu droit)", "M10 × 30 countersunk screw and nut (right hub)", "", ""),
+    ("Q5", 9, "Vis à bois 4 × 16 tête fraisée (moyeux)", "4 × 16 countersunk wood screw (hubs)", "", ""),
+    ("Q6", 1, "Colle époxy ou polyuréthane (moyeux, couvercle du canal)", "Epoxy or polyurethane glue (hubs, channel cover)", "", ""),
+    ("Q7", 2, "Boulon M12 × 80 tête hexagonale (broche de blocage)", "M12 × 80 hex bolt (locking pin)", "", ""),
+    ("Q8", 6, "Charnière à ailes plates de 60 mm, ouverture 270°, + vis 3 × 16", "60 mm flat hinge, opening to 270°, + 3 × 16 screws", "Hettich Selekta Pro 2000, version 270°", "Hettich Selekta Pro 2000, 270° version"),
+    ("Q9", 1, "Paire de coulisses à billes 300 mm, épaisseur 12,7 mm, sortie totale", "Pair of 300 mm ball-bearing slides, 12.7 mm thick, full extension", "Modèle 45 kg si disponible", "45 kg model if available"),
+    ("Q10", 1, "Targette plate de 55 à 60 mm, tige Ø 8", "Flat barrel bolt, 55 to 60 mm, Ø 8 rod", "", ""),
+    ("Q11", 4, "Vis M4 et rondelle pour la fixation VESA, longueur selon l'écran (souvent 30 mm)", "M4 screw and washer for the VESA mount, length to suit the monitor (often 30 mm)", "", ""),
+    ("Q12", 4, "Petite équerre 20 × 20 (cadre de l'écran)", "Small 20 × 20 angle bracket (screen frame)", "", ""),
+    ("Q13", 1, "Collier de câbles à visser, largeur 35 mm, hauteur 14 mm au plus", "Screw-on cable clip, 35 mm wide, 14 mm high at most", "", ""),
+    ("Q14", 1, "Gaine tressée souple Ø 14, longueur 1 m", "Flexible braided sleeve, Ø 14, 1 m", "", ""),
+    ("Q15", 1, "Joint brosse adhésif de 5 mm, brun, 1 m (haut des joues), et une tige ou un clou Ø 3 × 30 (axe du volet)", "5 mm self-adhesive brush seal, brown, 1 m (top of the linings), and a Ø 3 × 30 rod or nail (flap pin)", "", ""),
+    ("Q16", 2, "Aimant de placard", "Cupboard magnet", "", ""),
+    ("Q17", 6, "Feutre ou caoutchouc : quatre de 3 mm (pieds), deux de 2 mm (tampons)", "Felt or rubber pads: four 3 mm (feet), two 2 mm (stowed stops)", "", ""),
+    ("Q18", 120, "Vis à bois 4 × 50 (assemblages dans le chant du 18)", "4 × 50 wood screws (joints into 18 mm edges)", "", ""),
+    ("Q19", 140, "Vis à bois 4 × 25 (panneaux de 10, lattes, peaux)", "4 × 25 wood screws (10 mm panels, strips, skins)", "", ""),
+    ("Q20", 2, "Colle à bois vinylique, 750 g", "PVA wood glue, 750 g", "", ""),
+    ("Q21", 2, "Tasseau 20 × 20, longueur de 2 m", "20 × 20 batten, 2 m length", "", ""),
 ]
 
 
@@ -107,43 +109,52 @@ def do_plans():
 
 
 def printed():
-    """Pieces imprimees d'aide au montage (build123d), posees sur leur face d'impression."""
-    from build123d import Align, Box, Cylinder, Pos, RegularPolygon, Rot, chamfer, extrude
+    """Pieces imprimees (build123d), posees sur leur face d'impression."""
+    from build123d import Align, Box, Cone, Cylinder, Polygon, Pos, RegularPolygon, Rot, chamfer, extrude
     C0 = (Align.CENTER, Align.CENTER, Align.MIN)
-    R = P.RING
-    bag = Cylinder(R["flange_d"] / 2, R["flange"], align=C0) + Cylinder(R["od"] / 2 - 0.1, R["flange"] + R["body"], align=C0) - Cylinder(R["bore"] / 2, 50, align=C0)
-    kn = Cylinder(21, 22, align=C0)
+    LG = P.GAP + P.LIN - 0.5                               # longueur d'un moyeu, bride comprise
+    csk = lambda x, y, z: Pos(x, y, 0) * Cylinder(2.25, 30, align=C0) + Pos(x, y, z - 2.2) * Cone(2.25, 4.45, 2.2, align=C0) + Pos(x, y, z) * Cylinder(4.45, 20, align=C0)
+    # moyeu creux : bride a deux meplats, tourillon, entrees adoucies pour les cables
+    big = extrude(Polygon(*P.FLANGE_POLY, align=None), P.FLANGE) + Cylinder((P.HUB_D - 0.5) / 2, LG, align=C0)
+    big -= Cylinder(P.HUB_BORE / 2, 60, align=C0)
+    big -= Pos(0, 0, LG - 3) * Cone(P.HUB_BORE / 2, P.HUB_BORE / 2 + 3, 3, align=C0)
+    for a, b in P.HUB_SCREWS_G:
+        big -= csk(a, b, P.FLANGE)
+    # moyeu plein : trou M10, logement de l'ecrou au bout
+    small = Cylinder(36, P.FLANGE, align=C0) + Cylinder((P.HUB_R - 0.5) / 2, LG, align=C0) - Cylinder(5.2, 60, align=C0)
+    small -= Pos(0, 0, LG - 8.5) * extrude(RegularPolygon(17.4 / 2, 6, major_radius=False), 20)
+    for a, b in P.HUB_SCREWS_D:
+        small -= csk(a, b, P.FLANGE)
+    spacer = Cylinder(10, 15, align=C0) - Cylinder(4.2, 30, align=C0)
+    kn = Cylinder(20, 27, align=C0)
     kn = chamfer(kn.edges(), 1.5)
     for k in range(6):
-        kn -= Rot(0, 0, 60 * k) * Pos(24, 0, 0) * Cylinder(6, 22, align=C0)
+        kn -= Rot(0, 0, 60 * k) * Pos(23, 0, 0) * Cylinder(6, 27, align=C0)
     kn -= Cylinder(6.2, 50, align=C0)
-    kn -= Pos(0, 0, 12) * extrude(RegularPolygon(19.3 / 2, 6, major_radius=False), 20)
+    kn -= Pos(0, 0, 17) * extrude(RegularPolygon(19.3 / 2, 6, major_radius=False), 20)
+    # couvercle du canal, et cadre de la sortie des cables (il s'emboite dans la joue)
+    lid = Box(2 * P.CW2 - 2, P.CTOP - 46.5, 3, align=C0)
+    w, h = P.OUTLET[1][0] - P.OUTLET[0][0], P.OUTLET[2][1] - P.OUTLET[0][1]
+    out = Box(w + 12, h + 4, 2, align=C0) + Box(w - 0.6, h - 0.6, 11, align=C0) - Box(w - 6, h - 6, 40, align=C0)
+    # volet du cote droit : la plaque se pose face visible sur le plateau ; le support porte l'axe (tige Ø 3)
+    fw, fl = 33.0, P.MOUTH[1] - 0.6 - P.FLAP[0]
+    flap = Pos(fl / 2 + 0.6, 0, 0) * Box(fl - 1.2, fw, 3, align=C0) + Pos(2.5, 1.0, 0) * Box(5, 18.6, 3, align=C0) + Pos(0, 1.0, 3) * Rot(90, 0, 0) * Cylinder(3, 18.6) + Pos(0, 1.0, 0) * Box(3, 18.6, 3, align=C0)
+    flap -= Pos(0, 0, 3) * Rot(90, 0, 0) * Cylinder(1.6, 60)
+    hold = Box(P.FLAP[0] - P.MOUTH[0] + 3 - 0.2, P.CORE + P.LIN - 0.6, 12, align=C0)
+    ox = (P.FLAP[0] - P.MOUTH[0] + 3 - 0.2) / 2 - 3                      # axe a 3 mm du bord avant du support
+    hold -= Pos(ox, 0, 9) * Rot(90, 0, 0) * Cylinder(3.5, 19.4) + Pos(ox + 5, 0, 5.5) * Box(10, 19.4, 20, align=C0)
+    hold -= Pos(ox, 0, 9) * Rot(90, 0, 0) * Cylinder(1.6, 60)
+    rest = Box(6.8, P.CORE - 0.6, 8.8, align=C0)
     # gabarit : se pose sur le bord (haut du cote ou bas du flanc) ; avant-trous a 45 mm du bord
-    A0 = (Align.CENTER, Align.MIN, Align.MIN)
-    gab = Pos(100, -6, 0) * Box(232, 66, 6, align=A0) + Pos(100, -6, 0) * Box(232, 6, 16, align=A0)
-    for x in (0, 200):
+    A0, d = (Align.CENTER, Align.MIN, Align.MIN), P.PIN_U
+    gab = Pos(d / 2, -6, 0) * Box(d + 32, 66, 6, align=A0) + Pos(d / 2, -6, 0) * Box(d + 32, 6, 16, align=A0)
+    for x in (0, d):
         gab -= Pos(x, 45, 0) * Cylinder(2.1, 6, align=C0)
         gab -= Pos(x, 0, 0) * Rot(0, 0, 45) * Box(3, 3, 40)
         gab -= Pos(x, 60, 0) * Rot(0, 0, 45) * Box(3, 3, 40)
-    for x in (35, 100, 165):
+    for x in (d / 2 - 63, d / 2, d / 2 + 63):
         gab -= Pos(x, 28, 0) * Cylinder(14, 6, align=C0)
-    # goulotte : dans la fente du flanc gauche, elle fait passer les cables de l'interieur a l'espace technique, rayon 50
-    from math import acos, sin
-    from build123d import Polygon
-    w, h = P.SLOT[2] - P.SLOT[0] - 0.6, P.SLOT[3] - P.SLOT[1] - 0.6
-    ph = acos(1 - 37 / 100)
-    arc = [(50 * np.sin(a), -9.5 + 50 * (1 - np.cos(a))) for a in np.linspace(0, ph, 14)]
-    end = arc[-1]
-    arc += [(end[0] + 50 * (np.sin(ph) - np.sin(a)), end[1] + 50 * (np.cos(a) - np.cos(ph))) for a in np.linspace(ph, 0, 14)[1:]]
-    line = np.array([(-30, arc[0][1]), *arc, (arc[-1][0] + 30, arc[-1][1])])             # le long de la fente (haut vers bas), a travers l'epaisseur
-    line[:, 0] += h / 2 - arc[-1][0] / 2
-    tan = np.gradient(line, axis=0)
-    nor = np.stack([-tan[:, 1], tan[:, 0]], 1) / np.hypot(*tan.T)[:, None]
-    ring = [tuple(q) for q in line + 8.5 * nor] + [tuple(q) for q in (line - 8.5 * nor)[::-1]]
-    area = sum(ring[i - 1][0] * ring[i][1] - ring[i][0] * ring[i - 1][1] for i in range(len(ring)))
-    ring = ring if area > 0 else ring[::-1]
-    gou = Pos(h / 2, 9, 0) * Box(h, 18, w, align=C0) - Pos(0, 0, 3.6) * extrude(Polygon(*ring, align=None), w - 7.2)
-    return {"bague-axe": (bag, 2), "poignee-broche": (kn, 2), "gabarit-percage": (gab, 1), "passe-cables": (gou, 1)}
+    return {"moyeu-creux": (big, 1), "moyeu-plein": (small, 1), "entretoise-rotule": (spacer, 1), "poignee-broche": (kn, 2), "couvercle-canal": (lid, 1), "sortie-cables": (out, 1), "volet": (flap, 1), "support-volet": (hold, 1), "cale-volet": (rest, 1), "gabarit-percage": (gab, 1)}
 
 
 def do_prints():
@@ -151,7 +162,7 @@ def do_prints():
     sys.path.insert(0, str(HERE.parent / "scale-model-1-5"))
     import bambu
     tmp = Path(tempfile.mkdtemp(prefix="foldcade-"))
-    objs, spots = [], iter([(30, 130), (80, 130), (30, 190), (90, 190), (125, 50), (160, 140)])
+    objs, spots = [], iter([(62, 198), (150, 210), (212, 215), (135, 133), (185, 133), (236, 151), (60, 114), (178, 92), (240, 210), (240, 235), (140, 40)])
     for n, (p, q) in printed().items():
         assert p.is_valid and len(p.solids()) == 1, (n, p.is_valid, len(p.solids()))
         v, f = p.tessellate(0.03, 0.25)
@@ -170,7 +181,7 @@ def do_prints():
         for _ in range(q):
             x, y = next(spots)
             objs.append(dict(path=str(PRT / f"{n}.stl"), count=1, filaments=[1], assemble_index=[len(objs) + 1], pos_x=[float(x)], pos_y=[float(y)], pos_z=[0], print_params={"wall_loops": "5", "sparse_infill_density": "40%"}))
-    (tmp / "plates.json").write_text(json.dumps(dict(plates=[dict(plate_name="Prototype en bois : bagues, poignées, gabarit, goulotte", need_arrange=False, objects=objs)])), encoding="utf-8")
+    (tmp / "plates.json").write_text(json.dumps(dict(plates=[dict(plate_name="Prototype en bois : moyeux, broches, câbles, volet, gabarit", need_arrange=False, objects=objs)])), encoding="utf-8")
     (m, pr), fil = bambu.write_profiles(tmp / "prof", colours=["#E0601F"], filament="Bambu PETG Basic @BBL A1")
     rc = bambu.run(["--load-settings", f"{m};{pr}", "--load-filaments", ";".join(map(str, fil)), "--load-assemble-list", tmp / "plates.json", "--curr-bed-type", "Textured PEI Plate",
                     "--slice", "0", "--debug", "2", "--outputdir", tmp, "--export-3mf", "out.3mf"], tmp / "log.txt")

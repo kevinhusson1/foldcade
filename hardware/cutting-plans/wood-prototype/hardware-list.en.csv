@@ -1,20 +1,22 @@
 mark,qty,item,alternative
-Q1,4,"M12 × 55 countersunk screws, class 8.8 or 10.9: 2 fitted, 2 spare",
-Q2,2,"M12 thin nut (6 mm) + flat washer, threadlocker",
-Q3,2,M12 × 70 hex bolt (locking pin),
-Q4,2,"250 N gas strut, 585 mm extended, 250 mm stroke, ball socket ends",Choose the force after weighing
-Q5,4,"M8 ball stud and nut, ball centre at most 11 mm from its shoulder",
-Q6,6,"60 mm flat hinge, opening to 270°, + 3 × 16 screws","Hettich Selekta Pro 2000, 270° version"
-Q7,1,"Pair of 300 mm ball-bearing slides, 12.7 mm thick, full extension",45 kg model if available
-Q8,1,"Flat barrel bolt, 55 to 60 mm, Ø 8 rod",
-Q9,4,"M4 screw and washer for the VESA mount, length to suit the monitor (often 30 mm)",
-Q10,4,Small 20 × 20 angle bracket (screen frame),
-Q11,2,"Screw-on cable clip, 40 mm wide",
-Q12,1,"Flexible braided sleeve, Ø 20, 1 m",
-Q13,2,Cupboard magnet,
-Q14,4,3 mm felt or rubber pad,
-Q15,120,4 × 50 wood screws (joints into 18 mm edges),
-Q16,100,4 × 25 wood screws (10 mm panels onto battens),
-Q17,1,PVA wood glue,
-Q18,2,"20 × 20 batten, 2 m length",
-Q19,2,"20 mm brush strip, 50 cm (optional: hides the 22 mm gap)",
+Q1,1,"800 N gas strut, 120 mm stroke, about 326 mm between ball centres extended, tube Ø 18 at most",750 N is fine too. Choose the force after weighing
+Q2,2,"M8 ball stud, Ø 13 ball, with nut and Ø 20 washer",Often sold with the strut
+Q3,1,M8 tee nut (ball stud of the hatch),
+Q4,1,M10 × 30 countersunk screw and nut (right hub),
+Q5,9,4 × 16 countersunk wood screw (hubs),
+Q6,1,"Epoxy or polyurethane glue (hubs, channel cover)",
+Q7,2,M12 × 80 hex bolt (locking pin),
+Q8,6,"60 mm flat hinge, opening to 270°, + 3 × 16 screws","Hettich Selekta Pro 2000, 270° version"
+Q9,1,"Pair of 300 mm ball-bearing slides, 12.7 mm thick, full extension",45 kg model if available
+Q10,1,"Flat barrel bolt, 55 to 60 mm, Ø 8 rod",
+Q11,4,"M4 screw and washer for the VESA mount, length to suit the monitor (often 30 mm)",
+Q12,4,Small 20 × 20 angle bracket (screen frame),
+Q13,1,"Screw-on cable clip, 35 mm wide, 14 mm high at most",
+Q14,1,"Flexible braided sleeve, Ø 14, 1 m",
+Q15,1,"5 mm self-adhesive brush seal, brown, 1 m (top of the linings), and a Ø 3 × 30 rod or nail (flap pin)",
+Q16,2,Cupboard magnet,
+Q17,6,"Felt or rubber pads: four 3 mm (feet), two 2 mm (stowed stops)",
+Q18,120,4 × 50 wood screws (joints into 18 mm edges),
+Q19,140,"4 × 25 wood screws (10 mm panels, strips, skins)",
+Q20,2,"PVA wood glue, 750 g",
+Q21,2,"20 × 20 batten, 2 m length",

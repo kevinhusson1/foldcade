@@ -16,6 +16,11 @@
 
 - Folding parts are heavy: use damped, rated gas struts/hinges and a mechanical lock.
 - Check for pinch points; no finger gap in the moving range.
+- **Gas strut**: the one of the [prototype](wood-prototype.md) pushes with 80 kgf. Lock the arcade with its
+  two pins before fitting or removing it; never drill or heat it. Do not remove the monitor while it is in
+  place: lighter, the arcade can move by itself.
+- **Cables**: they run through the axle and move at every opening. Flexible cables, no tension, 5 cm radius
+  at least; check the sleeve after twenty flips, then every year.
 - Stability: the cabinet must not tip when open, closed, or when someone leans on
   the control panel. It is designed to stand without wall fixing: low centre of
   gravity, wide base, tip test before use.

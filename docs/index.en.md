@@ -14,7 +14,7 @@ piece of furniture.
 - [Digital model](model.md) — animated 3D view of the current concept (C2)
 - [Printable scale model](scale-model.md) — the 32-inch arcade at 1:5, fully working, for Bambu Lab A1
 - [Final version](final-design.md) — screen, shelves and lifting aid, with no metal to make
-- [Wooden prototype](wood-prototype.md) — simplified full-size version, dimensioned drawings, to check the motion
+- [Wooden prototype](wood-prototype.md) — the full-size 32-inch arcade, dimensioned drawings, hidden cables and strut
 - [Safety](safety.md) — read this first
 - [Roadmap](roadmap.md) — milestones
 - [Logbook](journal/index.md) — every step and iteration

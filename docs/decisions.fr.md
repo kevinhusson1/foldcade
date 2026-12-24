@@ -59,6 +59,11 @@ chaque version dans l'[évolution du projet](evolution.fr.md).
 | D43 | Prévoir le passage des câbles entre la partie qui bascule et le meuble | Les câbles doivent travailler sans souffrir pendant la rotation | Porteur | [0014](journal/0014-32-inch-wood-prototype.fr.md) | En vigueur |
 | D44 | Une boucle de câbles libre dans l'espace de 22 mm, derrière une cloison | Rayon de 7 cm, loin du vérin | IA | [0014](journal/0014-32-inch-wood-prototype.fr.md) | Écartée |
 | D45 | **Borne ouverte, ni câble ni vérin ne doit se voir** | Les pièces techniques apparentes sont laides | Porteur | [0014](journal/0014-32-inch-wood-prototype.fr.md) | En vigueur |
+| D46 | Côtés doubles en sandwich : deux panneaux de 10 mm sur des lattes, sans rien creuser | Cacher le mécanisme avec des coupes simples | IA, validée par le porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur, remplace D42 |
+| D47 | **Les câbles passent dans l'axe, un tube creux** | Ils ne se voient plus et bougent très peu | Porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur, remplace D44 |
+| D48 | Un tube court à gauche, et non d'un côté à l'autre | Le tiroir du pupitre coulisse à la hauteur de l'axe | IA, validée par le porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur |
+| D49 | Un seul vérin de 800 N, caché à droite, au lieu de deux de 250 N | Un côté pour la force, un côté pour les câbles | IA, validée par le porteur | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur |
+| D50 | Un volet et un joint brosse cachent la fente et le jeu, vus de dessus ; le demi-anneau reste derrière le flanc | On voyait encore le demi-anneau, borne dépliée | Demande du porteur, solution de l'IA | [0015](journal/0015-hidden-mechanism.fr.md) | En vigueur |
 
 ## Remises en question
 
@@ -81,6 +86,8 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0013 | Le PC logé dans la borne, derrière l'écran | Des étagères sont possibles dans le bas du meuble | Le PC va sur une étagère (D40) |
 | 0013 | Des vérins qui ramènent l'effort à 11 N, **premier calcul de l'IA** | Le vérin traversait la vis d'axe : le calcul était faux | Vérins écartés de l'axe, effort réaliste de 44 N (D42) |
 | 0014 | Vérins et câbles dans un espace ouvert de 22 mm (D42, D44), **proposés par l'IA** et d'abord validés | Vus en 3D, ils sont laids borne ouverte. L'IA avait vérifié les efforts, pas l'aspect | Tout cacher dans les côtés, retour à l'idée d'un tube pour les câbles (D45) |
+| 0015 | Des côtés en une seule planche, pour simplifier (D42) | Sans épaisseur, rien ne peut être caché | Retour à des côtés doubles, mais assemblés à plat avec des lattes (D46) |
+| 0015 | Un joint balai noir pour fermer la fente du vérin, **proposé par l'IA** | Le porteur voit encore le demi-anneau, borne dépliée | Volet couleur bois, joint brosse, découpe raccourcie (D50) |
 
 ## Ce que l'IA a proposé
 
@@ -96,6 +103,7 @@ Ce qui a changé en route, et ce qui a fait changer d'avis.
 | 0012 | Deux prises USB sous l'écran, reset à tenir 3 secondes | En attente |
 | 0013 | PC sur une étagère, traverse d'écran en bois, vérins à gaz avec côtés simples | Validés, puis côtés simples abandonnés à l'étape 0014 |
 | 0014 | Boucle de câbles à l'air libre, avec cloison | Écartée : « c'est moche » |
+| 0015 | Axe creux de 80 mm, un vérin court dans le côté droit, côtés en sandwich | Validés : « ok, je valide » |
 
 ## Questions ouvertes
 
